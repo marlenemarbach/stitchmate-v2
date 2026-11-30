@@ -1,7 +1,7 @@
 import { createContext, use } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "../../lib/utils";
+import { cn } from "../lib/utils";
 
 const PopoverMenuContext = createContext<boolean | null>(null);
 

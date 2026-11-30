@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@stitchmate/ui/Button";
+import { Dialog, DialogContent, DialogTrigger } from "@stitchmate/ui/Dialog";
 import { Plus } from "lucide-react";
 import { ProjectActionResponse } from "../actions/types";
 import { ProjectForm } from "./ProjectForm";
-import { Button } from "./ui/Button";
-import { Dialog, DialogContent, DialogTrigger } from "./ui/Dialog";
 
 export function CreateProjectDialog() {
   const [open, setOpen] = useState(false);

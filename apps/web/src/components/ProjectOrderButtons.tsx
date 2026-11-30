@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Order, OrderButton } from "./ui/OrderButton";
+import { Order, OrderButton } from "@stitchmate/ui/OrderButton";
 
 export function ProjectOrderButtons() {
   const searchParams = useSearchParams();

@@ -1,9 +1,10 @@
-import { ProjectStatus } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 import { StatusCompleted } from "../svg/StatusCompleted";
 import { StatusFrogged } from "../svg/StatusFrogged";
 import { StatusPlanned } from "../svg/StatusPlanned";
 import { StatusWip } from "../svg/StatusWip";
+
+export type ProjectStatus = "planned" | "wip" | "completed" | "frogged";
 
 export function StatusBadge({
   status,

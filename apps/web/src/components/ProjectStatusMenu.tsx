@@ -1,6 +1,4 @@
-import { PROJECT_STATUSES } from "@/lib/constants";
-import { ProjectStatus } from "@/lib/types";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,8 +6,10 @@ import {
   DropdownMenuRadioIndicator,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "./ui/DropdownMenu";
-import { StatusBadge } from "./ui/StatusBadge";
+} from "@stitchmate/ui/DropdownMenu";
+import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { PROJECT_STATUSES } from "@/lib/constants";
+import { ProjectStatus } from "@/lib/types";
 
 export function ProjectStatusMenu({
   status,

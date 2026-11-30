@@ -1,9 +1,5 @@
 import { useEffect, useState, useTransition } from "react";
-import { IterationCw, Loader } from "lucide-react";
-import { updateProject } from "@/actions/projects";
-import { useCount } from "@/contexts/CountContext";
-import { type ProjectWithSubCounter } from "@/lib/types";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 import {
   Dialog,
   DialogClose,
@@ -12,8 +8,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/Dialog";
-import { FormError } from "./ui/Form";
+} from "@stitchmate/ui/Dialog";
+import { FormError } from "@stitchmate/ui/Form";
 import {
   SpinButton,
   SpinButtonDecrement,
@@ -22,7 +18,11 @@ import {
   SpinButtonGroup,
   SpinButtonIncrement,
   SpinButtonLabel,
-} from "./ui/SpinButton";
+} from "@stitchmate/ui/SpinButton";
+import { IterationCw, Loader } from "lucide-react";
+import { updateProject } from "@/actions/projects";
+import { useCount } from "@/contexts/CountContext";
+import { type ProjectWithSubCounter } from "@/lib/types";
 
 export function CountDialog({
   project,

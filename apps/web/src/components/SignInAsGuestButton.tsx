@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 
 export function SignInAsGuestButton() {
   async function handleSignInAsGuest() {

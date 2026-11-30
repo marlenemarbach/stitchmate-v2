@@ -1,0 +1,51 @@
+:root {
+  --background: oklch(0.1776 0 0);
+  --foreground: oklch(97% 0 0);
+  --popup: oklch(0.2241 0.0041 308.26);
+  --muted: oklch(97% 0 0 / 14%);
+  --muted-foreground: oklch(70.8% 0 0);
+  --primary: oklch(0.4098 0.0416 355.91);
+  --primary-foreground: oklch(97% 0 0);
+  --secondary: oklch(0.4098 0.0416 355.91);
+  --secondary-foreground: oklch(97% 0 0);
+  --accent: oklch(0.4074 0.0511 355.02);
+  --accent-foreground: oklch(99% 0 0);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --border: oklch(28% 0.006 286.033);
+  --input: oklch(1 0 0 / 8%);
+  --ring: oklch(87% 0 0);
+
+  --counter: oklch(26% 0 0);
+  --counter-inner: oklch(0.4386 0 129.63);
+  --counter-button: oklch(24% 0 0);
+  --subcounter: oklch(0.7379 0.0114 316.48);
+
+  --completed: oklch(0.6264 0.0478 287.8);
+  --wip: oklch(0.7831 0.0832 41.43);
+  --planned: oklch(0.8519 0.0225 42.55);
+  --frogged: oklch(0.7379 0.0114 316.48);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popup: var(--popup);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-counter: var(--counter);
+  --color-counter-inner: var(--counter-inner);
+  --color-counter-button: var(--counter-button);
+  --color-subcounter: var(--subcounter);
+
+  --color-completed: var(--completed);
+  --color-wip: var(--wip);
+  --color-planned: var(--planned);
+  --color-frogged: var(--frogged);
+}

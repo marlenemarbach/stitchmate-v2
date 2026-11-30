@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { type VariantProps, cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 
 export const buttonVariants = cva(
   "flex focus-visible:inset-ring-[1.5px] focus-visible:ring-ring items-center disabled:opacity-50 justify-center gap-2 whitespace-nowrap rounded-full transition-[color,background-color] disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none  ease-[ease] duration-150 ",
@@ -45,23 +44,5 @@ export function Button({
     >
       {children}
     </button>
-  );
-}
-
-export function LinkButton({
-  variant,
-  size,
-  children,
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof Link> &
-  VariantProps<typeof buttonVariants>) {
-  return (
-    <Link
-      className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
-    >
-      {children}
-    </Link>
   );
 }

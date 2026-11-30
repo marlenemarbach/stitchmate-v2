@@ -1,6 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  PopoverMenu,
+  PopoverMenuContent,
+  PopoverMenuItem,
+  PopoverMenuTrigger,
+} from "@stitchmate/ui/PopoverMenu";
+import { Switch } from "@stitchmate/ui/Switch";
 import { ChevronRight, ChevronsUpDown } from "lucide-react";
 import { toast } from "sonner";
 import { updateSubCounter } from "@/actions/subCounter";
@@ -8,13 +15,6 @@ import { ProjectWithSubCounter } from "@/lib/types";
 import { CountDialog } from "./CountDialog";
 import { CountDirectionToggle } from "./CountDirectionToggle";
 import { SubCounterDialog } from "./SubCounterDialog";
-import {
-  PopoverMenu,
-  PopoverMenuContent,
-  PopoverMenuItem,
-  PopoverMenuTrigger,
-} from "./ui/PopoverMenu";
-import { Switch } from "./ui/Switch";
 
 export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
   const [showMenu, setShowMenu] = useState(false);

@@ -1,7 +1,7 @@
 import { createContext, use, useEffect, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { useControllableState } from "../../hooks/useControllableState";
-import { cn } from "../../lib/utils";
+import { useControllableState } from "../hooks/useControllableState";
+import { cn } from "../lib/utils";
 import { SlidingNumber } from "./SlidingNumber";
 
 type SpinButtonMode = "spinner" | "input";

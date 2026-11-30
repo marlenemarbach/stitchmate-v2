@@ -2,15 +2,15 @@
 
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@stitchmate/ui/Button";
+import { FormError, FormField } from "@stitchmate/ui/Form";
+import { Input } from "@stitchmate/ui/Input";
 import { motion } from "motion/react";
-import { Link } from "@/components/ui/Link";
 import { User } from "@/lib/types";
 import { signUp, upgradeGuestAccount } from "../actions/auth";
 import { ActionResponse } from "../actions/types";
+import { Link } from "./Link";
 import { Logo } from "./svg/Logo";
-import { Button } from "./ui/Button";
-import { FormError, FormField } from "./ui/Form";
-import { Input } from "./ui/Input";
 
 const initialState: ActionResponse = {
   success: false,

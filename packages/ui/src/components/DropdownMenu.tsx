@@ -2,7 +2,7 @@ import { createContext, use, useState } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 
 const MenuContext = createContext<boolean | null | undefined>(null);
 

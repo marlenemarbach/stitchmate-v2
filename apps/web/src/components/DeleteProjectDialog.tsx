@@ -1,8 +1,5 @@
 import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
-import { toast } from "sonner";
-import { Project } from "@/lib/types";
-import { deleteProject } from "../actions/projects";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 import {
   Dialog,
   DialogClose,
@@ -11,7 +8,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/Dialog";
+} from "@stitchmate/ui/Dialog";
+import { toast } from "sonner";
+import { Project } from "@/lib/types";
+import { deleteProject } from "../actions/projects";
 
 type DeleteProjectProps = {
   project: Project;

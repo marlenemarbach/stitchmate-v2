@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 
 export function SignUpButton() {
   const router = useRouter();

@@ -1,8 +1,8 @@
 import { startTransition } from "react";
+import { RadioSwitch, RadioSwitchItem } from "@stitchmate/ui/RadioSwitch";
 import { Minus, Plus } from "lucide-react";
 import { useCountDirection } from "@/contexts/CountDirectionContext";
 import { updateProject } from "../actions/projects";
-import { RadioSwitch, RadioSwitchItem } from "./ui/RadioSwitch";
 
 type CountDirectionToggleProps = {
   projectId: number;

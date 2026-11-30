@@ -1,9 +1,6 @@
 import React from "react";
 import { PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
-import { Ellipsis } from "lucide-react";
-import { PROJECT_STATUSES } from "@/lib/constants";
-import { ProjectStatus } from "@/lib/types";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,8 +11,11 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./ui/DropdownMenu";
-import { StatusBadge } from "./ui/StatusBadge";
+} from "@stitchmate/ui/DropdownMenu";
+import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { Ellipsis } from "lucide-react";
+import { PROJECT_STATUSES } from "@/lib/constants";
+import { ProjectStatus } from "@/lib/types";
 
 type ProjectdropdownMenuProps = {
   setShowEditDialog: React.Dispatch<React.SetStateAction<boolean>>;

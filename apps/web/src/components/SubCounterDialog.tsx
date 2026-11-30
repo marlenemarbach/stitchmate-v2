@@ -1,9 +1,5 @@
 import { useActionState, useState } from "react";
-import { IterationCw } from "lucide-react";
-import { ActionResponse } from "@/actions/types";
-import { type ProjectWithSubCounter } from "@/lib/types";
-import { updateSubCounter } from "../actions/subCounter";
-import { Button } from "./ui/Button";
+import { Button } from "@stitchmate/ui/Button";
 import {
   Dialog,
   DialogClose,
@@ -12,8 +8,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/Dialog";
-import { FormError } from "./ui/Form";
+} from "@stitchmate/ui/Dialog";
+import { FormError } from "@stitchmate/ui/Form";
 import {
   SpinButton,
   SpinButtonDecrement,
@@ -22,7 +18,11 @@ import {
   SpinButtonGroup,
   SpinButtonIncrement,
   SpinButtonLabel,
-} from "./ui/SpinButton";
+} from "@stitchmate/ui/SpinButton";
+import { IterationCw } from "lucide-react";
+import { ActionResponse } from "@/actions/types";
+import { type ProjectWithSubCounter } from "@/lib/types";
+import { updateSubCounter } from "../actions/subCounter";
 
 const initalState: ActionResponse = {
   success: false,

@@ -1,6 +1,6 @@
+import { Dialog, DialogContent } from "@stitchmate/ui/Dialog";
 import { Project } from "@/lib/types";
 import { ProjectForm } from "./ProjectForm";
-import { Dialog, DialogContent } from "./ui/Dialog";
 
 type EditProjectProps = {
   project: Project;

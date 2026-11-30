@@ -1,7 +1,7 @@
+import { RadioGroup, RadioItem } from "@stitchmate/ui/RadioGroup";
+import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { PROJECT_STATUSES } from "@/lib/constants";
 import { ProjectStatus } from "@/lib/types";
-import { RadioGroup, RadioItem } from "./ui/RadioGroup";
-import { StatusBadge } from "./ui/StatusBadge";
 
 export function StatusRadioGroup({
   defaultValue,

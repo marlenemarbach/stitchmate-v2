@@ -1,12 +1,8 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import {
-  Pagination,
-  PaginationItem,
-  PaginationNext,
-  PaginationPrevious,
-} from "./ui/Pagination";
+import { Pagination, PaginationItem } from "@stitchmate/ui/Pagination";
+import { PaginationNext, PaginationPrevious } from "./PaginationLinks";
 
 export function ProjectListPagination({
   pageCount,

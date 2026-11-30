@@ -3,15 +3,6 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
-import { toast } from "sonner";
-import { updateProject } from "@/actions/projects";
-import { PROJECT_STATUSES } from "@/lib/constants";
-import { type Project, ProjectStatus } from "@/lib/types";
-import { calculateTimeSince } from "@/lib/utils";
-import { DeleteProjectDialog } from "./DeleteProjectDialog";
-import { EditProjectDialog } from "./EditProjectDialog";
-import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
-import { ProjectStatusMenu } from "./ProjectStatusMenu";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -21,8 +12,17 @@ import {
   ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "./ui/ContextMenu";
-import { StatusBadge } from "./ui/StatusBadge";
+} from "@stitchmate/ui/ContextMenu";
+import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { toast } from "sonner";
+import { updateProject } from "@/actions/projects";
+import { PROJECT_STATUSES } from "@/lib/constants";
+import { type Project, ProjectStatus } from "@/lib/types";
+import { calculateTimeSince } from "@/lib/utils";
+import { DeleteProjectDialog } from "./DeleteProjectDialog";
+import { EditProjectDialog } from "./EditProjectDialog";
+import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
+import { ProjectStatusMenu } from "./ProjectStatusMenu";
 
 export function ProjectListItem({ project }: { project: Project }) {
   const [showEditDialog, setShowEditDialog] = useState(false);
