@@ -27,7 +27,7 @@ export function RadioSwitchItem({
   return (
     <RadioGroupPrimitive.Item
       className={cn(
-        "flex aspect-square h-full items-center justify-center rounded-full transition-colors duration-250 ease-[ease] hover:bg-foreground/7 data-[state=checked]:bg-neutral-100 data-[state=checked]:text-neutral-800 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-3 [&_svg:not([class*='size-'])]:size-4",
+        "flex aspect-square h-full items-center justify-center rounded-full transition-colors duration-250 ease-[ease] hover:bg-foreground/7 data-[state=checked]:bg-foreground data-[state=checked]:text-background dark:data-[state=checked]:text-neutral-800 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-3 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

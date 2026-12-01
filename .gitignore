@@ -3,3 +3,5 @@ node_modules
 .env*
 *.tsbuildinfo
 storybook-static
+
+*storybook.log

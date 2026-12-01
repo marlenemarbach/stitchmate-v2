@@ -258,7 +258,7 @@ function Button({
     <button
       className={cn(
         "flex size-7 items-center justify-center rounded-full text-foreground/80 transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-98 [&_svg:not([class*='size-'])]:size-4",
-        "bg-neutral-700 drop-shadow-sm",
+        "bg-white dark:bg-neutral-700 drop-shadow-sm",
         "aria-disabled:opacity-50 aria-disabled:hover:text-muted-foreground aria-disabled:active:scale-none",
         className,
       )}

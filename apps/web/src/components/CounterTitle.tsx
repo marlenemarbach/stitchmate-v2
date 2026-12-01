@@ -1,5 +1,5 @@
-import { Link } from "@stitchmate/ui/Link";
 import { ChevronRight } from "lucide-react";
+import { Link } from "./Link";
 
 export function CounterTitle({ projectName }: { projectName?: string }) {
   return (

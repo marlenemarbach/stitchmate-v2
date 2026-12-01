@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable}`}>
+    <html lang="en" className={`${dmSans.variable} dark`}>
       <body className="flex min-h-dvh w-screen flex-col bg-background font-display text-foreground">
         <Suspense>{children}</Suspense>
         <Toaster />
