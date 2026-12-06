@@ -27,6 +27,7 @@ export function DeleteProjectDialog({
   async function handleDelete() {
     try {
       await deleteProject(project.id);
+      setOpen(false);
     } catch (e) {
       console.error("Delete project error:", e);
       toast.error(`An error occured deleting ${project.name}`);
@@ -38,7 +39,7 @@ export function DeleteProjectDialog({
       <DialogContent onClick={(e) => e.stopPropagation()}>
         <DialogHeader>
           <DialogTitle className="sr-only">Delete Project</DialogTitle>
-          <DialogClose className="ml-auto" onClick={() => setOpen(false)} />
+          <DialogClose className="ml-auto" />
         </DialogHeader>
         <DialogDescription className="mt-3 text-lg sm:text-base">
           <ExclamationTriangleIcon className="mr-2 inline size-5 -translate-y-0.5" />
