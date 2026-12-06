@@ -1,15 +1,44 @@
 "use client";
 
-import { use, useRef } from "react";
+import { use, useRef, useState } from "react";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@stitchmate/ui/SegmentedControl";
+import { cva } from "class-variance-authority";
+import { LayoutGrid, List } from "lucide-react";
 import { Project } from "@/lib/types";
 import { CreateProjectDialog } from "./CreateProjectDialog";
-import { ProjectListItem } from "./ProjectListItem";
+import { ProjectListItem, type ProjectListLayout } from "./ProjectListItem";
 import { ProjectOrderButtons } from "./ProjectOrderButtons";
 import { PatternSmall } from "./svg/PatternSmall";
+
+const projectListHeaderVariants = cva(
+  "fixed top-28 w-full max-w-2xl items-start bg-background mask-b-from-80% mask-b-to-90% py-2",
+  {
+    variants: {
+      layout: {
+        list: "col-span-4 grid grid-cols-[auto_auto_1fr] sm:grid-cols-[1fr_6rem_8.3rem_3rem]",
+        cards: "flex gap-6 px-4",
+      },
+    },
+  },
+);
+
+const projectListContentVariants = cva("mt-40 grid w-full overflow-y-auto", {
+  variants: {
+    layout: {
+      list: "col-span-2 grid-cols-subgrid grid-rows-2 sm:col-span-4 sm:mb-16 sm:grid-rows-1",
+      cards:
+        "col-span-full grid-cols-2 gap-3 px-4 py-px sm:mb-16 sm:grid-cols-3 sm:gap-4",
+    },
+  },
+});
 
 export function ProjectList({ projects }: { projects: Promise<Project[]> }) {
   const allProjects = use(projects);
 
+  const [layout, setLayout] = useState<ProjectListLayout>("cards");
   const contentRef = useRef<HTMLDivElement>(null);
 
   function handleUpAndDownArrowKeys(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -33,14 +62,39 @@ export function ProjectList({ projects }: { projects: Promise<Project[]> }) {
     <>
       <div className="fixed top-14 flex w-screen items-center justify-between bg-background px-4 py-3">
         <h1 className="text-lg font-medium">My Projects</h1>
-        <CreateProjectDialog />
+        <div className="flex items-center gap-3">
+          {allProjects.length > 0 && (
+            <SegmentedControl
+              aria-label="Project layout"
+              className="h-fit py-1"
+              value={layout}
+              onValueChange={(value) => setLayout(value as ProjectListLayout)}
+            >
+              <SegmentedControlItem
+                value="list"
+                aria-label="List view"
+                className="size-7"
+              >
+                <List />
+              </SegmentedControlItem>
+              <SegmentedControlItem
+                value="cards"
+                aria-label="Card view"
+                className="size-7"
+              >
+                <LayoutGrid />
+              </SegmentedControlItem>
+            </SegmentedControl>
+          )}
+          <CreateProjectDialog />
+        </div>
       </div>
 
       {/* -------------- main grid -------------- */}
       <div className="grid w-full max-w-2xl grid-cols-[1fr_auto] sm:grid-cols-[1fr_6rem_8.3rem_3rem]">
         {/* -------------- header -------------- */}
         {allProjects.length > 0 && (
-          <div className="fixed top-28 col-span-4 grid w-full max-w-2xl grid-cols-[auto_auto_1fr] items-start bg-background mask-b-from-80% mask-b-to-90% py-2 sm:grid-cols-[1fr_6rem_8.3rem_3rem]">
+          <div className={projectListHeaderVariants({ layout })}>
             <ProjectOrderButtons />
           </div>
         )}
@@ -53,12 +107,18 @@ export function ProjectList({ projects }: { projects: Promise<Project[]> }) {
           </div>
         ) : (
           <div
-            className="col-span-2 mt-40 grid w-full grid-cols-subgrid grid-rows-2 overflow-y-auto sm:col-span-4 sm:mb-16 sm:grid-rows-1"
+            className={projectListContentVariants({ layout })}
             ref={contentRef}
             onKeyDown={(e) => handleUpAndDownArrowKeys(e)}
           >
             {allProjects.map((project) => {
-              return <ProjectListItem key={project.id} project={project} />;
+              return (
+                <ProjectListItem
+                  key={project.id}
+                  project={project}
+                  layout={layout}
+                />
+              );
             })}
           </div>
         )}

@@ -14,6 +14,7 @@ import {
   ContextMenuTrigger,
 } from "@stitchmate/ui/ContextMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { cva } from "class-variance-authority";
 import { toast } from "sonner";
 import { updateProject } from "@/actions/projects";
 import { PROJECT_STATUSES } from "@/lib/constants";
@@ -24,7 +25,28 @@ import { EditProjectDialog } from "./EditProjectDialog";
 import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
 import { ProjectStatusMenu } from "./ProjectStatusMenu";
 
-export function ProjectListItem({ project }: { project: Project }) {
+export type ProjectListLayout = "list" | "cards";
+
+const projectListItemVariants = cva(
+  "cursor-default focus-visible:outline-none",
+  {
+    variants: {
+      layout: {
+        list: "col-span-2 grid min-h-11 grid-cols-subgrid items-center gap-x-2 gap-y-1 border-b border-border/50 px-4 py-3 focus-visible:bg-foreground/3 sm:col-span-4 sm:rounded-full sm:border-none sm:py-2 sm:focus-within:bg-foreground/3 sm:hover:bg-foreground/3 sm:has-[[data-state=open]]:bg-foreground/3",
+        cards:
+          "flex min-h-28 flex-col justify-between gap-3 rounded-xl p-4 elevation-subtle elevation-hover focus-visible:inset-ring-[1.5px] focus-visible:ring-ring",
+      },
+    },
+  },
+);
+
+export function ProjectListItem({
+  project,
+  layout,
+}: {
+  project: Project;
+  layout: ProjectListLayout;
+}) {
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
@@ -48,34 +70,57 @@ export function ProjectListItem({ project }: { project: Project }) {
     });
   }
 
+  const statusMenu = (
+    <ProjectStatusMenu
+      status={project.status}
+      onStatusChange={updateProjectStatus}
+      isPending={isPending}
+    />
+  );
+  const timeSince = (
+    <p className="mt-0.5 text-sm text-muted-foreground sm:mt-0">
+      {calculateTimeSince(project.updatedAt)}
+    </p>
+  );
+  const dropdownMenu = (
+    <ProjectDropdownMenu
+      status={project.status}
+      onStatusChange={updateProjectStatus}
+      setShowDeleteDialog={setShowDeleteDialog}
+      setShowEditDialog={setShowEditDialog}
+    />
+  );
+
   return (
     <>
       <ContextMenu>
         <ContextMenuTrigger asChild>
           <Link
-            className="col-span-2 grid min-h-11 cursor-default grid-cols-subgrid items-center gap-x-2 gap-y-1 border-b border-border/50 px-4 py-3 focus-visible:bg-foreground/3 focus-visible:outline-none sm:col-span-4 sm:rounded-full sm:border-none sm:py-2 sm:focus-within:bg-foreground/3 sm:hover:bg-foreground/3 sm:has-[[data-state=open]]:bg-foreground/3"
+            className={projectListItemVariants({ layout })}
             href={`/projects/${project.id}`}
             data-list-item
           >
-            <h3 className="font-medium">{project.name}</h3>
-
-            <div className="align-center row-start-2 grid grid-cols-[20px_auto] sm:col-span-2 sm:row-start-auto sm:grid-cols-subgrid">
-              <ProjectStatusMenu
-                status={project.status}
-                onStatusChange={updateProjectStatus}
-                isPending={isPending}
-              />
-              <p className="mt-0.5 text-sm text-muted-foreground sm:mt-0">
-                {calculateTimeSince(project.updatedAt)}
-              </p>
-            </div>
-
-            <ProjectDropdownMenu
-              status={project.status}
-              onStatusChange={updateProjectStatus}
-              setShowDeleteDialog={setShowDeleteDialog}
-              setShowEditDialog={setShowEditDialog}
-            />
+            {layout === "cards" ? (
+              <>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-medium text-balance">{project.name}</h3>
+                  <div className="-mt-1.5 -mr-2">{dropdownMenu}</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {statusMenu}
+                  {timeSince}
+                </div>
+              </>
+            ) : (
+              <>
+                <h3 className="font-medium text-balance">{project.name}</h3>
+                <div className="align-center row-start-2 grid grid-cols-[20px_auto] sm:col-span-2 sm:row-start-auto sm:grid-cols-subgrid">
+                  {statusMenu}
+                  {timeSince}
+                </div>
+                {dropdownMenu}
+              </>
+            )}
           </Link>
         </ContextMenuTrigger>
 
