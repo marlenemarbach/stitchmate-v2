@@ -1,5 +1,8 @@
 import { startTransition } from "react";
-import { RadioSwitch, RadioSwitchItem } from "@stitchmate/ui/RadioSwitch";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@stitchmate/ui/SegmentedControl";
 import { Minus, Plus } from "lucide-react";
 import { useCountDirection } from "@/contexts/CountDirectionContext";
 import { updateProject } from "../actions/projects";
@@ -33,17 +36,17 @@ export function CountDirectionToggle({
   }
 
   return (
-    <RadioSwitch
+    <SegmentedControl
       className="h-fit py-1"
       defaultValue={direction === 1 ? "up" : "down"}
       onValueChange={(value) => handleUpdateDirection(value)}
     >
-      <RadioSwitchItem value="up" className="size-7">
+      <SegmentedControlItem value="up" className="size-7">
         <Plus />
-      </RadioSwitchItem>
-      <RadioSwitchItem value="down" className="size-7">
+      </SegmentedControlItem>
+      <SegmentedControlItem value="down" className="size-7">
         <Minus />
-      </RadioSwitchItem>
-    </RadioSwitch>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }
