@@ -6,20 +6,21 @@ import { cn } from "../lib/utils";
 
 const MenuContext = createContext<boolean | null | undefined>(null);
 
-export function DropdownMenu(
-  props: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>,
-) {
+export function DropdownMenu({
+  onOpenChange,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>) {
   const [show, setShow] = useState(props.defaultOpen ?? props.open);
 
   return (
     <DropdownMenuPrimitive.Root
+      {...props}
       onOpenChange={(open) => {
         setShow(open);
-        props.onOpenChange?.(open);
+        onOpenChange?.(open);
       }}
-      {...props}
     >
-      <MenuContext value={show}>{props.children}</MenuContext>
+      <MenuContext value={props.open ?? show}>{props.children}</MenuContext>
     </DropdownMenuPrimitive.Root>
   );
 }
