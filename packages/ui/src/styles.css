@@ -82,3 +82,38 @@
   --color-planned: var(--planned);
   --color-frogged: var(--frogged);
 }
+
+/* Elevation: a surface lifted off the background by a 1px hairline ring in
+   `--input` (8% white in dark mode, 8% black in light mode). No gradient, no
+   drop shadow. Combine with any bg color. The ring replaces a border.
+   `elevation` is for strong fills (accent), `elevation-subtle` for neutral
+   surfaces; they differ only in their hover tint.
+
+   `elevation-hover` adds a hover state: a tint layer over the bg color.
+   `elevation` lightens on hover, `elevation-subtle` tints toward the text
+   color (currentColor). Set `--elevation-hover-tint` to change the hover
+   color. The tint is animatable: add `--elevation-tint` to the element's
+   transition-property. */
+@property --elevation-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@utility elevation {
+  --elevation-hover-tint: color-mix(in oklab, white 8%, transparent);
+  @apply ring-1 ring-input;
+  background-image: linear-gradient(var(--elevation-tint), var(--elevation-tint));
+}
+
+@utility elevation-subtle {
+  --elevation-hover-tint: color-mix(in oklab, currentColor 3%, transparent);
+  @apply ring-1 ring-input;
+  background-image: linear-gradient(var(--elevation-tint), var(--elevation-tint));
+}
+
+@utility elevation-hover {
+  @variant hover {
+    --elevation-tint: var(--elevation-hover-tint);
+  }
+}
