@@ -2,6 +2,14 @@ import { createContext, use, useState } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  menuContentClass,
+  menuIndicatorClass,
+  menuItemClass,
+  menuLabelClass,
+  menuRadioItemClass,
+  menuSeparatorClass,
+} from "../lib/menuStyles";
 import { cn } from "../lib/utils";
 
 const MenuContext = createContext<boolean | null | undefined>(null);
@@ -61,10 +69,7 @@ export function DropdownMenuContent({
               style={{
                 transformOrigin: `top ${side === "left" ? "right" : "left"}`,
               }}
-              className={cn(
-                "min-w-48 rounded-xl border border-border bg-popup p-1",
-                className,
-              )}
+              className={cn(menuContentClass, className)}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
@@ -90,10 +95,7 @@ export function DropdownMenuItem({
 }: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>) {
   return (
     <DropdownMenuPrimitive.Item
-      className={cn(
-        "grid h-8 cursor-default grid-cols-[1rem_1fr_1rem] items-center gap-3 rounded-lg px-2 text-sm hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn(menuItemClass, className)}
       {...props}
     >
       {children}
@@ -107,10 +109,7 @@ export function DropdownMenuSeparator({
 }: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>) {
   return (
     <DropdownMenuPrimitive.Separator
-      className={cn(
-        "-mx-1 my-1 h-[1px] bg-border dark:bg-neutral-700/80",
-        className,
-      )}
+      className={cn(menuSeparatorClass, className)}
       {...props}
     />
   );
@@ -135,7 +134,7 @@ export function DropdownMenuLabel({
 }: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>) {
   return (
     <DropdownMenuPrimitive.Label
-      className={cn("my-1 ml-2 text-xs text-muted-foreground", className)}
+      className={cn(menuLabelClass, className)}
       {...props}
     >
       {children}
@@ -162,10 +161,7 @@ export function DropdownMenuRadioItem({
 }: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem>) {
   return (
     <DropdownMenuPrimitive.RadioItem
-      className={cn(
-        "grid h-8 cursor-default grid-cols-[1rem_1fr_3rem] items-center gap-3 rounded-lg px-2 text-sm hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn(menuRadioItemClass, className)}
       {...props}
     >
       {children}
@@ -179,10 +175,7 @@ export function DropdownMenuRadioIndicator({
 }: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.ItemIndicator>) {
   return (
     <DropdownMenuPrimitive.ItemIndicator
-      className={cn(
-        "pointer-events-none justify-self-end text-transparent data-[state=checked]:text-muted-foreground",
-        className,
-      )}
+      className={cn(menuIndicatorClass, className)}
       {...props}
     >
       <Check className="size-4" />

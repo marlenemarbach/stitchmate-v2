@@ -1,5 +1,13 @@
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
 import { Check } from "lucide-react";
+import {
+  menuContentClass,
+  menuIndicatorClass,
+  menuItemClass,
+  menuLabelClass,
+  menuRadioItemClass,
+  menuSeparatorClass,
+} from "../lib/menuStyles";
 import { cn } from "../lib/utils";
 
 export function ContextMenu({
@@ -18,7 +26,7 @@ export function ContextMenuContent({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Content>) {
   return (
     <ContextMenuPrimitive.Content
-      className={cn("rounded-xl border border-border bg-popup p-1", className)}
+      className={cn(menuContentClass, className)}
       {...props}
     >
       {children}
@@ -44,10 +52,7 @@ export function ContextMenuItem({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Item>) {
   return (
     <ContextMenuPrimitive.Item
-      className={cn(
-        "grid h-9 cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-full px-3 text-sm hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn(menuItemClass, className)}
       {...props}
     >
       {children}
@@ -61,10 +66,7 @@ export function ContextMenuSeparator({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Separator>) {
   return (
     <ContextMenuPrimitive.Separator
-      className={cn(
-        "-mx-1 my-1 h-[1px] bg-border dark:bg-neutral-700/80",
-        className,
-      )}
+      className={cn(menuSeparatorClass, className)}
       {...props}
     />
   );
@@ -89,7 +91,7 @@ export function ContextMenuLabel({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Label>) {
   return (
     <ContextMenuPrimitive.Label
-      className={cn("my-1 ml-2 text-xs text-muted-foreground", className)}
+      className={cn(menuLabelClass, className)}
       {...props}
     >
       {children}
@@ -115,13 +117,10 @@ export function ContextMenuRadioIndicator({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.ItemIndicator>) {
   return (
     <ContextMenuPrimitive.ItemIndicator
-      className={cn(
-        "pointer-events-none justify-self-end text-transparent data-[state=checked]:text-muted-foreground",
-        className,
-      )}
+      className={cn(menuIndicatorClass, className)}
       {...props}
     >
-      <Check className="size-5" />
+      <Check className="size-4" />
     </ContextMenuPrimitive.ItemIndicator>
   );
 }
@@ -133,10 +132,7 @@ export function ContextMenuRadioItem({
 }: React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.RadioItem>) {
   return (
     <ContextMenuPrimitive.RadioItem
-      className={cn(
-        "grid h-8 cursor-default grid-cols-[1rem_1fr_1fr] items-center gap-2 rounded-lg px-2 text-sm hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn(menuRadioItemClass, className)}
       {...props}
     >
       {children}
