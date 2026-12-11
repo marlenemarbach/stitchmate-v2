@@ -92,6 +92,13 @@
       "when": 1743638400000,
       "tag": "0012_rename_finished_to_completed",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796669176025,
+      "tag": "0013_projects_user_id_idx",
+      "breakpoints": true
     }
   ]
 }

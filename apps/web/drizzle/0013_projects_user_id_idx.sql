@@ -1,0 +1,1 @@
+CREATE INDEX `projects_user_id_idx` ON `projects` (`user_id`);

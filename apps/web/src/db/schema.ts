@@ -1,5 +1,6 @@
 import { relations, sql } from "drizzle-orm";
 import {
+  index,
   integer,
   sqliteTable,
   text,
@@ -34,25 +35,29 @@ export const userRelations = relations(users, ({ many }) => ({
   projects: many(projects),
 }));
 
-export const projects = sqliteTable("projects", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  userId: text()
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  count: integer().notNull().default(1),
-  direction: integer().notNull().default(1),
-  name: text({ length: 30 }).notNull(),
-  createdAt: text()
-    .notNull()
-    .default(sql`(current_timestamp)`),
-  updatedAt: text()
-    .notNull()
-    .default(sql`(current_timestamp)`)
-    .$onUpdate(() => sql`(current_timestamp)`),
-  status: text({ enum: ["planned", "wip", "completed", "frogged"] })
-    .notNull()
-    .default("wip"),
-});
+export const projects = sqliteTable(
+  "projects",
+  {
+    id: integer().primaryKey({ autoIncrement: true }),
+    userId: text()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    count: integer().notNull().default(1),
+    direction: integer().notNull().default(1),
+    name: text({ length: 30 }).notNull(),
+    createdAt: text()
+      .notNull()
+      .default(sql`(current_timestamp)`),
+    updatedAt: text()
+      .notNull()
+      .default(sql`(current_timestamp)`)
+      .$onUpdate(() => sql`(current_timestamp)`),
+    status: text({ enum: ["planned", "wip", "completed", "frogged"] })
+      .notNull()
+      .default("wip"),
+  },
+  (table) => [index("projects_user_id_idx").on(table.userId)],
+);
 
 export const projectRelations = relations(projects, ({ one }) => ({
   subCounter: one(subCounters),
