@@ -7,6 +7,10 @@ export type ActionResponse = {
   error?: string;
 };
 
+export type SignInResponse = ActionResponse & {
+  redirectTo?: string;
+};
+
 export type ProjectActionResponse = ActionResponse & {
   project?: ProjectWithSubCounter | Project;
 };

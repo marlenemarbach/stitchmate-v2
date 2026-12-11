@@ -11,9 +11,16 @@ import {
   upgradeUser,
   verifyPassword,
 } from "@/lib/auth";
-import { getCurrentUser, getUserByEmail } from "@/lib/dal";
-import { mockDelay } from "@/lib/utils";
-import { type ActionResponse } from "./types";
+import {
+  getCurrentUser,
+  getLastTouchedProject,
+  getUserByEmail,
+} from "@/lib/dal";
+import { OPEN_LIST_PARAM } from "@/lib/projectList";
+import { type ActionResponse, type SignInResponse } from "./types";
+
+// for testing
+// import { mockDelay } from "@/lib/utils";
 
 const AuthSchema = z.object({
   email: z.email({ error: "Please enter a valid email." }).trim(),
@@ -65,11 +72,12 @@ export async function signUp(formData: FormData): Promise<ActionResponse> {
   };
 }
 
-export async function signIn(formData: FormData): Promise<ActionResponse> {
+export async function signIn(formData: FormData): Promise<SignInResponse> {
   const validatedFields = AuthSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
   });
+
   if (!validatedFields.success)
     return {
       success: false,
@@ -111,7 +119,15 @@ export async function signIn(formData: FormData): Promise<ActionResponse> {
 
   const success = await createSession(user.id);
   if (success) {
-    return { success: true, message: "signed in successfully" };
+    // TODO: store a `users.last_project_id` pointer so opening a project also counts.
+    const lastTouched = await getLastTouchedProject(user.id);
+    return {
+      success: true,
+      message: "signed in successfully",
+      redirectTo: lastTouched
+        ? `/projects/${lastTouched.id}`
+        : `/projects?${OPEN_LIST_PARAM}`,
+    };
   }
 
   return {
