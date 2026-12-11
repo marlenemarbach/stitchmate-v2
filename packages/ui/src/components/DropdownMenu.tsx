@@ -1,6 +1,6 @@
 import { createContext, use, useState } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   menuContentClass,
@@ -180,5 +180,73 @@ export function DropdownMenuRadioIndicator({
     >
       <Check className="size-4" />
     </DropdownMenuPrimitive.ItemIndicator>
+  );
+}
+
+/** A menu row that toggles on its own, e.g. one of several filter values. */
+export function DropdownMenuCheckboxItem({
+  className,
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem>) {
+  return (
+    <DropdownMenuPrimitive.CheckboxItem
+      className={cn(menuRadioItemClass, className)}
+      {...props}
+    >
+      {children}
+    </DropdownMenuPrimitive.CheckboxItem>
+  );
+}
+
+export function DropdownMenuSub(
+  props: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Sub>,
+) {
+  return <DropdownMenuPrimitive.Sub {...props} />;
+}
+
+/**
+ * A row that opens a submenu. Put the current value of the submenu in
+ * `value`, so the menu shows it without opening the submenu.
+ */
+export function DropdownMenuSubTrigger({
+  className,
+  children,
+  value,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
+  value?: React.ReactNode;
+}) {
+  return (
+    <DropdownMenuPrimitive.SubTrigger
+      className={cn(
+        menuItemClass,
+        "grid-cols-[auto_1fr_1rem] data-[state=open]:bg-foreground/5",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <span className="justify-self-end truncate text-muted-foreground">
+        {value}
+      </span>
+      <ChevronRight className="text-muted-foreground" />
+    </DropdownMenuPrimitive.SubTrigger>
+  );
+}
+
+export function DropdownMenuSubContent({
+  className,
+  sideOffset = 6,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>) {
+  return (
+    <DropdownMenuPrimitive.Portal>
+      <DropdownMenuPrimitive.SubContent
+        sideOffset={sideOffset}
+        className={cn(menuContentClass, "z-50", className)}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
   );
 }

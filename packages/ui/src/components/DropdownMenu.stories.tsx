@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Ellipsis, Pencil, Trash } from "lucide-react";
+import { Ellipsis, ListFilter, Pencil, Trash } from "lucide-react";
 import { expect, fn, screen, waitFor } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { Button } from "./Button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -12,6 +13,9 @@ import {
   DropdownMenuRadioIndicator,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "./DropdownMenu";
 import { type ProjectStatus, StatusBadge } from "./StatusBadge";
@@ -115,5 +119,105 @@ export const ChangeStatus = meta.story({
       await screen.findByRole("menuitemradio", { name: /completed/i }),
     ).toHaveAttribute("aria-checked", "true");
     await expect(onDelete).not.toHaveBeenCalled();
+  },
+});
+
+const onFilterChange = fn();
+
+/**
+ * A filter menu: one row per filter shows its current value and opens a
+ * submenu. Status takes several values, Last knit one.
+ */
+export const FilterSubmenus = meta.story({
+  beforeEach: () => {
+    onFilterChange.mockClear();
+  },
+  parameters: { docs: { story: { inline: false, height: "360px" } } },
+  render: function Render(args) {
+    const [selected, setSelected] = useState<ProjectStatus[]>(["wip"]);
+    const [knit, setKnit] = useState("any");
+    const knitLabels: Record<string, string> = {
+      any: "Any time",
+      "30d": "Past 30 days",
+      older: "Over a year ago",
+    };
+    return (
+      <DropdownMenu {...args}>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary" size="icon" aria-label="Filter">
+            <ListFilter />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="bottom" align="start" className="w-64">
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger
+              value={selected.length ? selected.join(", ") : "Any"}
+            >
+              Status
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              {statuses.map((s) => (
+                <DropdownMenuCheckboxItem
+                  key={s}
+                  checked={selected.includes(s)}
+                  onSelect={(e) => e.preventDefault()}
+                  onCheckedChange={(checked) => {
+                    const next = checked
+                      ? [...selected, s]
+                      : selected.filter((v) => v !== s);
+                    setSelected(next);
+                    onFilterChange(next);
+                  }}
+                >
+                  <StatusBadge className="size-4" status={s} />
+                  {s}
+                  <DropdownMenuRadioIndicator />
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger value={knitLabels[knit]}>
+              Last knit
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuRadioGroup value={knit} onValueChange={setKnit}>
+                {Object.entries(knitLabels).map(([value, label]) => (
+                  <DropdownMenuRadioItem
+                    key={value}
+                    value={value}
+                    className="grid-cols-[1fr_1rem]"
+                  >
+                    {label}
+                    <DropdownMenuRadioIndicator />
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Filter" }));
+    const status = await screen.findByRole("menuitem", { name: /status/i });
+    await expect(status).toHaveTextContent("wip");
+
+    // Keyboard: open the submenu, move to "completed", toggle it.
+    status.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const completed = await screen.findByRole("menuitemcheckbox", {
+      name: /completed/i,
+    });
+    await waitFor(() =>
+      expect(
+        screen.getByRole("menuitemcheckbox", { name: /planned/i }),
+      ).toHaveFocus(),
+    );
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+
+    await expect(onFilterChange).toHaveBeenCalledWith(["wip", "completed"]);
+    await expect(completed).toHaveAttribute("aria-checked", "true");
   },
 });
