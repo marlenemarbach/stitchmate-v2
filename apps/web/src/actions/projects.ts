@@ -59,6 +59,8 @@ export async function createProject(data: {
     };
   }
 
+  revalidatePath("/projects", "layout");
+
   return {
     success: true,
     message: "Project created successfully",
@@ -124,7 +126,7 @@ export async function updateProject(
       error: "failed",
     };
   }
-  revalidatePath("projects");
+  revalidatePath("/projects", "layout");
 
   return {
     success: true,
@@ -148,7 +150,7 @@ export async function deleteProject(
       error: "failed",
     };
   }
-  revalidatePath("projects");
+  revalidatePath("/projects", "layout");
   return {
     success: true,
     message: "Project deleted successfully",

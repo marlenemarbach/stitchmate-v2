@@ -1,10 +1,29 @@
+import { redirect } from "next/navigation";
 import { GuestUserToast } from "@/components/GuestUserToast";
+import { Header } from "@/components/Header";
+import { ProjectListProvider } from "@/components/project-list/ProjectListContext";
+import { ProjectSidebar } from "@/components/project-list/ProjectSidebar";
+import { getCurrentUser, getProjectListVersion } from "@/lib/dal";
 
-export default function ProjectLayout({ children }: React.PropsWithChildren) {
+export default async function ProjectLayout({
+  children,
+}: React.PropsWithChildren) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const version = await getProjectListVersion(user.id);
+
   return (
-    <>
-      {children}
+    <ProjectListProvider version={version}>
+      <div className="flex h-dvh flex-col">
+        <Header isGuest={user.role === "guest"} />
+        <div className="flex min-h-0 flex-1">
+          <ProjectSidebar />
+          <div className="relative flex min-w-0 flex-1 flex-col overflow-y-auto [contain:layout]">
+            {children}
+          </div>
+        </div>
+      </div>
       <GuestUserToast />
-    </>
+    </ProjectListProvider>
   );
 }

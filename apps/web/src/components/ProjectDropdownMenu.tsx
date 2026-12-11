@@ -22,6 +22,7 @@ type ProjectdropdownMenuProps = {
   setShowDeleteDialog: React.Dispatch<React.SetStateAction<boolean>>;
   onStatusChange: (status: ProjectStatus) => void;
   status: ProjectStatus;
+  label?: string;
 };
 
 export function ProjectDropdownMenu({
@@ -29,6 +30,7 @@ export function ProjectDropdownMenu({
   setShowEditDialog,
   onStatusChange,
   status,
+  label = "Project actions",
 }: ProjectdropdownMenuProps) {
   return (
     <DropdownMenu>
@@ -37,6 +39,7 @@ export function ProjectDropdownMenu({
           className="row-start-1 row-end-3 my-auto place-self-end hover:bg-transparent sm:row-span-1 dark:hover:bg-transparent dark:hover:text-foreground dark:focus-visible:text-foreground dark:data-[state=open]:text-foreground"
           variant="ghost"
           size="icon"
+          aria-label={label}
         >
           <Ellipsis />
         </Button>

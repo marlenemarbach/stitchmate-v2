@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { memo, useState, useTransition } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
 import {
   ContextMenu,
@@ -14,55 +15,64 @@ import {
   ContextMenuTrigger,
 } from "@stitchmate/ui/ContextMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
-import { cva } from "class-variance-authority";
 import { toast } from "sonner";
 import { updateProject } from "@/actions/projects";
 import { PROJECT_STATUSES } from "@/lib/constants";
+import { type ProjectListPageItem, getCreatedAtLabel } from "@/lib/projectList";
 import { type Project, ProjectStatus } from "@/lib/types";
-import { calculateTimeSince } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { DeleteProjectDialog } from "./DeleteProjectDialog";
 import { EditProjectDialog } from "./EditProjectDialog";
 import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
-import { ProjectStatusMenu } from "./ProjectStatusMenu";
 
-export type ProjectListLayout = "list" | "cards";
+function HighlightedName({ name, hits }: { name: string; hits: number[] }) {
+  if (!hits.length) return name;
+  const hit = new Set(hits);
+  const parts: { text: string; match: boolean }[] = [];
+  for (let i = 0; i < name.length; i++) {
+    const match = hit.has(i);
+    const last = parts[parts.length - 1];
+    if (last && last.match === match) last.text += name[i];
+    else parts.push({ text: name[i], match });
+  }
+  return parts.map((part, i) =>
+    part.match ? (
+      <span
+        key={i}
+        className="font-semibold underline decoration-foreground/60 underline-offset-3"
+      >
+        {part.text}
+      </span>
+    ) : (
+      part.text
+    ),
+  );
+}
 
-const projectListItemVariants = cva(
-  "cursor-default focus-visible:outline-none",
-  {
-    variants: {
-      layout: {
-        list: "col-span-2 grid min-h-11 grid-cols-subgrid items-center gap-x-2 gap-y-1 border-b border-border/50 px-4 py-3 focus-visible:bg-foreground/3 sm:col-span-4 sm:rounded-full sm:border-none sm:py-2 sm:focus-within:bg-foreground/3 sm:hover:bg-foreground/3 sm:has-[[data-state=open]]:bg-foreground/3",
-        cards:
-          "flex min-h-28 flex-col justify-between gap-3 rounded-xl p-4 elevation-subtle elevation-hover focus-visible:inset-ring-[1.5px] focus-visible:ring-ring",
-      },
-    },
-  },
-);
-
-export function ProjectListItem({
+export const ProjectListItem = memo(function ProjectListItem({
   project,
-  layout,
+  now,
+  timeZone,
 }: {
-  project: Project;
-  layout: ProjectListLayout;
+  project: ProjectListPageItem;
+  now: Date;
+  timeZone: string;
 }) {
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-
   const [isPending, startTransition] = useTransition();
+  const href = `/projects/${project.id}`;
+  const isCurrent = usePathname() === href;
 
   function updateProjectStatus(newStatus: ProjectStatus) {
     if (newStatus === project.status) return;
 
     startTransition(async () => {
-      const data = { status: newStatus };
       try {
-        const result = await updateProject(data, project.id);
+        const result = await updateProject({ status: newStatus }, project.id);
         if (!result.success) {
           toast.error(`Something went wrong while updating ${project.name}`);
         }
-        return;
       } catch (e) {
         console.error("update project status error:", e);
         toast.error(`Something went wrong while updating ${project.name}`);
@@ -70,57 +80,45 @@ export function ProjectListItem({
     });
   }
 
-  const statusMenu = (
-    <ProjectStatusMenu
-      status={project.status}
-      onStatusChange={updateProjectStatus}
-      isPending={isPending}
-    />
-  );
-  const timeSince = (
-    <p className="mt-0.5 text-sm text-muted-foreground sm:mt-0">
-      {calculateTimeSince(project.updatedAt)}
-    </p>
-  );
-  const dropdownMenu = (
-    <ProjectDropdownMenu
-      status={project.status}
-      onStatusChange={updateProjectStatus}
-      setShowDeleteDialog={setShowDeleteDialog}
-      setShowEditDialog={setShowEditDialog}
-    />
-  );
+  const created = getCreatedAtLabel(project, now, timeZone);
+
+  const dialogProject = {
+    id: project.id,
+    name: project.name,
+    status: project.status,
+  } as Project;
 
   return (
-    <>
+    <li className="group/item relative [contain-intrinsic-size:auto_3.25rem] [content-visibility:auto]">
       <ContextMenu>
         <ContextMenuTrigger asChild>
           <Link
-            className={projectListItemVariants({ layout })}
-            href={`/projects/${project.id}`}
+            href={href}
+            aria-current={isCurrent ? "page" : undefined}
+            aria-label={`${project.name}, ${project.status}, ${created}`}
             data-list-item
-          >
-            {layout === "cards" ? (
-              <>
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-medium text-balance">{project.name}</h3>
-                  <div className="-mt-1.5 -mr-2">{dropdownMenu}</div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {statusMenu}
-                  {timeSince}
-                </div>
-              </>
-            ) : (
-              <>
-                <h3 className="font-medium text-balance">{project.name}</h3>
-                <div className="align-center row-start-2 grid grid-cols-[20px_auto] sm:col-span-2 sm:row-start-auto sm:grid-cols-subgrid">
-                  {statusMenu}
-                  {timeSince}
-                </div>
-                {dropdownMenu}
-              </>
+            className={cn(
+              "flex min-h-[3.25rem] cursor-default flex-col justify-center gap-0.5 rounded-lg py-1.5 pr-12 pl-3 focus-visible:outline-none",
+              "hover:bg-foreground/4 focus-visible:bg-foreground/6 focus-visible:inset-ring-[1.5px] focus-visible:inset-ring-ring",
+              "group-has-[[data-state=open]]/item:bg-foreground/4 aria-[current=page]:bg-foreground/10 data-[state=open]:bg-foreground/4",
+              isPending && "animate-pulse",
             )}
+          >
+            <span className="truncate font-medium" aria-hidden>
+              <HighlightedName name={project.name} hits={project.hits} />
+            </span>
+            <span
+              className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground"
+              aria-hidden
+            >
+              <StatusBadge
+                className="size-3.5 shrink-0"
+                status={project.status}
+              />
+              <span>{project.status}</span>
+              <span>·</span>
+              <span className="truncate">{created}</span>
+            </span>
           </Link>
         </ContextMenuTrigger>
 
@@ -151,16 +149,26 @@ export function ProjectListItem({
         </ContextMenuContent>
       </ContextMenu>
 
+      <div className="absolute inset-y-0 right-1 flex items-center transition-opacity duration-150 ease-[ease] lg:opacity-0 lg:group-focus-within/item:opacity-100 lg:group-hover/item:opacity-100 lg:group-has-[[data-state=open]]/item:opacity-100">
+        <ProjectDropdownMenu
+          label={`Actions for ${project.name}`}
+          status={project.status}
+          onStatusChange={updateProjectStatus}
+          setShowDeleteDialog={setShowDeleteDialog}
+          setShowEditDialog={setShowEditDialog}
+        />
+      </div>
+
       <EditProjectDialog
-        project={project}
+        project={dialogProject}
         open={showEditDialog}
         setOpen={setShowEditDialog}
       />
       <DeleteProjectDialog
-        project={project}
+        project={dialogProject}
         open={showDeleteDialog}
         setOpen={setShowDeleteDialog}
       />
-    </>
+    </li>
   );
-}
+});

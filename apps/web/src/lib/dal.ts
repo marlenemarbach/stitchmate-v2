@@ -2,12 +2,11 @@
 
 import { cache } from "react";
 import { connection } from "next/server";
-import { and, count, eq, sql } from "drizzle-orm";
+import { and, count, desc, eq, inArray, max, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { projects, subCounters, users } from "@/db/schema";
 import { ProjectData } from "../actions/projects";
 import { getSession } from "./auth";
-import { ProjectOrderParams, generateOrderByClause } from "./helper";
 import { ProjectStatus, ProjectWithSubCounter, SubCounter } from "./types";
 
 /* --------------------------------------------------------------------------
@@ -39,22 +38,40 @@ export async function getUserByEmail(email: string) {
  *  Projects
  * ------------------------------------------------------------------------*/
 
-export async function getProjectsByUserId(
-  userId: string,
-  order: ProjectOrderParams,
-  page: number,
-  pageLenght: number,
-) {
-  const orderByClause = generateOrderByClause(order);
-  const offset = (page - 1) * 20;
+export async function getProjectListIndex(userId: string) {
+  return db
+    .select({
+      id: projects.id,
+      name: projects.name,
+      status: projects.status,
+      createdAt: projects.createdAt,
+      updatedAt: projects.updatedAt,
+    })
+    .from(projects)
+    .where(eq(projects.userId, userId));
+}
 
-  const result = await db.query.projects.findMany({
-    where: eq(projects.userId, userId),
-    orderBy: orderByClause,
-    limit: pageLenght,
-    offset,
-  });
-  return result;
+export async function getLastTouchedProject(userId: string) {
+  const result = await db
+    .select({ id: projects.id, name: projects.name })
+    .from(projects)
+    .where(
+      and(
+        eq(projects.userId, userId),
+        inArray(projects.status, ["wip", "planned"]),
+      ),
+    )
+    .orderBy(desc(projects.updatedAt), desc(projects.id))
+    .limit(1);
+  return result[0] ?? null;
+}
+
+export async function getProjectListVersion(userId: string) {
+  const result = await db
+    .select({ count: count(), updatedAt: max(projects.updatedAt) })
+    .from(projects)
+    .where(eq(projects.userId, userId));
+  return `${result[0].count}:${result[0].updatedAt ?? ""}`;
 }
 
 export async function getProjectById(id: number, userId: string) {
@@ -65,18 +82,6 @@ export async function getProjectById(id: number, userId: string) {
     },
   });
   return (project as ProjectWithSubCounter) || null;
-}
-
-export async function getNumberOfProjectPages(
-  userId: string,
-  pageLength: number,
-) {
-  const result = await db
-    .select({ count: count() })
-    .from(projects)
-    .where(eq(projects.userId, userId));
-
-  return Math.max(Math.ceil(result[0].count / pageLength), 1);
 }
 
 export async function createProjectByUserId(

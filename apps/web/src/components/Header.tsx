@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { SignOutButton } from "./SignOutButton";
+import { CreateProjectDialog } from "./CreateProjectDialog";
 import { SignUpButton } from "./SignUpButton";
+import { HeaderSearch } from "./header/HeaderSearch";
+import { OptionsMenu } from "./header/OptionsMenu";
+import { SidebarToggle } from "./header/SidebarToggle";
 import { Logo } from "./svg/Logo";
 
 export function Header({
@@ -14,15 +17,20 @@ export function Header({
   return (
     <header
       className={cn(
-        "flex items-center justify-between bg-background px-4 py-3",
+        "flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 lg:pl-2.5",
         className,
       )}
     >
-      <Link href="/projects" className="cursor-default">
-        <Logo className="h-[1.125rem]" />
-      </Link>
-      <div className="flex items-center gap-4">
-        {isGuest ? <SignUpButton /> : <SignOutButton />}
+      <div className="flex items-center gap-2">
+        <SidebarToggle />
+        <Link href="/projects" className="cursor-default">
+          <Logo className="h-[1.125rem]" />
+        </Link>
+      </div>
+      <HeaderSearch />
+      <div className="flex items-center gap-2">
+        <CreateProjectDialog />
+        {isGuest ? <SignUpButton /> : <OptionsMenu />}
       </div>
     </header>
   );

@@ -20,9 +20,9 @@ export function CreateProjectDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen} isDrawer>
       <DialogTrigger asChild>
-        <Button size="small" className="w-8 sm:w-fit" aria-label="Add Project">
+        <Button size="small" className="w-8 sm:w-fit" aria-label="New project">
           <Plus className="stroke-3" />
-          <span className="hidden sm:flex">Add Project</span>
+          <span className="hidden sm:flex">New project</span>
         </Button>
       </DialogTrigger>
       <DialogContent>
