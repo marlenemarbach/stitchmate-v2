@@ -1,5 +1,5 @@
-import { setupTestDb } from "@/db/testSetup";
 import { describe, expect, test } from "bun:test";
+import { setupTestDb } from "@/db/testSetup";
 import { createUser } from "./auth";
 
 setupTestDb();

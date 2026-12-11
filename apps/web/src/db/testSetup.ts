@@ -7,7 +7,11 @@ export function setupTestDb() {
   let db: LibSQLDatabase<typeof schema>;
 
   beforeEach(async () => {
-    db = drizzle(":memory:", { schema });
+    db = drizzle({
+      connection: ":memory:",
+      schema,
+      casing: "snake_case",
+    });
     await migrate(db, { migrationsFolder: "./drizzle" });
     mock.module("@/db", () => ({ db }));
   });

@@ -1,7 +1,7 @@
-import { users } from "@/db/schema";
-import { setupTestDb } from "@/db/testSetup";
 import { describe, expect, mock, test } from "bun:test";
 import { eq } from "drizzle-orm";
+import { users } from "@/db/schema";
+import { setupTestDb } from "@/db/testSetup";
 import { signUp } from "./auth";
 
 const testDb = setupTestDb();
