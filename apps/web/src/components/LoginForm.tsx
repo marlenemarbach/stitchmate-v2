@@ -38,7 +38,7 @@ export function LoginForm() {
         case "USER": {
           try {
             const result = await signIn(payload.formData);
-            if (result.success) router.push(result.redirectTo ?? "/projects");
+            if (result.success) router.push("/projects/continue");
             return result;
           } catch (e) {
             console.error("Sign in error:", e);

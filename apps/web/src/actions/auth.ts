@@ -11,13 +11,8 @@ import {
   upgradeUser,
   verifyPassword,
 } from "@/lib/auth";
-import {
-  getCurrentUser,
-  getLastTouchedProject,
-  getUserByEmail,
-} from "@/lib/dal";
-import { OPEN_LIST_PARAM } from "@/lib/projectList";
-import { type ActionResponse, type SignInResponse } from "./types";
+import { getCurrentUser, getUserByEmail } from "@/lib/dal";
+import { type ActionResponse } from "./types";
 
 // for testing
 // import { mockDelay } from "@/lib/utils";
@@ -72,7 +67,7 @@ export async function signUp(formData: FormData): Promise<ActionResponse> {
   };
 }
 
-export async function signIn(formData: FormData): Promise<SignInResponse> {
+export async function signIn(formData: FormData): Promise<ActionResponse> {
   const validatedFields = AuthSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -119,15 +114,7 @@ export async function signIn(formData: FormData): Promise<SignInResponse> {
 
   const success = await createSession(user.id);
   if (success) {
-    // TODO: store a `users.last_project_id` pointer so opening a project also counts.
-    const lastTouched = await getLastTouchedProject(user.id);
-    return {
-      success: true,
-      message: "signed in successfully",
-      redirectTo: lastTouched
-        ? `/projects/${lastTouched.id}`
-        : `/projects?${OPEN_LIST_PARAM}`,
-    };
+    return { success: true, message: "signed in successfully" };
   }
 
   return {
