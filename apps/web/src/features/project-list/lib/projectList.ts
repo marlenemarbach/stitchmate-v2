@@ -1,4 +1,4 @@
-import { type ProjectStatus } from "@/features/projects";
+import { type ProjectStatus } from "@/features/projects/types/project";
 import { formatRelativeDate, getCalendarDay, parseDbDate } from "./dates";
 
 /* --------------------------------------------------------------------------

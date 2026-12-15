@@ -11,8 +11,8 @@ import {
   hashPassword,
   upgradeUser,
   verifyPassword,
-} from "./auth";
-import { getAuthenticatedUser, getUserByEmail } from "./queries";
+} from "../lib/auth";
+import { getAuthenticatedUser, getUserByEmail } from "../queries/authQueries";
 
 // for testing
 // import { mockDelay } from "@/shared/utils";

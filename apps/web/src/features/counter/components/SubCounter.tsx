@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { type SubCounter } from "@/features/projects";
+import { type SubCounter } from "@/features/projects/types/project";
 import { cn } from "@/shared/utils";
 import { useCount } from "../contexts/CountContext";
 

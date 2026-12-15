@@ -16,16 +16,13 @@ import {
 } from "@stitchmate/ui/ContextMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { toast } from "sonner";
-import {
-  DeleteProjectDialog,
-  EditProjectDialog,
-  type Project,
-  type ProjectStatus,
-  updateProject,
-} from "@/features/projects";
+import { DeleteProjectDialog } from "@/features/projects/components/DeleteProjectDialog";
+import { EditProjectDialog } from "@/features/projects/components/EditProjectDialog";
+import { type Project, type ProjectStatus } from "@/features/projects/types/project";
+import { updateProject } from "@/features/projects/actions/projectActions";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import { cn } from "@/shared/utils";
-import { type ProjectListPageItem, getCreatedAtLabel } from "../projectList";
+import { type ProjectListPageItem, getCreatedAtLabel } from "../lib/projectList";
 import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
 
 function HighlightedName({ name, hits }: { name: string; hits: number[] }) {

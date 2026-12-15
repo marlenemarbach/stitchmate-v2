@@ -1,4 +1,3 @@
-import "server-only";
 import { count, eq, max } from "drizzle-orm";
 import { db } from "@/shared/db";
 import { projects } from "@/shared/db/schema";

@@ -10,10 +10,8 @@ import {
 import { Switch } from "@stitchmate/ui/Switch";
 import { ChevronRight, ChevronsUpDown } from "lucide-react";
 import { toast } from "sonner";
-import {
-  type ProjectWithSubCounter,
-  updateSubCounter,
-} from "@/features/projects";
+import { type ProjectWithSubCounter } from "@/features/projects/types/project";
+import { updateSubCounter } from "@/features/projects/actions/projectActions";
 import { useCount } from "../contexts/CountContext";
 import { CountDialog } from "./CountDialog";
 import { CountDirectionToggle } from "./CountDirectionToggle";

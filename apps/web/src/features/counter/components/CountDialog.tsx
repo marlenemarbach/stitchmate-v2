@@ -20,7 +20,7 @@ import {
   SpinButtonLabel,
 } from "@stitchmate/ui/SpinButton";
 import { IterationCw, Loader } from "lucide-react";
-import { MAX_COUNT, MIN_COUNT } from "@/features/projects";
+import { MAX_COUNT, MIN_COUNT } from "@/features/projects/lib/projectSchema";
 import { useCount } from "../contexts/CountContext";
 
 export function CountDialog({

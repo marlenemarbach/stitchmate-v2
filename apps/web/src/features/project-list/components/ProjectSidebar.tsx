@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useProjectList } from "../ProjectListContext";
+import { useProjectList } from "../contexts/ProjectListContext";
 import { ProjectListPanel } from "./ProjectListPanel";
 
 // w-80 panel + ml-4 gutter

@@ -2,7 +2,7 @@
 
 import { Button } from "@stitchmate/ui/Button";
 import { Search, X } from "lucide-react";
-import { useProjectList } from "../ProjectListContext";
+import { useProjectList } from "../contexts/ProjectListContext";
 
 export function ProjectSearchField({ autoFocus }: { autoFocus?: boolean }) {
   const { filters, setQuery, list } = useProjectList();

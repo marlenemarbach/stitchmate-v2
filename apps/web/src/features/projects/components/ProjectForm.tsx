@@ -12,9 +12,9 @@ import { Input } from "@stitchmate/ui/Input";
 import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { type ActionResponse } from "@/shared/actionResponse";
-import { createProject, updateProject } from "../actions";
-import { type ProjectData } from "../projectSchema";
-import { type Project, type ProjectActionResponse } from "../types";
+import { createProject, updateProject } from "../actions/projectActions";
+import { type ProjectData } from "../lib/projectSchema";
+import { type Project, type ProjectActionResponse } from "../types/project";
 import { StatusRadioGroup } from "./StatusRadioGroup";
 
 const initialState: ActionResponse = {

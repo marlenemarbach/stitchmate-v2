@@ -9,14 +9,10 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
-import {
-  MAX_COUNT,
-  MIN_COUNT,
-  type Project,
-  updateProject,
-  updateProjectCount,
-} from "@/features/projects";
-import { type CountDirection } from "../types";
+import { MAX_COUNT, MIN_COUNT } from "@/features/projects/lib/projectSchema";
+import { type Project } from "@/features/projects/types/project";
+import { updateProject, updateProjectCount } from "@/features/projects/actions/projectActions";
+import { type CountDirection } from "../types/counter";
 
 type CountContextValue = {
   /** The count on screen, including rows that are still being saved. */

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { OPEN_LIST_PARAM } from "@/features/project-list";
-import { getLastTouchedProject } from "@/features/projects/server";
+import { OPEN_LIST_PARAM } from "@/features/project-list/lib/projectList";
+import { getLastTouchedProject } from "@/features/projects/queries/projectQueries";
 
 // A route handler instead of a page, so the projects layout first mounts on the final URL and can read OPEN_LIST_PARAM.
 export async function GET() {

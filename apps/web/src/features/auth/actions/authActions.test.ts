@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from "bun:test";
 import { eq } from "drizzle-orm";
 import { users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
-import { signUp } from "./actions";
+import { signUp } from "./authActions";
 
 const testDb = setupTestDb();
 

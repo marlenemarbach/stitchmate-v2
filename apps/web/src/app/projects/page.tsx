@@ -1,5 +1,6 @@
-import { ProjectListPanel, ProjectsHome } from "@/features/project-list";
-import { getLastTouchedProject } from "@/features/projects/server";
+import { ProjectListPanel } from "@/features/project-list/components/ProjectListPanel";
+import { ProjectsHome } from "@/features/project-list/components/ProjectsHome";
+import { getLastTouchedProject } from "@/features/projects/queries/projectQueries";
 
 export default async function ProjectsPage() {
   const lastTouched = await getLastTouchedProject();

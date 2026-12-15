@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { CounterWithToolbar } from "@/features/counter/server";
-import { getProjectById } from "@/features/projects/server";
+import { CounterWithToolbar } from "@/features/counter/components/CounterWithToolbar";
+import { getProjectById } from "@/features/projects/queries/projectQueries";
 import { CounterTitle } from "./_components/CounterTitle";
 
 export default async function Project({

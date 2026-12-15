@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import z from "zod";
-import { getAuthenticatedUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/queries/authQueries";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import {
   DEFAULT_VIEW,
@@ -10,9 +10,9 @@ import {
   PROJECT_LIST_SORTS,
   type ProjectListPage,
   UPDATED_RANGES,
-} from "./projectList";
-import { queryProjectList } from "./projectListQuery";
-import { getProjectListIndex } from "./queries";
+} from "../lib/projectList";
+import { queryProjectList } from "../lib/projectListQuery";
+import { getProjectListIndex } from "../queries/projectListQueries";
 
 const MAX_LIMIT = 300;
 

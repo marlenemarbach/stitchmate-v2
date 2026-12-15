@@ -10,7 +10,7 @@ import { motion } from "motion/react";
 import { type ActionResponse } from "@/shared/actionResponse";
 import { Link } from "@/shared/ui/Link";
 import { Logo } from "@/shared/ui/Logo";
-import { signIn, signInAsGuest } from "../actions";
+import { signIn, signInAsGuest } from "../actions/authActions";
 
 const initialState: ActionResponse = {
   success: false,

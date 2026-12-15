@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog, DialogContent } from "@stitchmate/ui/Dialog";
-import { type Project } from "../types";
+import { type Project } from "../types/project";
 import { ProjectForm } from "./ProjectForm";
 
 type EditProjectProps = {

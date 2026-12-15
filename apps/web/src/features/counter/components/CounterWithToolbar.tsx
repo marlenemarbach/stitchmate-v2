@@ -1,4 +1,4 @@
-import { type ProjectWithSubCounter } from "@/features/projects";
+import { type ProjectWithSubCounter } from "@/features/projects/types/project";
 import { CountProvider } from "../contexts/CountContext";
 import { Counter } from "./Counter";
 import { CounterMenu } from "./CounterMenu";

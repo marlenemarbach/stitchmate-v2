@@ -12,14 +12,14 @@ import {
   DropdownMenuTrigger,
 } from "@stitchmate/ui/DropdownMenu";
 import { ArrowDownUp } from "lucide-react";
-import { useProjectList } from "../ProjectListContext";
+import { useProjectList } from "../contexts/ProjectListContext";
 import {
   PROJECT_LIST_GROUPS,
   PROJECT_LIST_SORTS,
   type ProjectListGroup,
   type ProjectListOrder,
   type ProjectListSort,
-} from "../projectList";
+} from "../lib/projectList";
 
 const SORT_LABELS: Record<ProjectListSort, string> = {
   created: "Date created",

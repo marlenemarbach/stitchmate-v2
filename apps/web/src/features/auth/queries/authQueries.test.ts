@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import { users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
-import { generateJWT } from "./auth";
+import { generateJWT } from "../lib/auth";
 
 const getDb = setupTestDb();
 let token: string | undefined;
@@ -11,7 +11,7 @@ mock.module("next/headers", () => ({
   cookies: async () => ({ get: () => token && { value: token } }),
 }));
 
-const { getAuthenticatedUser } = await import("./queries");
+const { getAuthenticatedUser } = await import("./authQueries");
 
 describe("getAuthenticatedUser", () => {
   test("returns only the id and role of the signed-in user", async () => {

@@ -1,3 +1,4 @@
+import "server-only";
 import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 

@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test";
 import { eq } from "drizzle-orm";
-// eslint-disable-next-line import/no-restricted-paths -- signs in with a real token
-import { generateJWT } from "@/features/auth/auth";
+import { generateJWT } from "@/features/auth/lib/auth";
 import { projects, subCounters, users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
 
@@ -21,7 +20,7 @@ const {
   updateProjectById,
   updateProjectCountById,
   updateSubCounterByProjectId,
-} = await import("./queries");
+} = await import("./projectQueries");
 
 async function signInAs(userId: string) {
   token = await generateJWT({ userId });

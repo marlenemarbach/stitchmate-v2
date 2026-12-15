@@ -14,8 +14,8 @@ import {
   DialogTitle,
 } from "@stitchmate/ui/Dialog";
 import { toast } from "sonner";
-import { deleteProject } from "../actions";
-import { type Project } from "../types";
+import { deleteProject } from "../actions/projectActions";
+import { type Project } from "../types/project";
 
 type DeleteProjectProps = {
   project: Project;

@@ -1,10 +1,9 @@
-import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/shared/db";
 import { users } from "@/shared/db/schema";
-import { getSession } from "./auth";
+import { getSession } from "../lib/auth";
 
 // Only what pages and actions need to authorize a request. Anything passed to a
 // client component is sent to the browser, so don't widen this to the full row.

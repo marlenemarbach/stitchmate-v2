@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { animate, useMotionValue } from "motion/react";
 import { useCount } from "../contexts/CountContext";
-import { type CountDirection } from "../types";
+import { type CountDirection } from "../types/counter";
 import { RowCounterButton } from "./svg/RowCounterButton";
 import { RowCounterFrontCover } from "./svg/RowCounterFrontCover";
 import { RowCounterInner } from "./svg/RowCounterInner";

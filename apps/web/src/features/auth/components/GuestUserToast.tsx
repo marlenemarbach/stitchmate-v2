@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAuthenticatedUser } from "../queries";
+import { getAuthenticatedUser } from "../queries/authQueries";
 import { GuestToast } from "./GuestToast";
 
 export async function GuestUserToast() {

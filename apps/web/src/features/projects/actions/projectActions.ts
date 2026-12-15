@@ -9,19 +9,19 @@ import {
   ProjectSchema,
   type SubCounterData,
   SubCounterSchema,
-} from "./projectSchema";
+} from "../lib/projectSchema";
 import {
   createProjectWithSubCounter,
   deleteProjectById,
   updateProjectById,
   updateProjectCountById,
   updateSubCounterByProjectId,
-} from "./queries";
+} from "../queries/projectQueries";
 import {
   type ProjectActionResponse,
   type ProjectStatus,
   type SubCounter,
-} from "./types";
+} from "../types/project";
 
 // The layout too, because the project list in the sidebar shows this data.
 function refreshProjects() {

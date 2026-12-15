@@ -4,15 +4,16 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@stitchmate/ui/Button";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { ChevronDown, Search, X } from "lucide-react";
-import { CreateProjectDialog, type ProjectStatus } from "@/features/projects";
+import { CreateProjectDialog } from "@/features/projects/components/CreateProjectDialog";
+import { type ProjectStatus } from "@/features/projects/types/project";
 import { PatternSmall } from "@/shared/ui/PatternSmall";
 import { cn } from "@/shared/utils";
-import { getActiveFilterCount, useProjectList } from "../ProjectListContext";
+import { getActiveFilterCount, useProjectList } from "../contexts/ProjectListContext";
 import {
   type ProjectListPageItem,
   SECTION_LABELS,
   formatMonthGroup,
-} from "../projectList";
+} from "../lib/projectList";
 import { ProjectFilterMenu, UPDATED_CHIP_LABELS } from "./ProjectFilterMenu";
 import { ProjectListItem } from "./ProjectListItem";
 import { ProjectSearchField } from "./ProjectSearchField";

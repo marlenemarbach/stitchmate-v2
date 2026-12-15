@@ -2,7 +2,7 @@ import { act, startTransition } from "react";
 import { afterEach, beforeEach, expect, mock, spyOn, test } from "bun:test";
 import { type Root, createRoot } from "react-dom/client";
 import { toast } from "sonner";
-import type { CountDirection } from "../types";
+import type { CountDirection } from "../types/counter";
 
 type Save = { succeed: () => void; reject: () => void; refuse: () => void };
 let saves: Save[];
@@ -28,7 +28,7 @@ const updateProject = mock(async (data: { count?: number }) => ({
 }));
 
 // Replaces only the server actions; the limits stay the real ones.
-mock.module("@/features/projects/actions", () => ({
+mock.module("@/features/projects/actions/projectActions", () => ({
   updateProject,
   updateProjectCount,
   updateSubCounter: mock(),

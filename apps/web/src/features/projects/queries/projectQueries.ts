@@ -1,7 +1,6 @@
-import "server-only";
 import { redirect } from "next/navigation";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
-import { getAuthenticatedUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/queries/authQueries";
 import { db } from "@/shared/db";
 import { projects, subCounters } from "@/shared/db/schema";
 import {
@@ -9,8 +8,8 @@ import {
   MIN_COUNT,
   type ProjectData,
   type SubCounterData,
-} from "./projectSchema";
-import { type ProjectStatus, type ProjectWithSubCounter } from "./types";
+} from "../lib/projectSchema";
+import { type ProjectStatus, type ProjectWithSubCounter } from "../types/project";
 
 // Every function here acts as the signed-in user, so callers can't skip the
 // ownership check.

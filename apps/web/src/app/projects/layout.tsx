@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
-import { GuestUserToast, getAuthenticatedUser } from "@/features/auth/server";
-import { ProjectListProvider, ProjectSidebar } from "@/features/project-list";
-import { getProjectListVersion } from "@/features/project-list/server";
+import { GuestUserToast } from "@/features/auth/components/GuestUserToast";
+import { getAuthenticatedUser } from "@/features/auth/queries/authQueries";
+import { ProjectListProvider } from "@/features/project-list/contexts/ProjectListContext";
+import { ProjectSidebar } from "@/features/project-list/components/ProjectSidebar";
+import { getProjectListVersion } from "@/features/project-list/queries/projectListQueries";
 import { Header } from "./_components/Header";
 
 export default async function ProjectLayout({

@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "@stitchmate/ui/Button";
-import { CreateProjectDialog } from "@/features/projects";
+import { CreateProjectDialog } from "@/features/projects/components/CreateProjectDialog";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { PatternSmall } from "@/shared/ui/PatternSmall";
 import { cn } from "@/shared/utils";
-import { useProjectList } from "../ProjectListContext";
+import { useProjectList } from "../contexts/ProjectListContext";
 
 export function ProjectsHome({
   continueWith,

@@ -9,7 +9,6 @@ const featureDependencies = {
 };
 
 const features = Object.keys(featureDependencies);
-const entryPoints = ["./index.ts", "./server.ts"];
 
 const boundaryZones = [
   {
@@ -22,22 +21,13 @@ const boundaryZones = [
     from: "./src/app",
     message: "Features must not depend on routes.",
   },
-  ...features.map((feature) => ({
-    target: "./src/app",
-    from: `./src/features/${feature}`,
-    except: entryPoints,
-    message: `Import from "@/features/${feature}" or "@/features/${feature}/server".`,
-  })),
   ...Object.entries(featureDependencies).flatMap(([feature, allowed]) =>
     features
-      .filter((other) => other !== feature)
+      .filter((other) => other !== feature && !allowed.includes(other))
       .map((other) => ({
         target: `./src/features/${feature}`,
         from: `./src/features/${other}`,
-        except: allowed.includes(other) ? entryPoints : [],
-        message: allowed.includes(other)
-          ? `Import from "@/features/${other}" or "@/features/${other}/server".`
-          : `${feature} must not depend on ${other}.`,
+        message: `${feature} must not depend on ${other}.`,
       })),
   ),
 ];
@@ -56,7 +46,7 @@ const eslintConfig = [
   {
     files: ["src/features/{projects,project-list,counter}/**/*.{ts,tsx}"],
     ignores: [
-      "src/features/{projects,project-list}/queries.ts",
+      "src/features/{projects,project-list}/queries/*.ts",
       "**/*.test.ts",
     ],
     rules: {
@@ -67,7 +57,7 @@ const eslintConfig = [
             {
               regex: "shared/db(/index)?$",
               message:
-                "Only queries.ts may use the database, so ownership checks can't be skipped.",
+                "Only files in queries/ may use the database, so ownership checks can't be skipped.",
             },
           ],
         },
