@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { Button } from "@stitchmate/ui/Button";
-import { signOut } from "@/actions/auth";
+import { signOut } from "../actions";
 
 export function SignOutButton({
   className,

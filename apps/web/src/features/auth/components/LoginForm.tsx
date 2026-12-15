@@ -7,10 +7,10 @@ import { FormError, FormField } from "@stitchmate/ui/Form";
 import { Input } from "@stitchmate/ui/Input";
 import { Spinner } from "@stitchmate/ui/Spinner";
 import { motion } from "motion/react";
-import { signIn, signInAsGuest } from "@/actions/auth";
 import { type ActionResponse } from "@/shared/actionResponse";
 import { Link } from "@/shared/ui/Link";
 import { Logo } from "@/shared/ui/Logo";
+import { signIn, signInAsGuest } from "../actions";
 
 const initialState: ActionResponse = {
   success: false,

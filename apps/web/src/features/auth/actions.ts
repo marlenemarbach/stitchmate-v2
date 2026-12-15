@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import * as z from "zod";
+import { type ActionResponse } from "@/shared/actionResponse";
 import {
   createGuestUser,
   createSession,
@@ -10,13 +11,12 @@ import {
   hashPassword,
   upgradeUser,
   verifyPassword,
-} from "@/lib/auth";
-import { getCurrentUser, getUserByEmail } from "@/lib/userQueries";
-import { type ActionResponse } from "@/shared/actionResponse";
-import { mockDelay } from "@/shared/utils";
+} from "./auth";
+import { getCurrentUser, getUserByEmail } from "./queries";
 
 // for testing
-//
+// import { mockDelay } from "@/shared/utils";
+
 const AuthSchema = z.object({
   email: z.email({ error: "Please enter a valid email." }).trim(),
   password: z

@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@stitchmate/ui/DropdownMenu";
 import { LogOut, UserRound } from "lucide-react";
-import { signOut } from "@/actions/auth";
+import { signOut } from "../actions";
 
 export function OptionsMenu() {
   const [isPending, startTransition] = useTransition();

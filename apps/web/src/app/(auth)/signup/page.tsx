@@ -1,5 +1,5 @@
-import { SignupForm } from "@/components/SignupForm";
-import { getCurrentUser } from "@/lib/userQueries";
+import { SignupForm } from "@/features/auth";
+import { getCurrentUser } from "@/features/auth/server";
 
 export default async function Signup() {
   const user = await getCurrentUser();

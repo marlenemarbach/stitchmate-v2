@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cleanupGuestUsers } from "@/lib/cleanupGuests";
+import { cleanupGuestUsers } from "@/features/auth/server";
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");

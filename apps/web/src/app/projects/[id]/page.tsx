@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { CounterTitle } from "@/components/CounterTitle";
 import { CounterWithToolbar } from "@/components/CounterWithToolbar";
+import { getCurrentUser } from "@/features/auth/server";
 import { getProjectById } from "@/lib/projectQueries";
-import { getCurrentUser } from "@/lib/userQueries";
 
 export default async function Project({
   params,

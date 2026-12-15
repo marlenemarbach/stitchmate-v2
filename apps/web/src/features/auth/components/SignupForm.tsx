@@ -6,11 +6,11 @@ import { Button } from "@stitchmate/ui/Button";
 import { FormError, FormField } from "@stitchmate/ui/Form";
 import { Input } from "@stitchmate/ui/Input";
 import { motion } from "motion/react";
-import { signUp, upgradeGuestAccount } from "@/actions/auth";
-import { type User } from "@/lib/userTypes";
 import { type ActionResponse } from "@/shared/actionResponse";
 import { Link } from "@/shared/ui/Link";
 import { Logo } from "@/shared/ui/Logo";
+import { signUp, upgradeGuestAccount } from "../actions";
+import { type User } from "../types";
 
 const initialState: ActionResponse = {
   success: false,
