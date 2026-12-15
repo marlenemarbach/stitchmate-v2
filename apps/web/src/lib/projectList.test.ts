@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { type ProjectListItem, getCreatedAtLabel } from "./projectList";
+import {
+  type ProjectListItem,
+  formatMonthGroup,
+  getCreatedAtLabel,
+} from "./projectList";
 
 const now = new Date("2026-12-07T10:00:00Z");
 const tz = "Europe/Berlin";
@@ -39,5 +43,14 @@ describe("getCreatedAtLabel", () => {
   test("describes when a project was created", () => {
     expect(getCreatedAtLabel(projects[6], now, tz)).toBe("created Tuesday");
     expect(getCreatedAtLabel(projects[3], now, tz)).toBe("created Feb 1, 2024");
+  });
+});
+
+describe("formatMonthGroup", () => {
+  test("names the month, with the year once it is a year or more ago", () => {
+    expect(formatMonthGroup("2026-12", now, tz)).toBe("December");
+    expect(formatMonthGroup("2026-01", now, tz)).toBe("January");
+    expect(formatMonthGroup("2025-12", now, tz)).toBe("December 2025");
+    expect(formatMonthGroup("2023-03", now, tz)).toBe("March 2023");
   });
 });

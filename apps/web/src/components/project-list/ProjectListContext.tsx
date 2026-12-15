@@ -12,21 +12,59 @@ import {
 } from "react";
 import { getProjectListPage } from "@/actions/projectList";
 import {
+  DEFAULT_VIEW,
   EMPTY_FILTERS,
   OPEN_LIST_PARAM,
+  PROJECT_LIST_GROUPS,
+  PROJECT_LIST_SORTS,
   type ProjectListCursor,
   type ProjectListFilters,
   type ProjectListPage,
   type ProjectListPageItem,
+  type ProjectListView,
 } from "@/lib/projectList";
 
 export const PAGE_SIZE = 30;
 const SIDEBAR_KEY = "stitchmate:sidebar";
+const VIEW_KEY = "stitchmate:list-view";
+
+type StoredView = ProjectListView & { collapsed: string[] };
+
+function readStoredView(): StoredView | null {
+  try {
+    const raw = localStorage.getItem(VIEW_KEY);
+    if (!raw) return null;
+    const stored = JSON.parse(raw) as Partial<StoredView>;
+    return {
+      sort: PROJECT_LIST_SORTS.includes(stored.sort!)
+        ? stored.sort!
+        : DEFAULT_VIEW.sort,
+      order: stored.order === "asc" ? "asc" : "desc",
+      group: PROJECT_LIST_GROUPS.includes(stored.group!)
+        ? stored.group!
+        : DEFAULT_VIEW.group,
+      collapsed: Array.isArray(stored.collapsed)
+        ? stored.collapsed.filter((c) => typeof c === "string")
+        : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+// Month keys alone would be shared by "created" and "updated" groupings.
+export function getCollapseKey(view: ProjectListView, group: string) {
+  return view.group === "status"
+    ? `status:${group}`
+    : `month:${view.sort === "created" ? "created" : "updated"}:${group}`;
+}
 
 type ListState = {
   items: ProjectListPageItem[];
   cursor: ProjectListCursor | null;
   summary: Omit<ProjectListPage, "items" | "nextCursor"> | null;
+  // The view the items were loaded with; until a new page arrives it differs from the selected one.
+  view: ProjectListView;
   status: "idle" | "loading" | "error";
   announcement: string;
 };
@@ -37,6 +75,10 @@ type ProjectListContextValue = {
   setFilters: (patch: Partial<ProjectListFilters>) => void;
   clearFilters: () => void;
   clearAll: () => void;
+  view: ProjectListView;
+  setView: (patch: Partial<ProjectListView>) => void;
+  isCollapsed: (group: string) => boolean;
+  toggleCollapsed: (group: string) => void;
   list: ListState & { hasMore: boolean };
   loadMore: () => void;
   retry: () => void;
@@ -64,11 +106,17 @@ export function ProjectListProvider({
   children,
 }: React.PropsWithChildren<{ version: string }>) {
   const [filters, setFiltersState] = useState(EMPTY_FILTERS);
+  const [view, setViewState] = useState(DEFAULT_VIEW);
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const [viewLoaded, setViewLoaded] = useState(false);
   const query = useDebounced(filters.query, 150);
   const [list, setList] = useState<ListState>({
     items: [],
     cursor: null,
     summary: null,
+    view: DEFAULT_VIEW,
     status: "loading",
     announcement: "",
   });
@@ -90,9 +138,10 @@ export function ProjectListProvider({
       statuses: filters.statuses,
       updated: filters.updated,
       created: filters.created,
+      view,
       timeZone,
     }),
-    [query, filters.statuses, filters.updated, filters.created, timeZone],
+    [query, filters.statuses, filters.updated, filters.created, view, timeZone],
   );
 
   const fetchPage = useCallback(
@@ -116,6 +165,7 @@ export function ProjectListProvider({
               items: append ? [...current.items, ...added] : items,
               cursor: nextCursor,
               summary,
+              view: request.view,
               status: "idle",
               announcement: append
                 ? `${added.length} more ${added.length === 1 ? "project" : "projects"} loaded`
@@ -133,8 +183,29 @@ export function ProjectListProvider({
   );
 
   useEffect(() => {
-    fetchPage(null, PAGE_SIZE, false);
-  }, [fetchPage]);
+    const stored = readStoredView();
+    if (stored) {
+      const { collapsed: storedCollapsed, ...storedView } = stored;
+      setViewState(storedView);
+      setCollapsed(new Set(storedCollapsed));
+    }
+    setViewLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!viewLoaded) return;
+    try {
+      localStorage.setItem(
+        VIEW_KEY,
+        JSON.stringify({ ...view, collapsed: [...collapsed] }),
+      );
+    } catch {}
+  }, [view, collapsed, viewLoaded]);
+
+  // Waits for the stored view, so the first page isn't fetched twice.
+  useEffect(() => {
+    if (viewLoaded) fetchPage(null, PAGE_SIZE, false);
+  }, [fetchPage, viewLoaded]);
 
   const firstVersion = useRef(version);
   useEffect(() => {
@@ -177,6 +248,16 @@ export function ProjectListProvider({
       clearFilters: () =>
         setFiltersState((f) => ({ ...EMPTY_FILTERS, query: f.query })),
       clearAll: () => setFiltersState(EMPTY_FILTERS),
+      view,
+      setView: (patch) => setViewState((v) => ({ ...v, ...patch })),
+      isCollapsed: (group) => collapsed.has(getCollapseKey(list.view, group)),
+      toggleCollapsed: (group) =>
+        setCollapsed((current) => {
+          const key = getCollapseKey(list.view, group);
+          const next = new Set(current);
+          if (!next.delete(key)) next.add(key);
+          return next;
+        }),
       list: { ...list, hasMore },
       loadMore: () => {
         if (list.status !== "idle" || !hasMore) return;
@@ -191,7 +272,17 @@ export function ProjectListProvider({
       sidebarOpen,
       setSidebarOpen,
     };
-  }, [filters, list, fetchPage, timeZone, now, sidebarOpen, setSidebarOpen]);
+  }, [
+    filters,
+    view,
+    collapsed,
+    list,
+    fetchPage,
+    timeZone,
+    now,
+    sidebarOpen,
+    setSidebarOpen,
+  ]);
 
   return <ProjectListContext value={value}>{children}</ProjectListContext>;
 }

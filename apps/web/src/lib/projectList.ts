@@ -1,4 +1,4 @@
-import { formatRelativeDate, parseDbDate } from "./dates";
+import { formatRelativeDate, getCalendarDay, parseDbDate } from "./dates";
 import type { ProjectStatus } from "./types";
 
 /* --------------------------------------------------------------------------
@@ -22,15 +22,23 @@ export type ProjectListFilters = {
   created: string | null;
 };
 
-export type ProjectListCursor = {
-  score: number;
-  status: ProjectStatus;
-  createdAt: string;
-  id: number;
+export type ProjectListSort = (typeof PROJECT_LIST_SORTS)[number];
+export type ProjectListGroup = (typeof PROJECT_LIST_GROUPS)[number];
+export type ProjectListOrder = "asc" | "desc";
+
+export type ProjectListView = {
+  sort: ProjectListSort;
+  order: ProjectListOrder;
+  group: ProjectListGroup;
 };
+
+// The sort key of the last row of a page, so the next page resumes after it.
+export type ProjectListCursor = (string | number)[];
 
 export type ProjectListPageItem = ProjectListItem & {
   hits: number[];
+  // A status, or a month as "YYYY-MM".
+  group: string;
 };
 
 export type ProjectListPage = {
@@ -38,7 +46,7 @@ export type ProjectListPage = {
   nextCursor: ProjectListCursor | null;
   total: number;
   matching: number;
-  sectionCounts: Partial<Record<ProjectStatus, number>>;
+  groupCounts: Record<string, number>;
   facets: {
     status: Partial<Record<ProjectStatus, number>>;
     updated: Partial<Record<UpdatedRange, number>>;
@@ -60,6 +68,15 @@ export const STATUS_ORDER: ProjectStatus[] = [
 ];
 
 export const UPDATED_RANGES = ["30d", "months", "older"] as const;
+
+export const PROJECT_LIST_SORTS = ["created", "updated", "name"] as const;
+export const PROJECT_LIST_GROUPS = ["status", "month"] as const;
+
+export const DEFAULT_VIEW: ProjectListView = {
+  sort: "created",
+  order: "desc",
+  group: "status",
+};
 
 export const EMPTY_FILTERS: ProjectListFilters = {
   query: "",
@@ -85,4 +102,35 @@ export function getCreatedAtLabel(
   timeZone: string,
 ) {
   return `created ${formatRelativeDate(parseDbDate(item.createdAt), now, timeZone)}`;
+}
+
+// Which date a month group uses: the one the list is sorted by, else last updated.
+export function getMonthField(sort: ProjectListSort) {
+  return sort === "created" ? "createdAt" : "updatedAt";
+}
+
+const monthFormatters = new Map<string, Intl.DateTimeFormat>();
+
+// "March" for a month in the past year, "March 2024" for one before that.
+export function formatMonthGroup(
+  key: string,
+  now: Date,
+  timeZone: string,
+  locale = "en",
+) {
+  const [year, month] = key.split("-").map(Number);
+  const today = getCalendarDay(now, timeZone);
+  const monthsAgo = today.year * 12 + today.month - (year * 12 + month);
+  const withYear = monthsAgo >= 12;
+  const cacheKey = `${locale}|${withYear}`;
+  let formatter = monthFormatters.get(cacheKey);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      month: "long",
+      year: withYear ? "numeric" : undefined,
+      timeZone: "UTC",
+    });
+    monthFormatters.set(cacheKey, formatter);
+  }
+  return formatter.format(new Date(Date.UTC(year, month - 1, 15)));
 }

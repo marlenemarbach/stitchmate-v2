@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@stitchmate/ui/Button";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
-import { Search, X } from "lucide-react";
-import { type ProjectListPageItem, SECTION_LABELS } from "@/lib/projectList";
+import { ChevronDown, Search, X } from "lucide-react";
+import {
+  type ProjectListPageItem,
+  SECTION_LABELS,
+  formatMonthGroup,
+} from "@/lib/projectList";
 import { type ProjectStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { CreateProjectDialog } from "../CreateProjectDialog";
@@ -13,14 +17,16 @@ import { PatternSmall } from "../svg/PatternSmall";
 import { ProjectFilterMenu, UPDATED_CHIP_LABELS } from "./ProjectFilterMenu";
 import { getActiveFilterCount, useProjectList } from "./ProjectListContext";
 import { ProjectSearchField } from "./ProjectSearchField";
+import { ProjectViewMenu } from "./ProjectViewMenu";
 
-function groupByStatus(items: ProjectListPageItem[], searching: boolean) {
+// Rows arrive sorted by group, so consecutive rows with the same group form a section.
+function groupItems(items: ProjectListPageItem[], searching: boolean) {
   if (searching) return items.length ? [{ key: "matches", items }] : [];
-  const sections: { key: ProjectStatus; items: ProjectListPageItem[] }[] = [];
+  const sections: { key: string; items: ProjectListPageItem[] }[] = [];
   for (const item of items) {
     const last = sections[sections.length - 1];
-    if (last && last.key === item.status) last.items.push(item);
-    else sections.push({ key: item.status, items: [item] });
+    if (last && last.key === item.group) last.items.push(item);
+    else sections.push({ key: item.group, items: [item] });
   }
   return sections;
 }
@@ -87,7 +93,10 @@ export function ProjectListPanel({
     retry,
     now,
     timeZone,
+    isCollapsed,
+    toggleCollapsed,
   } = useProjectList();
+  const sectionId = useId();
   const [searchOpen, setSearchOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -116,7 +125,7 @@ export function ProjectListPanel({
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const rows = Array.from(
       e.currentTarget.querySelectorAll<HTMLElement>("[data-list-item]"),
-    );
+    ).filter((row) => !row.closest("[hidden]"));
     const index = rows.indexOf(document.activeElement as HTMLElement);
     if (index === -1) return;
     e.preventDefault();
@@ -173,7 +182,10 @@ export function ProjectListPanel({
             <p className="text-sm text-muted-foreground tabular-nums">
               {countLabel}
             </p>
-            <ProjectFilterMenu />
+            <div className="flex items-center">
+              <ProjectViewMenu />
+              <ProjectFilterMenu />
+            </div>
           </div>
         )}
 
@@ -256,45 +268,64 @@ export function ProjectListPanel({
           </div>
         )}
 
-        {groupByStatus(list.items, !!filters.query).map((section) => (
-          <section
-            key={section.key}
-            aria-label={
-              filters.query
-                ? "Best matches"
-                : SECTION_LABELS[section.key as ProjectStatus]
-            }
-          >
-            <h2
-              className={cn(
-                "sticky top-0 z-10 flex justify-between px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground",
-                variant === "sidebar" ? "bg-sidebar" : "bg-background",
+        {groupItems(list.items, !!filters.query).map((section) => {
+          const label = filters.query
+            ? "Best matches"
+            : list.view.group === "status"
+              ? SECTION_LABELS[section.key as ProjectStatus]
+              : formatMonthGroup(section.key, now, timeZone);
+          const collapsible = !filters.query;
+          const collapsed = collapsible && isCollapsed(section.key);
+          const listId = `${sectionId}-${section.key}`;
+          const headerClass = cn(
+            "sticky top-0 z-10",
+            variant === "sidebar" ? "bg-sidebar" : "bg-background",
+          );
+          return (
+            <section key={section.key} aria-label={label}>
+              {collapsible ? (
+                <h2 className={cn(headerClass, "pt-1.5")}>
+                  <button
+                    type="button"
+                    aria-expanded={!collapsed}
+                    aria-controls={listId}
+                    onClick={() => toggleCollapsed(section.key)}
+                    className="group flex w-full items-center gap-1 rounded-md px-3 pt-1.5 pb-1 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    <span>{label}</span>
+                    <ChevronDown
+                      aria-hidden
+                      className="size-3.5 opacity-0 transition-[rotate,opacity] duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[expanded=false]:-rotate-90 group-aria-[expanded=false]:opacity-100 motion-reduce:transition-none"
+                    />
+                    <span className="ml-auto tabular-nums">
+                      {summary?.groupCounts[section.key] ??
+                        section.items.length}
+                    </span>
+                  </button>
+                </h2>
+              ) : (
+                <h2
+                  className={cn(
+                    headerClass,
+                    "px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground",
+                  )}
+                >
+                  {label}
+                </h2>
               )}
-            >
-              <span>
-                {filters.query
-                  ? "Best matches"
-                  : SECTION_LABELS[section.key as ProjectStatus]}
-              </span>
-              {!filters.query && (
-                <span className="tabular-nums">
-                  {summary?.sectionCounts[section.key as ProjectStatus] ??
-                    section.items.length}
-                </span>
-              )}
-            </h2>
-            <ul>
-              {section.items.map((project) => (
-                <ProjectListItem
-                  key={project.id}
-                  project={project}
-                  now={now}
-                  timeZone={timeZone}
-                />
-              ))}
-            </ul>
-          </section>
-        ))}
+              <ul id={listId} hidden={collapsed}>
+                {section.items.map((project) => (
+                  <ProjectListItem
+                    key={project.id}
+                    project={project}
+                    now={now}
+                    timeZone={timeZone}
+                  />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
 
         {(list.hasMore || (!summary && list.status === "loading")) && (
           <div ref={sentinelRef}>

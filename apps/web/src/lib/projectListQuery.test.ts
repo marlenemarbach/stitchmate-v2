@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
   EMPTY_FILTERS,
+  type ProjectListCursor,
   type ProjectListFilters,
   type ProjectListItem,
+  type ProjectListView,
 } from "./projectList";
 import { queryProjectList } from "./projectListQuery";
 
@@ -90,7 +92,7 @@ describe("queryProjectList", () => {
   test("counts every status section, also unloaded ones", () => {
     const page = queryProjectList(projects, EMPTY_FILTERS, options);
     expect(page.items).toHaveLength(3);
-    expect(page.sectionCounts).toEqual({
+    expect(page.groupCounts).toEqual({
       wip: 3,
       planned: 2,
       completed: 2,
@@ -133,6 +135,78 @@ describe("queryProjectList", () => {
       "Faroese Shawl",
     ]);
     expect(page.items[0].hits).toEqual([10, 11, 12, 13, 14]);
+  });
+});
+
+describe("queryProjectList with a view", () => {
+  const all = (view: ProjectListView) =>
+    queryProjectList(projects, EMPTY_FILTERS, {
+      now,
+      timeZone: tz,
+      view,
+      limit: 20,
+    });
+
+  test("sorts by name within status groups", () => {
+    const page = all({ sort: "name", order: "asc", group: "status" });
+    expect(page.items.map((p) => p.name)).toEqual([
+      "Cabled Beanie",
+      "Fair Isle Mittens",
+      "Herringbone Cardigan",
+      "Colorwork Hat",
+      "Sock Yarn Shawl",
+      "Faroese Shawl",
+      "Garter Stitch Blanket",
+      "Baby Blanket",
+    ]);
+  });
+
+  test("groups by the month of the sorted date, oldest first", () => {
+    const page = all({ sort: "created", order: "asc", group: "month" });
+    expect(page.items.map((p) => p.group)).toEqual([
+      "2023-01",
+      "2024-02",
+      "2025-11",
+      "2026-06",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12",
+    ]);
+    expect(page.groupCounts["2026-12"]).toBe(1);
+  });
+
+  test("groups by last updated month when sorted by name, newest month first", () => {
+    const page = all({ sort: "name", order: "asc", group: "month" });
+    expect(page.items.slice(0, 2).map((p) => [p.group, p.name])).toEqual([
+      ["2026-12", "Colorwork Hat"],
+      ["2026-12", "Herringbone Cardigan"],
+    ]);
+    expect(page.groupCounts["2024-05"]).toBe(1);
+  });
+
+  test("pages through every view without gaps or repeats", () => {
+    const views: ProjectListView[] = [
+      { sort: "updated", order: "desc", group: "month" },
+      { sort: "name", order: "desc", group: "status" },
+      { sort: "created", order: "asc", group: "status" },
+    ];
+    for (const view of views) {
+      const seen: number[] = [];
+      let cursor: ProjectListCursor | null = null;
+      do {
+        const page = queryProjectList(projects, EMPTY_FILTERS, {
+          now,
+          timeZone: tz,
+          view,
+          cursor,
+          limit: 3,
+        });
+        seen.push(...page.items.map((p) => p.id));
+        cursor = page.nextCursor;
+      } while (cursor);
+      expect(seen).toEqual(all(view).items.map((p) => p.id));
+    }
   });
 });
 

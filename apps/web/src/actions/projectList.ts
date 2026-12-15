@@ -4,16 +4,23 @@ import { redirect } from "next/navigation";
 import z from "zod";
 import { PROJECT_STATUSES } from "@/lib/constants";
 import { getCurrentUser, getProjectListIndex } from "@/lib/dal";
-import { type ProjectListPage, UPDATED_RANGES } from "@/lib/projectList";
+import {
+  DEFAULT_VIEW,
+  PROJECT_LIST_GROUPS,
+  PROJECT_LIST_SORTS,
+  type ProjectListPage,
+  UPDATED_RANGES,
+} from "@/lib/projectList";
 import { queryProjectList } from "@/lib/projectListQuery";
 
 const MAX_LIMIT = 300;
 
-const CursorSchema = z.object({
-  score: z.number(),
-  status: z.enum(PROJECT_STATUSES),
-  createdAt: z.string(),
-  id: z.number().int(),
+const CursorSchema = z.array(z.union([z.number(), z.string().max(200)])).max(4);
+
+const ViewSchema = z.object({
+  sort: z.enum(PROJECT_LIST_SORTS).catch(DEFAULT_VIEW.sort),
+  order: z.enum(["asc", "desc"]).catch(DEFAULT_VIEW.order),
+  group: z.enum(PROJECT_LIST_GROUPS).catch(DEFAULT_VIEW.group),
 });
 
 // .catch() silently replaces invalid fields with defaults; don't use this for mutations.
@@ -26,6 +33,7 @@ const RequestSchema = z.object({
     .regex(/^\d{4}$/)
     .nullable()
     .catch(null),
+  view: ViewSchema.catch(DEFAULT_VIEW),
   cursor: CursorSchema.nullable().catch(null),
   limit: z.number().int().min(1).max(MAX_LIMIT).catch(30),
   timeZone: z
@@ -49,10 +57,12 @@ export async function getProjectListPage(
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
-  const { cursor, limit, timeZone, ...filters } = RequestSchema.parse(request);
+  const { view, cursor, limit, timeZone, ...filters } =
+    RequestSchema.parse(request);
   const index = await getProjectListIndex(user.id);
 
   return queryProjectList(index, filters, {
+    view,
     cursor,
     limit,
     timeZone,
