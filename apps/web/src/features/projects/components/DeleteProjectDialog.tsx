@@ -1,3 +1,5 @@
+"use client";
+
 import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
 import { Button } from "@stitchmate/ui/Button";
 import {
