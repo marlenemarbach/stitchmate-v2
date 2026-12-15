@@ -2,16 +2,16 @@
 
 import { useEffect } from "react";
 import { animate, useMotionValue } from "motion/react";
+import { RowCounterButton } from "@/components/svg/RowCounterButton";
+import { RowCounterFrontCover } from "@/components/svg/RowCounterFrontCover";
+import { RowCounterInner } from "@/components/svg/RowCounterInner";
+import { RowCounterLeftGear } from "@/components/svg/RowCounterLeftGear";
+import { RowCounterRightGear } from "@/components/svg/RowCounterRightGear";
+import { RowCounterSpring } from "@/components/svg/RowCounterSpring";
 import { useCount } from "@/contexts/CountContext";
 import { useCountDirection } from "@/contexts/CountDirectionContext";
 import { type CountDirection } from "@/lib/counterTypes";
 import { type Project } from "@/lib/projectTypes";
-import { RowCounterButton } from "./svg/RowCounterButton";
-import { RowCounterFrontCover } from "./svg/RowCounterFrontCover";
-import { RowCounterInner } from "./svg/RowCounterInner";
-import { RowCounterLeftGear } from "./svg/RowCounterLeftGear";
-import { RowCounterRightGear } from "./svg/RowCounterRightGear";
-import { RowCounterSpring } from "./svg/RowCounterSpring";
 
 export function Counter({ project }: { project: Project }) {
   const [direction] = useCountDirection();

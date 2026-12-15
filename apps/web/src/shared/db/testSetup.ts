@@ -13,7 +13,7 @@ export function setupTestDb() {
       casing: "snake_case",
     });
     await migrate(db, { migrationsFolder: "./drizzle" });
-    mock.module("@/db", () => ({ db }));
+    mock.module("./index", () => ({ db }));
   });
 
   return () => db;

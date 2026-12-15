@@ -2,7 +2,7 @@ import { defineConfig } from "drizzle-kit";
 
 const devConfig = defineConfig({
   out: "./drizzle",
-  schema: "./src/db/schema.ts",
+  schema: "./src/shared/db/schema.ts",
   dialect: "turso",
   casing: "snake_case",
   dbCredentials: {
@@ -13,7 +13,7 @@ const devConfig = defineConfig({
 
 const prodConfig = defineConfig({
   out: "./drizzle",
-  schema: "./src/db/schema.ts",
+  schema: "./src/shared/db/schema.ts",
   dialect: "turso",
   casing: "snake_case",
   dbCredentials: {

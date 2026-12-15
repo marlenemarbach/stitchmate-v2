@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
-import { type ActionResponse } from "@/actions/types";
 import {
   updateProjectCountById,
   updateSubCounterById,
@@ -14,6 +13,7 @@ import {
   type SubCounter,
 } from "@/lib/projectTypes";
 import { getCurrentUser } from "@/lib/userQueries";
+import { type ActionResponse } from "@/shared/actionResponse";
 
 const SubCounterSchema = z.object({
   interval: z.coerce.number().gte(1).lte(99),

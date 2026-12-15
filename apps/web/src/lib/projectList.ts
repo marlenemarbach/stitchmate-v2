@@ -1,5 +1,5 @@
-import { type ProjectStatus } from "@/lib/projectTypes";
 import { formatRelativeDate, parseDbDate } from "./dates";
+import { type ProjectStatus } from "./projectTypes";
 
 /* --------------------------------------------------------------------------
  *  Types

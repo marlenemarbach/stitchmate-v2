@@ -21,8 +21,8 @@ import {
 } from "@stitchmate/ui/SpinButton";
 import { IterationCw } from "lucide-react";
 import { updateSubCounter } from "@/actions/counter";
-import { type ActionResponse } from "@/actions/types";
 import { type ProjectWithSubCounter } from "@/lib/projectTypes";
+import { type ActionResponse } from "@/shared/actionResponse";
 
 const initalState: ActionResponse = {
   success: false,

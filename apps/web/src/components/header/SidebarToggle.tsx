@@ -2,7 +2,7 @@
 
 import { Button } from "@stitchmate/ui/Button";
 import { SidebarIcon } from "@stitchmate/ui/SidebarIcon";
-import { useProjectList } from "../project-list/ProjectListContext";
+import { useProjectList } from "@/components/project-list/ProjectListContext";
 
 export function SidebarToggle() {
   const { sidebarOpen, setSidebarOpen } = useProjectList();

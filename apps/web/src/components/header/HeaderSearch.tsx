@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { Search, X } from "lucide-react";
 import { getProjectListPage } from "@/actions/projectList";
+import { useProjectList } from "@/components/project-list/ProjectListContext";
 import { type ProjectListPage, getCreatedAtLabel } from "@/lib/projectList";
-import { cn } from "@/lib/utils";
-import { useProjectList } from "../project-list/ProjectListContext";
+import { cn } from "@/shared/utils";
 
 const RESULT_LIMIT = 7;
 

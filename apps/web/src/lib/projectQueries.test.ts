@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { projects, users } from "@/db/schema";
-import { setupTestDb } from "@/db/testSetup";
+import { projects, users } from "@/shared/db/schema";
+import { setupTestDb } from "@/shared/db/testSetup";
 
 const getDb = setupTestDb();
 const { getLastTouchedProject } = await import("./projectQueries");

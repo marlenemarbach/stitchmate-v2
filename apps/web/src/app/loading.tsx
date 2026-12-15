@@ -1,4 +1,4 @@
-import { PatternLarge } from "@/components/svg/PatternLarge";
+import { PatternLarge } from "@/shared/ui/PatternLarge";
 
 export default function Loading() {
   return (

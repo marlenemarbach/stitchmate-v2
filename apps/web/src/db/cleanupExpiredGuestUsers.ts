@@ -1,6 +1,6 @@
 import { and, eq, inArray, lt } from "drizzle-orm";
-import { db } from "./index";
-import { users } from "./schema";
+import { db } from "@/shared/db";
+import { users } from "@/shared/db/schema";
 
 async function cleanupGuestUsers(maxAge: number) {
   const cutoffDate = new Date();

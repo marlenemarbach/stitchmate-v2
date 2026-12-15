@@ -1,9 +1,9 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Link } from "./Link";
-import { useProjectList } from "./project-list/ProjectListContext";
+import { useProjectList } from "@/components/project-list/ProjectListContext";
+import { Link } from "@/shared/ui/Link";
+import { cn } from "@/shared/utils";
 
 export function CounterTitle({ projectName }: { projectName?: string }) {
   const { sidebarOpen } = useProjectList();

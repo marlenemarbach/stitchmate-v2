@@ -1,7 +1,7 @@
 import "server-only";
 import { count, eq, max } from "drizzle-orm";
-import { db } from "@/db";
-import { projects } from "@/db/schema";
+import { db } from "@/shared/db";
+import { projects } from "@/shared/db/schema";
 
 export async function getProjectListIndex(userId: string) {
   return db

@@ -17,10 +17,10 @@ import {
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { toast } from "sonner";
 import { updateProject } from "@/actions/projects";
-import { PROJECT_STATUSES } from "@/db/projectStatuses";
 import { type ProjectListPageItem, getCreatedAtLabel } from "@/lib/projectList";
 import { type Project, type ProjectStatus } from "@/lib/projectTypes";
-import { cn } from "@/lib/utils";
+import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
+import { cn } from "@/shared/utils";
 import { DeleteProjectDialog } from "./DeleteProjectDialog";
 import { EditProjectDialog } from "./EditProjectDialog";
 import { ProjectDropdownMenu } from "./ProjectDropdownMenu";

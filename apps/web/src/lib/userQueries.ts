@@ -2,8 +2,8 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { users } from "@/db/schema";
+import { db } from "@/shared/db";
+import { users } from "@/shared/db/schema";
 import { getSession } from "./auth";
 
 export const getCurrentUser = cache(async () => {

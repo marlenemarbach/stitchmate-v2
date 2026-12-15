@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { HeaderSearch } from "@/components/header/HeaderSearch";
+import { OptionsMenu } from "@/components/header/OptionsMenu";
+import { SidebarToggle } from "@/components/header/SidebarToggle";
+import { Logo } from "@/shared/ui/Logo";
+import { cn } from "@/shared/utils";
 import { CreateProjectDialog } from "./CreateProjectDialog";
 import { SignUpButton } from "./SignUpButton";
-import { HeaderSearch } from "./header/HeaderSearch";
-import { OptionsMenu } from "./header/OptionsMenu";
-import { SidebarToggle } from "./header/SidebarToggle";
-import { Logo } from "./svg/Logo";
 
 export function Header({
   isGuest,

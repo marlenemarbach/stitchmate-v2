@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
-import { type ActionResponse } from "@/actions/types";
 import {
   createProjectByUserId,
   deleteProjectById,
@@ -16,6 +15,7 @@ import {
   type ProjectStatus,
 } from "@/lib/projectTypes";
 import { getCurrentUser } from "@/lib/userQueries";
+import { type ActionResponse } from "@/shared/actionResponse";
 
 export async function createProject(data: {
   name: string;

@@ -1,6 +1,6 @@
 import type { InferSelectModel } from "drizzle-orm";
-import { type ActionResponse } from "@/actions/types";
-import type { projects, subCounters } from "@/db/schema";
+import { type ActionResponse } from "@/shared/actionResponse";
+import { type projects, type subCounters } from "@/shared/db/schema";
 
 export type Project = InferSelectModel<typeof projects>;
 export type ProjectStatus = Project["status"];

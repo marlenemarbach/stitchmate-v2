@@ -4,8 +4,8 @@ import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import * as jose from "jose";
 import { nanoid } from "nanoid";
-import { db } from "@/db";
-import { users } from "@/db/schema";
+import { db } from "@/shared/db";
+import { users } from "@/shared/db/schema";
 
 type JWTPayload = {
   userId: string;
