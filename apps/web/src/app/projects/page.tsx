@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
-import { ProjectListPanel } from "@/components/project-list/ProjectListPanel";
-import { ProjectsHome } from "@/components/project-list/ProjectsHome";
 import { getCurrentUser } from "@/features/auth/server";
+import { ProjectListPanel, ProjectsHome } from "@/features/project-list";
 import { getLastTouchedProject } from "@/features/projects/server";
 
 export default async function ProjectsPage() {

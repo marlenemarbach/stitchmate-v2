@@ -17,13 +17,13 @@ import {
 } from "@stitchmate/ui/DropdownMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { ListFilter } from "lucide-react";
+import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
+import { getActiveFilterCount, useProjectList } from "../ProjectListContext";
 import {
   STATUS_ORDER,
   UPDATED_RANGES,
   type UpdatedRange,
-} from "@/lib/projectList";
-import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
-import { getActiveFilterCount, useProjectList } from "./ProjectListContext";
+} from "../projectList";
 
 export const UPDATED_LABELS: Record<UpdatedRange, string> = {
   "30d": "Past 30 days",

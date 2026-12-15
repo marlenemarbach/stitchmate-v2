@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { HeaderSearch } from "@/components/header/HeaderSearch";
-import { SidebarToggle } from "@/components/header/SidebarToggle";
 import { OptionsMenu, SignUpButton } from "@/features/auth";
+import { HeaderSearch, SidebarToggle } from "@/features/project-list";
 import { CreateProjectDialog } from "@/features/projects";
 import { Logo } from "@/shared/ui/Logo";
 import { cn } from "@/shared/utils";

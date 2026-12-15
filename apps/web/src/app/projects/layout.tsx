@@ -1,9 +1,8 @@
 import { redirect } from "next/navigation";
 import { Header } from "@/components/Header";
-import { ProjectListProvider } from "@/components/project-list/ProjectListContext";
-import { ProjectSidebar } from "@/components/project-list/ProjectSidebar";
 import { GuestUserToast, getCurrentUser } from "@/features/auth/server";
-import { getProjectListVersion } from "@/lib/projectListQueries";
+import { ProjectListProvider, ProjectSidebar } from "@/features/project-list";
+import { getProjectListVersion } from "@/features/project-list/server";
 
 export default async function ProjectLayout({
   children,

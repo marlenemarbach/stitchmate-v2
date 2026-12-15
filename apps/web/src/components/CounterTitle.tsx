@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { useProjectList } from "@/components/project-list/ProjectListContext";
+import { useProjectList } from "@/features/project-list";
 import { Link } from "@/shared/ui/Link";
 import { cn } from "@/shared/utils";
 
