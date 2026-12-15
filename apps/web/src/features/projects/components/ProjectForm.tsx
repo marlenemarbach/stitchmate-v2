@@ -11,10 +11,10 @@ import { FormError, FormField } from "@stitchmate/ui/Form";
 import { Input } from "@stitchmate/ui/Input";
 import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
-import { createProject, updateProject } from "@/actions/projects";
-import { type ProjectData } from "@/lib/projectSchema";
-import { type Project, type ProjectActionResponse } from "@/lib/projectTypes";
 import { type ActionResponse } from "@/shared/actionResponse";
+import { createProject, updateProject } from "../actions";
+import { type ProjectData } from "../projectSchema";
+import { type Project, type ProjectActionResponse } from "../types";
 import { StatusRadioGroup } from "./StatusRadioGroup";
 
 const initialState: ActionResponse = {

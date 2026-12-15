@@ -14,7 +14,7 @@ import {
 } from "@stitchmate/ui/DropdownMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { Ellipsis } from "lucide-react";
-import { type ProjectStatus } from "@/lib/projectTypes";
+import { type ProjectStatus } from "@/features/projects";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 
 type ProjectdropdownMenuProps = {

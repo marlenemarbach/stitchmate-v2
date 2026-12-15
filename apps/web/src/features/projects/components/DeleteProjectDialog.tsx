@@ -10,8 +10,8 @@ import {
   DialogTitle,
 } from "@stitchmate/ui/Dialog";
 import { toast } from "sonner";
-import { deleteProject } from "@/actions/projects";
-import { type Project } from "@/lib/projectTypes";
+import { deleteProject } from "../actions";
+import { type Project } from "../types";
 
 type DeleteProjectProps = {
   project: Project;

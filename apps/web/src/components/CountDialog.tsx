@@ -20,9 +20,8 @@ import {
   SpinButtonLabel,
 } from "@stitchmate/ui/SpinButton";
 import { IterationCw, Loader } from "lucide-react";
-import { updateProject } from "@/actions/projects";
 import { useCount } from "@/contexts/CountContext";
-import { type ProjectWithSubCounter } from "@/lib/projectTypes";
+import { type ProjectWithSubCounter, updateProject } from "@/features/projects";
 
 export function CountDialog({
   project,

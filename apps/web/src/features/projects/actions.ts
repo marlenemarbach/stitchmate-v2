@@ -4,18 +4,15 @@ import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
 import { getCurrentUser } from "@/features/auth/server";
+import { type ActionResponse } from "@/shared/actionResponse";
+import { type ProjectData, ProjectSchema } from "./projectSchema";
 import {
   createProjectByUserId,
   deleteProjectById,
   getProjectById,
   updateProjectById,
-} from "@/lib/projectQueries";
-import { type ProjectData, ProjectSchema } from "@/lib/projectSchema";
-import {
-  type ProjectActionResponse,
-  type ProjectStatus,
-} from "@/lib/projectTypes";
-import { type ActionResponse } from "@/shared/actionResponse";
+} from "./queries";
+import { type ProjectActionResponse, type ProjectStatus } from "./types";
 
 export async function createProject(data: {
   name: string;

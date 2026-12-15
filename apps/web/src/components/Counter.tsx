@@ -10,8 +10,8 @@ import { RowCounterRightGear } from "@/components/svg/RowCounterRightGear";
 import { RowCounterSpring } from "@/components/svg/RowCounterSpring";
 import { useCount } from "@/contexts/CountContext";
 import { useCountDirection } from "@/contexts/CountDirectionContext";
+import { type Project } from "@/features/projects";
 import { type CountDirection } from "@/lib/counterTypes";
-import { type Project } from "@/lib/projectTypes";
 
 export function Counter({ project }: { project: Project }) {
   const [direction] = useCountDirection();

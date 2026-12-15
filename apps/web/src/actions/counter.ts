@@ -5,14 +5,14 @@ import { notFound, redirect } from "next/navigation";
 import z from "zod";
 import { getCurrentUser } from "@/features/auth/server";
 import {
+  type ProjectActionResponse,
+  type SubCounter,
+} from "@/features/projects";
+import { getProjectById } from "@/features/projects/server";
+import {
   updateProjectCountById,
   updateSubCounterById,
 } from "@/lib/counterQueries";
-import { getProjectById } from "@/lib/projectQueries";
-import {
-  type ProjectActionResponse,
-  type SubCounter,
-} from "@/lib/projectTypes";
 import { type ActionResponse } from "@/shared/actionResponse";
 
 const SubCounterSchema = z.object({
