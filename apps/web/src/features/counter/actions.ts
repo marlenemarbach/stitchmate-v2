@@ -9,11 +9,8 @@ import {
   type SubCounter,
 } from "@/features/projects";
 import { getProjectById } from "@/features/projects/server";
-import {
-  updateProjectCountById,
-  updateSubCounterById,
-} from "@/lib/counterQueries";
 import { type ActionResponse } from "@/shared/actionResponse";
+import { updateProjectCountById, updateSubCounterById } from "./queries";
 
 const SubCounterSchema = z.object({
   interval: z.coerce.number().gte(1).lte(99),

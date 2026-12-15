@@ -4,8 +4,8 @@ import {
   SegmentedControlItem,
 } from "@stitchmate/ui/SegmentedControl";
 import { Minus, Plus } from "lucide-react";
-import { useCountDirection } from "@/contexts/CountDirectionContext";
 import { updateProject } from "@/features/projects";
+import { useCountDirection } from "../contexts/CountDirectionContext";
 
 type CountDirectionToggleProps = {
   projectId: number;

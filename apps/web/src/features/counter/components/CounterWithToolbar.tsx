@@ -1,9 +1,7 @@
-"use server";
-
-import { CountProvider } from "@/contexts/CountContext";
-import { CountDirectionProvider } from "@/contexts/CountDirectionContext";
 import { type ProjectWithSubCounter } from "@/features/projects";
-import { type CountDirection } from "@/lib/counterTypes";
+import { CountProvider } from "../contexts/CountContext";
+import { CountDirectionProvider } from "../contexts/CountDirectionContext";
+import { type CountDirection } from "../types";
 import { Counter } from "./Counter";
 import { CounterMenu } from "./CounterMenu";
 import { SubCounter } from "./SubCounter";
