@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@stitchmate/ui/Button";
-import { SidebarIcon } from "@stitchmate/ui/SidebarIcon";
+import { Button } from "@design-system/Button";
+import { SidebarIcon } from "@design-system/SidebarIcon";
 import { useProjectList } from "../contexts/ProjectListContext";
 
 export function SidebarToggle() {

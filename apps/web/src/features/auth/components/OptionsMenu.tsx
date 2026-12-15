@@ -1,13 +1,13 @@
 "use client";
 
 import { useTransition } from "react";
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@stitchmate/ui/DropdownMenu";
+} from "@design-system/DropdownMenu";
 import { LogOut, UserRound } from "lucide-react";
 import { signOut } from "../actions/authActions";
 

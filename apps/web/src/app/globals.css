@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@stitchmate/ui/styles.css";
-@source "../../../../packages/ui/src";
+@import "@stitchmate/design-system/styles.css";
+@source "../../../../packages/design-system/src";
 
 @theme {
   --font-display: "DM Sans", sans-serif;

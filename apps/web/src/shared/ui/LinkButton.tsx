@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { buttonVariants } from "@stitchmate/ui/Button";
-import { cn } from "@stitchmate/ui/lib/utils";
+import { buttonVariants } from "@design-system/Button";
+import { cn } from "@design-system/lib/utils";
 import { type VariantProps } from "class-variance-authority";
 
 export function LinkButton({

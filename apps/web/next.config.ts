@@ -7,7 +7,7 @@ const monorepoRoot = path.join(__dirname, "../..");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  transpilePackages: ["@stitchmate/ui"],
+  transpilePackages: ["@stitchmate/design-system"],
   serverExternalPackages: ["@libsql/client", "libsql", "drizzle-orm"],
   outputFileTracingRoot: monorepoRoot,
   turbopack: {

@@ -2,10 +2,10 @@
 
 import { startTransition, useActionState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@stitchmate/ui/Button";
-import { FormError, FormField } from "@stitchmate/ui/Form";
-import { Input } from "@stitchmate/ui/Input";
-import { Spinner } from "@stitchmate/ui/Spinner";
+import { Button } from "@design-system/Button";
+import { FormError, FormField } from "@design-system/Form";
+import { Input } from "@design-system/Input";
+import { Spinner } from "@design-system/Spinner";
 import { motion } from "motion/react";
 import { type ActionResponse } from "@/shared/actionResponse";
 import { Link } from "@/shared/ui/Link";

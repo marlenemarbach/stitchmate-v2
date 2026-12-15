@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   Dialog,
   DialogClose,
@@ -12,7 +12,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@stitchmate/ui/Dialog";
+} from "@design-system/Dialog";
 import { toast } from "sonner";
 import { deleteProject } from "../actions/projectActions";
 import { type Project } from "../types/project";

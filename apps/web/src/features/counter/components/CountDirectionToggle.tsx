@@ -1,7 +1,7 @@
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from "@stitchmate/ui/SegmentedControl";
+} from "@design-system/SegmentedControl";
 import { Minus, Plus } from "lucide-react";
 import { useCount } from "../contexts/CountContext";
 

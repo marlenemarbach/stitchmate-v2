@@ -1,5 +1,5 @@
 import { useState, useTransition } from "react";
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   Dialog,
   DialogClose,
@@ -8,8 +8,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@stitchmate/ui/Dialog";
-import { FormError } from "@stitchmate/ui/Form";
+} from "@design-system/Dialog";
+import { FormError } from "@design-system/Form";
 import {
   SpinButton,
   SpinButtonDecrement,
@@ -18,7 +18,7 @@ import {
   SpinButtonGroup,
   SpinButtonIncrement,
   SpinButtonLabel,
-} from "@stitchmate/ui/SpinButton";
+} from "@design-system/SpinButton";
 import { IterationCw, Loader } from "lucide-react";
 import { MAX_COUNT, MIN_COUNT } from "@/features/projects/lib/projectSchema";
 import { useCount } from "../contexts/CountContext";

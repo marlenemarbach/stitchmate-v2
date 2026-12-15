@@ -25,6 +25,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@design-system/lib/*": [
+        "../../packages/design-system/src/lib/*"
+      ],
+      "@design-system/*": [
+        "../../packages/design-system/src/components/*"
       ]
     }
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { customToast } from "@stitchmate/ui/CustomToast";
+import { customToast } from "@design-system/CustomToast";
 
 export function GuestToast({ isGuest }: { isGuest: boolean }) {
   function renderGuestToast() {

@@ -1,6 +1,6 @@
 import React from "react";
 import { PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,8 +11,8 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@stitchmate/ui/DropdownMenu";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+} from "@design-system/DropdownMenu";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { Ellipsis } from "lucide-react";
 import { type ProjectStatus } from "@/features/projects/types/project";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";

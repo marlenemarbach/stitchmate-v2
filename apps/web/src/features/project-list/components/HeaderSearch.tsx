@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { Search, X } from "lucide-react";
 import { cn } from "@/shared/utils";
 import { useProjectList } from "../contexts/ProjectListContext";

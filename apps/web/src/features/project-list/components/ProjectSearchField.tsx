@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import { Search, X } from "lucide-react";
 import { useProjectList } from "../contexts/ProjectListContext";
 

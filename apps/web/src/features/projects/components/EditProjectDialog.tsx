@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent } from "@stitchmate/ui/Dialog";
+import { Dialog, DialogContent } from "@design-system/Dialog";
 import { type Project } from "../types/project";
 import { ProjectForm } from "./ProjectForm";
 

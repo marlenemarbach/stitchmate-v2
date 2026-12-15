@@ -1,4 +1,4 @@
-// packages/ui/src/components/Button.stories.tsx
+// packages/design-system/src/components/Button.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Plus } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";

@@ -1,14 +1,14 @@
 import { startTransition, useActionState, useEffect, useRef } from "react";
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   DialogClose,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@stitchmate/ui/Dialog";
-import { FormError, FormField } from "@stitchmate/ui/Form";
-import { Input } from "@stitchmate/ui/Input";
+} from "@design-system/Dialog";
+import { FormError, FormField } from "@design-system/Form";
+import { Input } from "@design-system/Input";
 import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { type ActionResponse } from "@/shared/actionResponse";

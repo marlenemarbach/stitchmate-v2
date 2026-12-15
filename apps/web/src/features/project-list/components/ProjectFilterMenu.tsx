@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -14,8 +14,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@stitchmate/ui/DropdownMenu";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+} from "@design-system/DropdownMenu";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { ListFilter } from "lucide-react";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import { getActiveFilterCount, useProjectList } from "../contexts/ProjectListContext";

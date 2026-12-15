@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "@stitchmate/ui/Button";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { Button } from "@design-system/Button";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { ChevronDown, Search, X } from "lucide-react";
 import { CreateProjectDialog } from "@/features/projects/components/CreateProjectDialog";
 import { type ProjectStatus } from "@/features/projects/types/project";

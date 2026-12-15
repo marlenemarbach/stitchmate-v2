@@ -13,8 +13,8 @@ import {
   ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@stitchmate/ui/ContextMenu";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+} from "@design-system/ContextMenu";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { toast } from "sonner";
 import { DeleteProjectDialog } from "@/features/projects/components/DeleteProjectDialog";
 import { EditProjectDialog } from "@/features/projects/components/EditProjectDialog";

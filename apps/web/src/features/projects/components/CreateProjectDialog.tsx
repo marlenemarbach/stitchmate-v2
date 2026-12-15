@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@stitchmate/ui/Button";
-import { Dialog, DialogContent, DialogTrigger } from "@stitchmate/ui/Dialog";
+import { Button } from "@design-system/Button";
+import { Dialog, DialogContent, DialogTrigger } from "@design-system/Dialog";
 import { Plus } from "lucide-react";
 import { type ProjectActionResponse } from "../types/project";
 import { ProjectForm } from "./ProjectForm";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@stitchmate/ui/Button";
+import { Button } from "@design-system/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@stitchmate/ui/DropdownMenu";
+} from "@design-system/DropdownMenu";
 import { ArrowDownUp } from "lucide-react";
 import { useProjectList } from "../contexts/ProjectListContext";
 import {

@@ -1,5 +1,5 @@
-import { RadioGroup, RadioItem } from "@stitchmate/ui/RadioGroup";
-import { StatusBadge } from "@stitchmate/ui/StatusBadge";
+import { RadioGroup, RadioItem } from "@design-system/RadioGroup";
+import { StatusBadge } from "@design-system/StatusBadge";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import { type ProjectStatus } from "../types/project";
 

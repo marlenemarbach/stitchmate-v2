@@ -6,8 +6,8 @@ import {
   PopoverMenuContent,
   PopoverMenuItem,
   PopoverMenuTrigger,
-} from "@stitchmate/ui/PopoverMenu";
-import { Switch } from "@stitchmate/ui/Switch";
+} from "@design-system/PopoverMenu";
+import { Switch } from "@design-system/Switch";
 import { ChevronRight, ChevronsUpDown } from "lucide-react";
 import { toast } from "sonner";
 import { type ProjectWithSubCounter } from "@/features/projects/types/project";
