@@ -9,4 +9,3 @@ export type {
   ProjectWithSubCounter,
   SubCounter,
 } from "./types";
-export { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
