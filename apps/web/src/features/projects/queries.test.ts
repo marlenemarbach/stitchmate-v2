@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { projects, users } from "@/shared/db/schema";
+import { projects, subCounters, users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
 
 const getDb = setupTestDb();
-const { getLastTouchedProject } = await import("./queries");
+const { deleteProjectById, getLastTouchedProject } = await import("./queries");
 
 async function seed(
   rows: {
@@ -67,5 +67,31 @@ describe("getLastTouchedProject", () => {
       { name: "Scarf", updatedAt: "2026-12-07 11:00:00", status: "frogged" },
     ]);
     expect(await getLastTouchedProject("u1")).toBeNull();
+  });
+});
+
+describe("deleteProjectById", () => {
+  async function seedWithSubCounter() {
+    const { Hat } = await seed([
+      { name: "Hat", updatedAt: "2026-12-06 10:00:00" },
+    ]);
+    await getDb().insert(subCounters).values({ projectId: Hat });
+    return Hat;
+  }
+
+  test("deletes nothing when the project belongs to someone else", async () => {
+    const projectId = await seedWithSubCounter();
+
+    expect(await deleteProjectById(projectId, "intruder")).toBe(false);
+    expect(await getDb().select().from(projects)).toHaveLength(1);
+    expect(await getDb().select().from(subCounters)).toHaveLength(1);
+  });
+
+  test("deletes the owner's project and its subcounter", async () => {
+    const projectId = await seedWithSubCounter();
+
+    expect(await deleteProjectById(projectId, "u1")).toBe(true);
+    expect(await getDb().select().from(projects)).toHaveLength(0);
+    expect(await getDb().select().from(subCounters)).toHaveLength(0);
   });
 });
