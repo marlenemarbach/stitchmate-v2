@@ -5,7 +5,7 @@ import { CreateProjectDialog } from "@/features/projects";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { PatternSmall } from "@/shared/ui/PatternSmall";
 import { cn } from "@/shared/utils";
-import { useProjectList } from "./ProjectListContext";
+import { useProjectList } from "../ProjectListContext";
 
 export function ProjectsHome({
   continueWith,

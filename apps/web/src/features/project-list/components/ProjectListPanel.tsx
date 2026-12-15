@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@stitchmate/ui/Button";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { Search, X } from "lucide-react";
-import { ProjectListItem } from "@/components/ProjectListItem";
 import { CreateProjectDialog, type ProjectStatus } from "@/features/projects";
-import { type ProjectListPageItem, SECTION_LABELS } from "@/lib/projectList";
 import { PatternSmall } from "@/shared/ui/PatternSmall";
 import { cn } from "@/shared/utils";
+import { getActiveFilterCount, useProjectList } from "../ProjectListContext";
+import { type ProjectListPageItem, SECTION_LABELS } from "../projectList";
 import { ProjectFilterMenu, UPDATED_CHIP_LABELS } from "./ProjectFilterMenu";
-import { getActiveFilterCount, useProjectList } from "./ProjectListContext";
+import { ProjectListItem } from "./ProjectListItem";
 import { ProjectSearchField } from "./ProjectSearchField";
 
 function groupByStatus(items: ProjectListPageItem[], searching: boolean) {

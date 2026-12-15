@@ -23,9 +23,9 @@ import {
   type ProjectStatus,
   updateProject,
 } from "@/features/projects";
-import { type ProjectListPageItem, getCreatedAtLabel } from "@/lib/projectList";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import { cn } from "@/shared/utils";
+import { type ProjectListPageItem, getCreatedAtLabel } from "../projectList";
 import { ProjectDropdownMenu } from "./ProjectDropdownMenu";
 
 function HighlightedName({ name, hits }: { name: string; hits: number[] }) {

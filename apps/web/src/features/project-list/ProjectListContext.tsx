@@ -10,7 +10,7 @@ import {
   useState,
   useTransition,
 } from "react";
-import { getProjectListPage } from "@/actions/projectList";
+import { getProjectListPage } from "./actions";
 import {
   EMPTY_FILTERS,
   OPEN_LIST_PARAM,
@@ -18,7 +18,7 @@ import {
   type ProjectListFilters,
   type ProjectListPage,
   type ProjectListPageItem,
-} from "@/lib/projectList";
+} from "./projectList";
 
 export const PAGE_SIZE = 30;
 const SIDEBAR_KEY = "stitchmate:sidebar";
