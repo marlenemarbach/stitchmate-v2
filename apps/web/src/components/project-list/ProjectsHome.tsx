@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@stitchmate/ui/Button";
-import { CreateProjectDialog } from "@/components/CreateProjectDialog";
+import { CreateProjectDialog } from "@/features/projects";
 import { LinkButton } from "@/shared/ui/LinkButton";
 import { PatternSmall } from "@/shared/ui/PatternSmall";
 import { cn } from "@/shared/utils";

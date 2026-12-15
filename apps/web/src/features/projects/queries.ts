@@ -3,7 +3,7 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/shared/db";
 import { projects, subCounters } from "@/shared/db/schema";
 import { type ProjectData } from "./projectSchema";
-import { type ProjectStatus, type ProjectWithSubCounter } from "./projectTypes";
+import { type ProjectStatus, type ProjectWithSubCounter } from "./types";
 
 export async function getLastTouchedProject(userId: string) {
   const result = await db

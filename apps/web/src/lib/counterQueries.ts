@@ -1,8 +1,8 @@
 import "server-only";
 import { and, eq, sql } from "drizzle-orm";
+import { type SubCounter } from "@/features/projects";
 import { db } from "@/shared/db";
 import { projects, subCounters } from "@/shared/db/schema";
-import { type SubCounter } from "./projectTypes";
 
 export async function updateProjectCountById(
   direction: 1 | -1,

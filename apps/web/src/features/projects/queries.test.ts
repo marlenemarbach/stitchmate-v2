@@ -3,7 +3,7 @@ import { projects, users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
 
 const getDb = setupTestDb();
-const { getLastTouchedProject } = await import("./projectQueries");
+const { getLastTouchedProject } = await import("./queries");
 
 async function seed(
   rows: {
