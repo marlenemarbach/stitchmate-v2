@@ -1,4 +1,4 @@
-import { Footer } from "@/components/Footer";
+import { Footer } from "./_components/Footer";
 
 export default function AuthLayout({ children }: React.PropsWithChildren) {
   return (
