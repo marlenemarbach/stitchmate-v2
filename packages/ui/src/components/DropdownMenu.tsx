@@ -244,7 +244,7 @@ export function DropdownMenuSubContent({
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.SubContent
         sideOffset={sideOffset}
-        className={cn(menuContentClass, "z-50", className)}
+        className={cn(menuContentClass, className)}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>

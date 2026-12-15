@@ -221,3 +221,39 @@ export const FilterSubmenus = meta.story({
     await expect(completed).toHaveAttribute("aria-checked", "true");
   },
 });
+
+/** The menu stays above positioned page content, such as a sticky list header. */
+export const OverStickyContent = meta.story({
+  // A modal menu sets `pointer-events: none` on the body, which hides the
+  // header from `elementFromPoint`; without it the hit test shows what paints on top.
+  args: { modal: false },
+  parameters: { docs: { story: { inline: false, height: "240px" } } },
+  render: (args) => (
+    <div className="w-72">
+      <DropdownMenu {...args}>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label="Filter">
+            <ListFilter />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="bottom" align="start" className="w-56">
+          <DropdownMenuItem>Last updated</DropdownMenuItem>
+          <DropdownMenuItem>Created</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <div className="sticky top-0 z-10 flex justify-between bg-background px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground">
+        In progress
+        <span>9</span>
+      </div>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Filter" }));
+    const item = await screen.findByRole("menuitem", { name: "Last updated" });
+    await waitFor(() => {
+      const { left, top, height } = item.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + 8, top + height / 2);
+      return expect(item.contains(hit)).toBe(true);
+    });
+  },
+});
