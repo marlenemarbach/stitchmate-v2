@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import * as z from "zod";
+import { type ActionResponse } from "@/actions/types";
 import {
   createGuestUser,
   createSession,
@@ -11,8 +12,7 @@ import {
   upgradeUser,
   verifyPassword,
 } from "@/lib/auth";
-import { getCurrentUser, getUserByEmail } from "@/lib/dal";
-import { type ActionResponse } from "./types";
+import { getCurrentUser, getUserByEmail } from "@/lib/userQueries";
 
 // for testing
 // import { mockDelay } from "@/lib/utils";

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, useMemo, useState } from "react";
-import { type CountDirection } from "@/lib/types";
+import { type CountDirection } from "@/lib/counterTypes";
 
 export const CountDirectionContext = createContext<{
   direction: CountDirection;

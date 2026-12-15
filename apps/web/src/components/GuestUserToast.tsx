@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/dal";
+import { getCurrentUser } from "@/lib/userQueries";
 import { GuestToast } from "./GuestToast";
 
 export async function GuestUserToast() {

@@ -5,7 +5,7 @@ import { Button } from "@stitchmate/ui/Button";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { Search, X } from "lucide-react";
 import { type ProjectListPageItem, SECTION_LABELS } from "@/lib/projectList";
-import { type ProjectStatus } from "@/lib/types";
+import { type ProjectStatus } from "@/lib/projectTypes";
 import { cn } from "@/lib/utils";
 import { CreateProjectDialog } from "../CreateProjectDialog";
 import { ProjectListItem } from "../ProjectListItem";

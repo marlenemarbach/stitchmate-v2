@@ -2,7 +2,8 @@
 
 import { CountProvider } from "@/contexts/CountContext";
 import { CountDirectionProvider } from "@/contexts/CountDirectionContext";
-import { CountDirection, ProjectWithSubCounter } from "@/lib/types";
+import { type CountDirection } from "@/lib/counterTypes";
+import { type ProjectWithSubCounter } from "@/lib/projectTypes";
 import { Counter } from "./Counter";
 import { CounterMenu } from "./CounterMenu";
 import { SubCounter } from "./SubCounter";

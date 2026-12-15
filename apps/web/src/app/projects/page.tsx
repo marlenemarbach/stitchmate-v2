@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { ProjectListPanel } from "@/components/project-list/ProjectListPanel";
 import { ProjectsHome } from "@/components/project-list/ProjectsHome";
-import { getCurrentUser, getLastTouchedProject } from "@/lib/dal";
+import { getLastTouchedProject } from "@/lib/projectQueries";
+import { getCurrentUser } from "@/lib/userQueries";
 
 export default async function ProjectsPage() {
   const user = await getCurrentUser();

@@ -8,7 +8,7 @@ import {
   useOptimistic,
 } from "react";
 import { toast } from "sonner";
-import { updateProjectCount } from "@/actions/projects";
+import { updateProjectCount } from "@/actions/counter";
 
 export const CountContext = createContext<{
   count: number;

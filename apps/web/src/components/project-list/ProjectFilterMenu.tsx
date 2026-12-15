@@ -17,7 +17,7 @@ import {
 } from "@stitchmate/ui/DropdownMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { ListFilter } from "lucide-react";
-import { PROJECT_STATUSES } from "@/lib/constants";
+import { PROJECT_STATUSES } from "@/db/projectStatuses";
 import {
   STATUS_ORDER,
   UPDATED_RANGES,

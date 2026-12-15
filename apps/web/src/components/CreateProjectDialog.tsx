@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@stitchmate/ui/Button";
 import { Dialog, DialogContent, DialogTrigger } from "@stitchmate/ui/Dialog";
 import { Plus } from "lucide-react";
-import { ProjectActionResponse } from "../actions/types";
+import { type ProjectActionResponse } from "@/lib/projectTypes";
 import { ProjectForm } from "./ProjectForm";
 
 export function CreateProjectDialog() {

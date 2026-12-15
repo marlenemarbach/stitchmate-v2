@@ -6,9 +6,9 @@ import { Button } from "@stitchmate/ui/Button";
 import { FormError, FormField } from "@stitchmate/ui/Form";
 import { Input } from "@stitchmate/ui/Input";
 import { motion } from "motion/react";
-import { User } from "@/lib/types";
+import { type ActionResponse } from "@/actions/types";
+import { type User } from "@/lib/userTypes";
 import { signUp, upgradeGuestAccount } from "../actions/auth";
-import { ActionResponse } from "../actions/types";
 import { Link } from "./Link";
 import { Logo } from "./svg/Logo";
 

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useCount } from "@/contexts/CountContext";
-import { type SubCounter } from "@/lib/types";
+import { type SubCounter } from "@/lib/projectTypes";
 import { cn } from "@/lib/utils";
 
 export function SubCounter({

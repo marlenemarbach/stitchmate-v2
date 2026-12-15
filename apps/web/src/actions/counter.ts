@@ -3,19 +3,48 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
+import { type ActionResponse } from "@/actions/types";
 import {
-  getCurrentUser,
-  getProjectById,
+  updateProjectCountById,
   updateSubCounterById,
-} from "../lib/dal";
-import { SubCounter } from "../lib/types";
-import { ActionResponse } from "./types";
+} from "@/lib/counterQueries";
+import { getProjectById } from "@/lib/projectQueries";
+import {
+  type ProjectActionResponse,
+  type SubCounter,
+} from "@/lib/projectTypes";
+import { getCurrentUser } from "@/lib/userQueries";
 
 const SubCounterSchema = z.object({
   interval: z.coerce.number().gte(1).lte(99),
   startRow: z.coerce.number().gte(1),
   active: z.boolean(),
 });
+
+export async function updateProjectCount(
+  direction: 1 | -1,
+  projectId: number,
+): Promise<ProjectActionResponse> {
+  if (direction !== 1 && direction !== -1)
+    return {
+      success: false,
+      message: "invalid direction",
+      error: "invalid direction",
+    };
+
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+
+  const result = await updateProjectCountById(direction, projectId, user.id);
+  if (!result) notFound();
+
+  revalidatePath("projects");
+
+  return {
+    success: true,
+    message: "update successful",
+  };
+}
 
 export async function updateSubCounter(
   projectId: number,

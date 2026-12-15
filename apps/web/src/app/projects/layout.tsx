@@ -3,7 +3,8 @@ import { GuestUserToast } from "@/components/GuestUserToast";
 import { Header } from "@/components/Header";
 import { ProjectListProvider } from "@/components/project-list/ProjectListContext";
 import { ProjectSidebar } from "@/components/project-list/ProjectSidebar";
-import { getCurrentUser, getProjectListVersion } from "@/lib/dal";
+import { getProjectListVersion } from "@/lib/projectListQueries";
+import { getCurrentUser } from "@/lib/userQueries";
 
 export default async function ProjectLayout({
   children,

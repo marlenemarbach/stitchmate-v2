@@ -2,10 +2,11 @@
 
 import { redirect } from "next/navigation";
 import z from "zod";
-import { PROJECT_STATUSES } from "@/lib/constants";
-import { getCurrentUser, getProjectListIndex } from "@/lib/dal";
+import { PROJECT_STATUSES } from "@/db/projectStatuses";
 import { type ProjectListPage, UPDATED_RANGES } from "@/lib/projectList";
+import { getProjectListIndex } from "@/lib/projectListQueries";
 import { queryProjectList } from "@/lib/projectListQuery";
+import { getCurrentUser } from "@/lib/userQueries";
 
 const MAX_LIMIT = 300;
 

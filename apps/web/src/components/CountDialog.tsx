@@ -22,7 +22,7 @@ import {
 import { IterationCw, Loader } from "lucide-react";
 import { updateProject } from "@/actions/projects";
 import { useCount } from "@/contexts/CountContext";
-import { type ProjectWithSubCounter } from "@/lib/types";
+import { type ProjectWithSubCounter } from "@/lib/projectTypes";
 
 export function CountDialog({
   project,

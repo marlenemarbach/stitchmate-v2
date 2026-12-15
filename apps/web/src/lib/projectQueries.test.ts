@@ -1,10 +1,9 @@
-import { describe, expect, mock, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { projects, users } from "@/db/schema";
 import { setupTestDb } from "@/db/testSetup";
 
-mock.module("server-only", () => ({}));
 const getDb = setupTestDb();
-const { getLastTouchedProject } = await import("./dal");
+const { getLastTouchedProject } = await import("./projectQueries");
 
 async function seed(
   rows: {

@@ -6,6 +6,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import { PROJECT_STATUSES } from "./projectStatuses";
 
 export const users = sqliteTable(
   "users",
@@ -52,9 +53,7 @@ export const projects = sqliteTable(
       .notNull()
       .default(sql`(current_timestamp)`)
       .$onUpdate(() => sql`(current_timestamp)`),
-    status: text({ enum: ["planned", "wip", "completed", "frogged"] })
-      .notNull()
-      .default("wip"),
+    status: text({ enum: PROJECT_STATUSES }).notNull().default("wip"),
   },
   (table) => [index("projects_user_id_idx").on(table.userId)],
 );

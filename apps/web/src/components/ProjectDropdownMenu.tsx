@@ -14,8 +14,8 @@ import {
 } from "@stitchmate/ui/DropdownMenu";
 import { StatusBadge } from "@stitchmate/ui/StatusBadge";
 import { Ellipsis } from "lucide-react";
-import { PROJECT_STATUSES } from "@/lib/constants";
-import { ProjectStatus } from "@/lib/types";
+import { PROJECT_STATUSES } from "@/db/projectStatuses";
+import { type ProjectStatus } from "@/lib/projectTypes";
 
 type ProjectdropdownMenuProps = {
   setShowEditDialog: React.Dispatch<React.SetStateAction<boolean>>;

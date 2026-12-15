@@ -3,30 +3,19 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
+import { type ActionResponse } from "@/actions/types";
 import {
   createProjectByUserId,
   deleteProjectById,
-  getCurrentUser,
   getProjectById,
   updateProjectById,
-  updateProjectCountById,
-} from "@/lib/dal";
-import { ProjectStatus } from "@/lib/types";
-import { ActionResponse, ProjectActionResponse } from "./types";
-
-const ProjectSchema = z.object({
-  name: z
-    .string("Please enter a name with at least one character")
-    .trim()
-    .min(1, "Project name cannot be empty or only whitespace")
-    .max(30, "Project name cannot be longer than 30 characters"),
-  needleSize: z.string().nullable(),
-  count: z.number().gte(1).lte(99),
-  direction: z.union([z.literal(1), z.literal(-1)]),
-  status: z.enum(["wip", "completed", "frogged", "planned"]),
-});
-
-export type ProjectData = z.infer<typeof ProjectSchema>;
+} from "@/lib/projectQueries";
+import { type ProjectData, ProjectSchema } from "@/lib/projectSchema";
+import {
+  type ProjectActionResponse,
+  type ProjectStatus,
+} from "@/lib/projectTypes";
+import { getCurrentUser } from "@/lib/userQueries";
 
 export async function createProject(data: {
   name: string;
@@ -65,31 +54,6 @@ export async function createProject(data: {
     success: true,
     message: "Project created successfully",
     project: newProject,
-  };
-}
-
-export async function updateProjectCount(
-  direction: 1 | -1,
-  projectId: number,
-): Promise<ProjectActionResponse> {
-  if (direction !== 1 && direction !== -1)
-    return {
-      success: false,
-      message: "invalid direction",
-      error: "invalid direction",
-    };
-
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
-
-  const result = await updateProjectCountById(direction, projectId, user.id);
-  if (!result) notFound();
-
-  revalidatePath("projects");
-
-  return {
-    success: true,
-    message: "update successful",
   };
 }
 
