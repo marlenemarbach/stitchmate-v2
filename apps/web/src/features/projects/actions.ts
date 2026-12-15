@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
-import { getCurrentUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/server";
 import { type ActionResponse } from "@/shared/actionResponse";
 import { type ProjectData, ProjectSchema } from "./projectSchema";
 import {
@@ -18,7 +18,7 @@ export async function createProject(data: {
   name: string;
   status: ProjectStatus;
 }): Promise<ProjectActionResponse> {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const validatedFields = ProjectSchema.pick({
@@ -68,7 +68,7 @@ export async function updateProject(
     };
   }
 
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const project = await getProjectById(projectId, user.id);
@@ -99,7 +99,7 @@ export async function updateProject(
 export async function deleteProject(
   projectId: number,
 ): Promise<ActionResponse> {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("./login");
 
   const deletedProject = await deleteProjectById(projectId, user.id);

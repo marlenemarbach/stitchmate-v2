@@ -12,7 +12,7 @@ import {
   upgradeUser,
   verifyPassword,
 } from "./auth";
-import { getCurrentUser, getUserByEmail } from "./queries";
+import { getAuthenticatedUser, getUserByEmail } from "./queries";
 
 // for testing
 // import { mockDelay } from "@/shared/utils";
@@ -147,7 +147,7 @@ export async function signInAsGuest(): Promise<ActionResponse> {
 export async function upgradeGuestAccount(
   formData: FormData,
 ): Promise<ActionResponse> {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) {
     return {
       success: false,

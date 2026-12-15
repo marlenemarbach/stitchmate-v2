@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/server";
 import { CounterWithToolbar } from "@/features/counter/server";
 import { getProjectById } from "@/features/projects/server";
 import { CounterTitle } from "./_components/CounterTitle";
@@ -9,7 +9,7 @@ export default async function Project({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const urlParams = await params;

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { GuestUserToast, getCurrentUser } from "@/features/auth/server";
+import { GuestUserToast, getAuthenticatedUser } from "@/features/auth/server";
 import { ProjectListProvider, ProjectSidebar } from "@/features/project-list";
 import { getProjectListVersion } from "@/features/project-list/server";
 import { Header } from "./_components/Header";
@@ -7,7 +7,7 @@ import { Header } from "./_components/Header";
 export default async function ProjectLayout({
   children,
 }: React.PropsWithChildren) {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
   const version = await getProjectListVersion(user.id);
 

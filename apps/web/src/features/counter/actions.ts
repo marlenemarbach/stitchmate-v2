@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import z from "zod";
-import { getCurrentUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/server";
 import {
   type ProjectActionResponse,
   type SubCounter,
@@ -29,7 +29,7 @@ export async function updateProjectCount(
       error: "invalid direction",
     };
 
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const result = await updateProjectCountById(direction, projectId, user.id);
@@ -47,7 +47,7 @@ export async function updateSubCounter(
   projectId: number,
   data: Partial<SubCounter>,
 ): Promise<ActionResponse & { subCounter?: SubCounter }> {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const project = await getProjectById(projectId, user.id);

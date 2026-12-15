@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "../queries";
+import { getAuthenticatedUser } from "../queries";
 import { GuestToast } from "./GuestToast";
 
 export async function GuestUserToast() {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   return <GuestToast isGuest={user.role === "guest"} />;

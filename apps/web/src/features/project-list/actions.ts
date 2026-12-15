@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import z from "zod";
-import { getCurrentUser } from "@/features/auth/server";
+import { getAuthenticatedUser } from "@/features/auth/server";
 import { PROJECT_STATUSES } from "@/shared/db/projectStatuses";
 import { type ProjectListPage, UPDATED_RANGES } from "./projectList";
 import { queryProjectList } from "./projectListQuery";
@@ -47,7 +47,7 @@ export type ProjectListRequest = Partial<z.output<typeof RequestSchema>>;
 export async function getProjectListPage(
   request: ProjectListRequest,
 ): Promise<ProjectListPage> {
-  const user = await getCurrentUser();
+  const user = await getAuthenticatedUser();
   if (!user) redirect("/login");
 
   const { cursor, limit, timeZone, ...filters } = RequestSchema.parse(request);

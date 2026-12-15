@@ -1,22 +1,21 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
-import { eq, getTableColumns } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db } from "@/shared/db";
 import { users } from "@/shared/db/schema";
 import { getSession } from "./auth";
 
-// Anything passed to a client component is sent to the browser, so leave the hash out.
-const { password: _password, ...safeUserColumns } = getTableColumns(users);
-
-export const getCurrentUser = cache(async () => {
+// Only what pages and actions need to authorize a request. Anything passed to a
+// client component is sent to the browser, so don't widen this to the full row.
+export const getAuthenticatedUser = cache(async () => {
   await connection();
 
   const session = await getSession();
   if (!session) return null;
 
   const result = await db
-    .select(safeUserColumns)
+    .select({ id: users.id, role: users.role })
     .from(users)
     .where(eq(users.id, session.userId));
 
