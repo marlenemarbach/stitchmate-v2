@@ -20,9 +20,9 @@ import {
   SpinButtonLabel,
 } from "@stitchmate/ui/SpinButton";
 import { IterationCw } from "lucide-react";
-import { updateSubCounter } from "@/actions/counter";
 import { type ProjectWithSubCounter } from "@/features/projects";
 import { type ActionResponse } from "@/shared/actionResponse";
+import { updateSubCounter } from "../actions";
 
 const initalState: ActionResponse = {
   success: false,
