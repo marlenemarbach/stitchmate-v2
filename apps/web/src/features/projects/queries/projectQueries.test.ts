@@ -1,18 +1,9 @@
-import { beforeEach, describe, expect, mock, test } from "bun:test";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { generateJWT } from "@/features/auth/lib/auth";
 import { projects, subCounters, users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
-
-const getDb = setupTestDb();
-let token: string | undefined;
-
-mock.module("next/server", () => ({ connection: async () => {} }));
-mock.module("next/headers", () => ({
-  cookies: async () => ({ get: () => token && { value: token } }),
-}));
-
-const {
+import {
   createProjectWithSubCounter,
   deleteProjectById,
   getLastTouchedProject,
@@ -20,10 +11,19 @@ const {
   updateProjectById,
   updateProjectCountById,
   updateSubCounterByProjectId,
-} = await import("./projectQueries");
+} from "./projectQueries";
+
+const getDb = setupTestDb();
+const session = vi.hoisted(() => ({ token: undefined as string | undefined }));
+
+vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => session.token && { value: session.token } }),
+}));
+
 
 async function signInAs(userId: string) {
-  token = await generateJWT({ userId });
+  session.token = await generateJWT({ userId });
 }
 
 beforeEach(async () => {
@@ -180,7 +180,7 @@ describe("someone else's project", () => {
 describe("signed out", () => {
   test("every function redirects to login", async () => {
     const id = await seedHat();
-    token = undefined;
+    session.token = undefined;
 
     for (const call of [
       () => getLastTouchedProject(),

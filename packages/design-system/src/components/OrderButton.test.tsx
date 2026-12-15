@@ -1,7 +1,5 @@
-/// <reference lib="dom" />
-import "@testing-library/jest-dom";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, mock, test } from "bun:test";
+import "@testing-library/jest-dom/vitest";import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { OrderButton } from "./OrderButton";
 
 describe("OrderButton", () => {
@@ -54,7 +52,7 @@ describe("OrderButton", () => {
 
   describe("toggles order correctly", () => {
     test("toggles from default to desc order", () => {
-      const onOrderChange = mock();
+      const onOrderChange = vi.fn();
 
       render(<OrderButton onOrderChange={onOrderChange}>Title</OrderButton>);
       fireEvent.click(screen.getByRole("button"));
@@ -62,7 +60,7 @@ describe("OrderButton", () => {
     });
 
     test("toggles from asc to desc order", () => {
-      const onOrderChange = mock();
+      const onOrderChange = vi.fn();
 
       render(
         <OrderButton order="asc" onOrderChange={onOrderChange}>
@@ -74,7 +72,7 @@ describe("OrderButton", () => {
     });
 
     test("toggles from desc to asc order", () => {
-      const onOrderChange = mock();
+      const onOrderChange = vi.fn();
 
       render(
         <OrderButton order="desc" onOrderChange={onOrderChange}>
@@ -88,8 +86,8 @@ describe("OrderButton", () => {
 
   describe("supports native button props", () => {
     test("calls onClick", () => {
-      const onClick = mock();
-      const onOrderChange = mock();
+      const onClick = vi.fn();
+      const onOrderChange = vi.fn();
 
       render(
         <OrderButton onClick={onClick} onOrderChange={onOrderChange}>

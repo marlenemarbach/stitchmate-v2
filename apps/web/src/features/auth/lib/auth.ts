@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
+import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import * as jose from "jose";
 import { nanoid } from "nanoid";
@@ -18,13 +19,11 @@ const JWT_EXPIRATION = "7d";
 const REFRESH_THRESHOLD = 24 * 60 * 60; // 24 hours in seconds
 
 export async function hashPassword(password: string) {
-  return Bun.password.hash(password, {
-    algorithm: "bcrypt",
-  });
+  return bcrypt.hash(password, 10);
 }
 
 export async function verifyPassword(password: string, hashedPassword: string) {
-  return Bun.password.verify(password, hashedPassword);
+  return bcrypt.compare(password, hashedPassword);
 }
 
 export async function createUser(

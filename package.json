@@ -1,21 +1,15 @@
 {
   "name": "stitchmate",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "bun --filter @stitchmate/web dev",
-    "build": "bun --filter @stitchmate/web build",
-    "start": "bun --filter @stitchmate/web start",
-    "test": "bun --filter @stitchmate/web test",
-    "lint": "bun --filter @stitchmate/web lint"
+    "dev": "pnpm --filter @stitchmate/web dev",
+    "build": "pnpm --filter @stitchmate/web build",
+    "start": "pnpm --filter @stitchmate/web start",
+    "test": "pnpm --filter @stitchmate/web test",
+    "lint": "pnpm --filter @stitchmate/web lint"
   },
-  "overrides": {
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3"
-  }
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.0"
 }

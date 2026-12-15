@@ -1,10 +1,11 @@
-import { afterEach, beforeEach, mock } from "bun:test";
+import { afterEach, beforeEach } from "vitest";
 import { LibSQLDatabase, drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as schema from "./schema";
+import { testDb } from "./testDb";
 
 export function setupTestDb() {
   let db: LibSQLDatabase<typeof schema>;
@@ -19,10 +20,11 @@ export function setupTestDb() {
       casing: "snake_case",
     });
     await migrate(db, { migrationsFolder: "./drizzle" });
-    mock.module("@/shared/db", () => ({ db }));
+    testDb.current = db;
   });
 
   afterEach(() => {
+    testDb.current = undefined;
     rmSync(directory, { recursive: true, force: true });
   });
 

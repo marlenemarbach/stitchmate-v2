@@ -1,5 +1,5 @@
 import { act, startTransition } from "react";
-import { afterEach, beforeEach, expect, mock, spyOn, test } from "bun:test";
+import { type MockInstance, afterEach, beforeEach, expect, test, vi } from "vitest";
 import { type Root, createRoot } from "react-dom/client";
 import { toast } from "sonner";
 import type { CountDirection } from "../types/counter";
@@ -8,7 +8,7 @@ type Save = { succeed: () => void; reject: () => void; refuse: () => void };
 let saves: Save[];
 let savedCount: number;
 
-const updateProjectCount = mock(
+const updateProjectCount = vi.fn(
   (direction: CountDirection) =>
     new Promise((resolve, reject) => {
       saves.push({
@@ -23,17 +23,17 @@ const updateProjectCount = mock(
       });
     }),
 );
-const updateProject = mock(async (data: { count?: number }) => ({
+const updateProject = vi.fn(async (data: { count?: number }) => ({
   success: data.count !== 150,
 }));
 
 // Replaces only the server actions; the limits stay the real ones.
-mock.module("@/features/projects/actions/projectActions", () => ({
+vi.doMock("@/features/projects/actions/projectActions", () => ({
   updateProject,
   updateProjectCount,
-  updateSubCounter: mock(),
-  createProject: mock(),
-  deleteProject: mock(),
+  updateSubCounter: vi.fn(),
+  createProject: vi.fn(),
+  deleteProject: vi.fn(),
 }));
 
 const { CountProvider, useCount } = await import("./CountContext");
@@ -90,7 +90,7 @@ const button = (id: string) => container.querySelector<HTMLElement>(`#${id}`)!;
 const click = (id: string) => act(async () => button(id).click());
 const shown = () => Number(button("tap").textContent);
 
-let toastError: ReturnType<typeof spyOn<typeof toast, "error">>;
+let toastError: MockInstance<typeof toast.error>;
 
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -99,8 +99,8 @@ beforeEach(() => {
   saves = [];
   updateProjectCount.mockClear();
   updateProject.mockClear();
-  toastError = spyOn(toast, "error").mockImplementation(() => "");
-  spyOn(console, "error").mockImplementation(() => {});
+  toastError = vi.spyOn(toast, "error").mockImplementation(() => "");
+  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(async () => {
@@ -108,7 +108,7 @@ afterEach(async () => {
   await act(async () => saves.forEach((save) => save.succeed()));
   await act(async () => root.unmount());
   container.remove();
-  mock.restore();
+  vi.restoreAllMocks();
 });
 
 test.each([

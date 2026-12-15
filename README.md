@@ -17,7 +17,7 @@ All design concepts are custom-crafted with Figma. Components feature Radix Prim
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) runtime
+- [Node.js](https://nodejs.org) 24 or newer (see `.nvmrc`) with pnpm
 
 ### Installation
 
@@ -29,7 +29,7 @@ cd stitchmate-v2
 
 2. Install dependencies:
 ```bash
-bun install
+pnpm install
 ```
 
 3. Set up environment variables:
@@ -40,12 +40,12 @@ DB_FILE_NAME=file:local.db
 
 4. Set up the database:
 ```bash
-bun drizzle-kit push
+pnpm --filter @stitchmate/web exec drizzle-kit push
 ```
 
 5. Run the development server:
 ```bash
-bun dev
+pnpm dev
 ```
 
 ## License

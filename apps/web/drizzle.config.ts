@@ -22,4 +22,4 @@ const prodConfig = defineConfig({
   },
 });
 
-export default Bun.env.NODE_ENV === "development" ? devConfig : prodConfig;
+export default process.env.NODE_ENV === "development" ? devConfig : prodConfig;

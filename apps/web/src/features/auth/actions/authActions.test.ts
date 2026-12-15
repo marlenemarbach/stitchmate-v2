@@ -1,4 +1,4 @@
-import { describe, expect, mock, test } from "bun:test";
+import { describe, expect, test, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { users } from "@/shared/db/schema";
 import { setupTestDb } from "@/shared/db/testSetup";
@@ -12,9 +12,9 @@ type CookieOptions = {
   [key: string]: string | number | boolean | Date | undefined;
 };
 
-const cookieStore: Record<string, string> = {};
+const cookieStore = vi.hoisted(() => ({}) as Record<string, string>);
 
-mock.module("next/headers", () => ({
+vi.mock("next/headers", () => ({
   cookies: async () => ({
     set: (cookieOptions: CookieOptions) => {
       cookieStore[cookieOptions.name] = cookieOptions.value;

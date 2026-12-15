@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { formatRelativeDate, getCalendarDaysAgo, parseDbDate } from "./dates";
 
 const now = new Date("2026-12-07T10:00:00Z");
