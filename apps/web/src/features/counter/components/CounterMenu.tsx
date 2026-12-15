@@ -14,11 +14,13 @@ import {
   type ProjectWithSubCounter,
   updateSubCounter,
 } from "@/features/projects";
+import { useCount } from "../contexts/CountContext";
 import { CountDialog } from "./CountDialog";
 import { CountDirectionToggle } from "./CountDirectionToggle";
 import { SubCounterDialog } from "./SubCounterDialog";
 
 export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
+  const { count } = useCount();
   const [showMenu, setShowMenu] = useState(false);
   const [showSubCounterDialog, setShowSubCounterDialog] = useState(false);
   const [showCountDialog, setShowCountDialog] = useState(false);
@@ -53,7 +55,6 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
           >
             Countdirection
             <CountDirectionToggle
-              projectId={project.id}
               onDirectionChange={() => {
                 setTimeout(() => setShowMenu(false), 400);
               }}
@@ -69,7 +70,7 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
             >
               Count
               <span className="flex items-center gap-2">
-                <span className="text-foreground/80">{project.count}</span>
+                <span className="text-foreground/80">{count}</span>
                 <ChevronRight className="text-foreground/80" />
               </span>
             </button>
@@ -106,11 +107,7 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
         open={showSubCounterDialog}
         setOpen={setShowSubCounterDialog}
       />
-      <CountDialog
-        project={project}
-        open={showCountDialog}
-        setOpen={setShowCountDialog}
-      />
+      <CountDialog open={showCountDialog} setOpen={setShowCountDialog} />
     </>
   );
 }

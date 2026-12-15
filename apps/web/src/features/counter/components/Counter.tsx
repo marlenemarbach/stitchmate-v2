@@ -2,9 +2,7 @@
 
 import { useEffect } from "react";
 import { animate, useMotionValue } from "motion/react";
-import { type Project } from "@/features/projects";
 import { useCount } from "../contexts/CountContext";
-import { useCountDirection } from "../contexts/CountDirectionContext";
 import { type CountDirection } from "../types";
 import { RowCounterButton } from "./svg/RowCounterButton";
 import { RowCounterFrontCover } from "./svg/RowCounterFrontCover";
@@ -13,15 +11,11 @@ import { RowCounterLeftGear } from "./svg/RowCounterLeftGear";
 import { RowCounterRightGear } from "./svg/RowCounterRightGear";
 import { RowCounterSpring } from "./svg/RowCounterSpring";
 
-export function Counter({ project }: { project: Project }) {
-  const [direction] = useCountDirection();
-  const { count, updateCount } = useCount();
+export function Counter() {
+  const { count, direction, countRow } = useCount();
 
   return (
-    <button
-      onClick={() => updateCount(direction, project.id)}
-      className="relative h-fit w-fit"
-    >
+    <button onClick={countRow} className="relative h-fit w-fit">
       <TopButton count={count} direction={direction} />
       <RowCounterInner className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       <Gears count={count} />

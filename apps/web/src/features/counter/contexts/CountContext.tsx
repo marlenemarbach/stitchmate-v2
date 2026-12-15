@@ -6,53 +6,100 @@ import {
   use,
   useMemo,
   useOptimistic,
+  useState,
 } from "react";
 import { toast } from "sonner";
-import { updateProjectCount } from "@/features/projects";
+import {
+  MAX_COUNT,
+  MIN_COUNT,
+  type Project,
+  updateProject,
+  updateProjectCount,
+} from "@/features/projects";
+import { type CountDirection } from "../types";
 
-export const CountContext = createContext<{
+type CountContextValue = {
+  /** The count on screen, including rows that are still being saved. */
   count: number;
-  updateCount: (direction: 1 | -1, projectId: number) => void;
-} | null>(null);
+  direction: CountDirection;
+  /** Counts one row in the current direction. Does nothing at the limits. */
+  countRow: () => void;
+  /** Saves an exact count. Resolves to whether it was saved. */
+  setCount: (count: number) => Promise<boolean>;
+  changeDirection: (direction: CountDirection) => void;
+};
+
+const CountContext = createContext<CountContextValue | null>(null);
+
+function stepCount(count: number, direction: CountDirection) {
+  return Math.min(Math.max(count + direction, MIN_COUNT), MAX_COUNT);
+}
 
 export function CountProvider({
-  count,
+  project,
   children,
-}: React.PropsWithChildren & {
-  count: number;
-}) {
-  const [optimisticCount, setOptimisticCount] = useOptimistic(
-    count,
-    (current, direction: number) => current + direction,
+}: React.PropsWithChildren<{
+  project: Pick<Project, "id" | "count" | "direction">;
+}>) {
+  const { id: projectId } = project;
+  const [count, stepOptimisticCount] = useOptimistic(project.count, stepCount);
+  const [direction, setDirection] = useState(
+    project.direction as CountDirection,
   );
 
-  const contextValue = useMemo(() => {
-    function updateCount(direction: 1 | -1, projectId: number) {
-      startTransition(async () => {
-        try {
-          setOptimisticCount(direction);
-          await updateProjectCount(direction, projectId);
-        } catch (e) {
-          console.error("Update project error:", e);
+  const value = useMemo<CountContextValue>(
+    () => ({
+      count,
+      direction,
+      countRow: () => {
+        if (stepCount(count, direction) === count) return;
+
+        startTransition(async () => {
+          stepOptimisticCount(direction);
+          try {
+            const result = await updateProjectCount(direction, projectId);
+            if (result.success) return;
+            console.error("Update count failed:", result.message);
+          } catch (e) {
+            console.error("Update count error:", e);
+          }
+          // The id keeps several failed taps from stacking up.
           toast.error(
-            `Something went wrong saving your count. It has been reset from ${count + direction} to ${count}.`,
+            "Your last row couldn’t be saved. Check the count before you continue.",
+            { id: "count-not-saved" },
           );
+        });
+      },
+      setCount: async (newCount) => {
+        try {
+          const result = await updateProject({ count: newCount }, projectId);
+          return result.success;
+        } catch (e) {
+          console.error("Set count error:", e);
+          return false;
         }
-      });
-    }
+      },
+      changeDirection: (newDirection) => {
+        setDirection(newDirection);
+        startTransition(async () => {
+          try {
+            await updateProject({ direction: newDirection }, projectId);
+          } catch (e) {
+            // Not shown and not reverted: counting still works in the chosen
+            // direction, it just isn't remembered.
+            console.error("Update direction error:", e);
+          }
+        });
+      },
+    }),
+    [count, direction, projectId, stepOptimisticCount],
+  );
 
-    return {
-      count: optimisticCount,
-      updateCount,
-    };
-  }, [optimisticCount, setOptimisticCount, count]);
-
-  return <CountContext value={contextValue}>{children}</CountContext>;
+  return <CountContext value={value}>{children}</CountContext>;
 }
 
 export function useCount() {
   const ctx = use(CountContext);
   if (!ctx) throw new Error("Must be used within CountProvider");
-
   return ctx;
 }
