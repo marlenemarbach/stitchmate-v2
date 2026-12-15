@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { ExclamationTriangleIcon } from "@heroicons/react/16/solid";
 import { Button } from "@stitchmate/ui/Button";
 import {
@@ -26,14 +28,27 @@ export function DeleteProjectDialog({
   open,
   setOpen,
 }: DeleteProjectProps) {
-  async function handleDelete() {
-    try {
-      await deleteProject(project.id);
-      setOpen(false);
-    } catch (e) {
-      console.error("Delete project error:", e);
-      toast.error(`An error occured deleting ${project.name}`);
-    }
+  const router = useRouter();
+  const isOpenProject = usePathname() === `/projects/${project.id}`;
+  const [pending, startTransition] = useTransition();
+
+  function handleDelete() {
+    // One transition, so the deleted project's page doesn't flash "not found"
+    // before the navigation.
+    startTransition(async () => {
+      try {
+        const result = await deleteProject(project.id);
+        if (!result.success) {
+          toast.error(`An error occured deleting ${project.name}`);
+          return;
+        }
+        setOpen(false);
+        if (isOpenProject) router.replace("/projects");
+      } catch (e) {
+        console.error("Delete project error:", e);
+        toast.error(`An error occured deleting ${project.name}`);
+      }
+    });
   }
 
   return (
@@ -60,7 +75,8 @@ export function DeleteProjectDialog({
             type="submit"
             variant="destructive"
             className="w-[4.75rem] place-self-end"
-            onClick={() => handleDelete()}
+            onClick={handleDelete}
+            disabled={pending}
           >
             delete
           </Button>

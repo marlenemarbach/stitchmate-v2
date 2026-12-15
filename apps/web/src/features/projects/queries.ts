@@ -1,11 +1,31 @@
 import "server-only";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { getAuthenticatedUser } from "@/features/auth/server";
 import { db } from "@/shared/db";
 import { projects, subCounters } from "@/shared/db/schema";
-import { type ProjectData } from "./projectSchema";
+import {
+  MAX_COUNT,
+  MIN_COUNT,
+  type ProjectData,
+  type SubCounterData,
+} from "./projectSchema";
 import { type ProjectStatus, type ProjectWithSubCounter } from "./types";
 
-export async function getLastTouchedProject(userId: string) {
+// Every function here acts as the signed-in user, so callers can't skip the
+// ownership check.
+async function requireUserId() {
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/login");
+  return user.id;
+}
+
+function isOwnProject(projectId: number, userId: string) {
+  return and(eq(projects.id, projectId), eq(projects.userId, userId));
+}
+
+export async function getLastTouchedProject() {
+  const userId = await requireUserId();
   const result = await db
     .select({ id: projects.id, name: projects.name })
     .from(projects)
@@ -20,53 +40,100 @@ export async function getLastTouchedProject(userId: string) {
   return result[0] ?? null;
 }
 
-export async function getProjectById(id: number, userId: string) {
+export async function getProjectById(
+  projectId: number,
+): Promise<ProjectWithSubCounter | null> {
+  const userId = await requireUserId();
+  // The id comes from the URL, so it can be NaN.
+  if (!Number.isSafeInteger(projectId)) return null;
+
   const project = await db.query.projects.findFirst({
-    where: and(eq(projects.id, id), eq(projects.userId, userId)),
-    with: {
-      subCounter: true,
-    },
+    where: isOwnProject(projectId, userId),
+    with: { subCounter: true },
   });
-  return (project as ProjectWithSubCounter) || null;
+  if (!project) return null;
+
+  const { subCounter } = project;
+  if (!subCounter) throw new Error(`Project ${projectId} has no subcounter`);
+  return { ...project, subCounter };
 }
 
-export async function createProjectByUserId(
-  userId: string,
+export async function createProjectWithSubCounter(
   name: string,
   status: ProjectStatus,
 ): Promise<ProjectWithSubCounter> {
-  const result = await db.transaction(async (tx) => {
-    const newProject = await tx
+  const userId = await requireUserId();
+  return db.transaction(async (tx) => {
+    const [project] = await tx
       .insert(projects)
-      .values({
-        userId,
-        name,
-        status,
-      })
+      .values({ userId, name, status })
       .returning();
-
-    const newSubCounter = await tx
+    const [subCounter] = await tx
       .insert(subCounters)
-      .values({ projectId: newProject[0].id })
+      .values({ projectId: project.id })
       .returning();
 
-    const newProjectWithSubCounter = {
-      ...newProject[0],
-      subCounter: { ...newSubCounter[0] },
-    };
-
-    return newProjectWithSubCounter;
+    return { ...project, subCounter };
   });
-
-  return result;
 }
 
-export async function deleteProjectById(projectId: number, userId: string) {
-  return await db.transaction(async (tx) => {
+export async function updateProjectById(
+  projectId: number,
+  data: Partial<ProjectData>,
+) {
+  const userId = await requireUserId();
+  const result = await db
+    .update(projects)
+    .set(data)
+    .where(isOwnProject(projectId, userId))
+    .returning();
+  return result[0] ?? null;
+}
+
+// Adds to the stored count instead of setting it, so quick taps aren't lost.
+export async function updateProjectCountById(
+  projectId: number,
+  direction: 1 | -1,
+) {
+  const userId = await requireUserId();
+  const result = await db
+    .update(projects)
+    .set({
+      count: sql`max(min(${projects.count} + ${direction}, ${MAX_COUNT}), ${MIN_COUNT})`,
+    })
+    .where(isOwnProject(projectId, userId))
+    .returning();
+  return result[0] ?? null;
+}
+
+export async function updateSubCounterByProjectId(
+  projectId: number,
+  data: Partial<SubCounterData>,
+) {
+  const userId = await requireUserId();
+  const result = await db
+    .update(subCounters)
+    .set(data)
+    .where(
+      inArray(
+        subCounters.projectId,
+        db
+          .select({ id: projects.id })
+          .from(projects)
+          .where(isOwnProject(projectId, userId)),
+      ),
+    )
+    .returning();
+  return result[0] ?? null;
+}
+
+export async function deleteProjectById(projectId: number) {
+  const userId = await requireUserId();
+  return db.transaction(async (tx) => {
     const owned = await tx
       .select({ id: projects.id })
       .from(projects)
-      .where(and(eq(projects.id, projectId), eq(projects.userId, userId)));
+      .where(isOwnProject(projectId, userId));
     if (owned.length === 0) return false;
 
     await tx.delete(subCounters).where(eq(subCounters.projectId, projectId));
@@ -74,17 +141,4 @@ export async function deleteProjectById(projectId: number, userId: string) {
 
     return true;
   });
-}
-
-export async function updateProjectById(
-  data: Partial<ProjectData>,
-  projectId: number,
-  userId: string,
-) {
-  const result = await db
-    .update(projects)
-    .set(data)
-    .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
-    .returning();
-  return result[0];
 }

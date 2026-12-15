@@ -1,119 +1,123 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import z from "zod";
-import { getAuthenticatedUser } from "@/features/auth/server";
 import { type ActionResponse } from "@/shared/actionResponse";
-import { type ProjectData, ProjectSchema } from "./projectSchema";
 import {
-  createProjectByUserId,
+  type ProjectData,
+  ProjectSchema,
+  type SubCounterData,
+  SubCounterSchema,
+} from "./projectSchema";
+import {
+  createProjectWithSubCounter,
   deleteProjectById,
-  getProjectById,
   updateProjectById,
+  updateProjectCountById,
+  updateSubCounterByProjectId,
 } from "./queries";
-import { type ProjectActionResponse, type ProjectStatus } from "./types";
+import {
+  type ProjectActionResponse,
+  type ProjectStatus,
+  type SubCounter,
+} from "./types";
+
+// The layout too, because the project list in the sidebar shows this data.
+function refreshProjects() {
+  revalidatePath("/projects", "layout");
+}
+
+function validationFailed(error: z.ZodError): ActionResponse {
+  return {
+    success: false,
+    message: "Validation failed",
+    errors: z.flattenError(error).fieldErrors,
+  };
+}
 
 export async function createProject(data: {
   name: string;
   status: ProjectStatus;
 }): Promise<ProjectActionResponse> {
-  const user = await getAuthenticatedUser();
-  if (!user) redirect("/login");
+  const validated = ProjectSchema.pick({ name: true, status: true }).safeParse(
+    data,
+  );
+  if (!validated.success) return validationFailed(validated.error);
 
-  const validatedFields = ProjectSchema.pick({
-    name: true,
-    status: true,
-  }).safeParse(data);
+  const { name, status } = validated.data;
+  const project = await createProjectWithSubCounter(name, status);
+  refreshProjects();
 
-  if (!validatedFields.success) {
-    return {
-      success: false,
-      message: "Validation failed",
-      errors: z.flattenError(validatedFields.error).fieldErrors,
-    };
-  }
-
-  const { name, status } = validatedFields.data;
-  const newProject = await createProjectByUserId(user.id, name, status);
-
-  if (!newProject) {
-    return {
-      success: false,
-      message: "Project could not be created.",
-      error: "failed",
-    };
-  }
-
-  revalidatePath("/projects", "layout");
-
-  return {
-    success: true,
-    message: "Project created successfully",
-    project: newProject,
-  };
+  return { success: true, message: "Project created successfully", project };
 }
 
 export async function updateProject(
   data: Partial<ProjectData>,
   projectId: number,
 ): Promise<ProjectActionResponse> {
-  const validationResult = ProjectSchema.partial().safeParse(data);
+  const validated = ProjectSchema.partial().safeParse(data);
+  if (!validated.success) return validationFailed(validated.error);
 
-  if (!validationResult.success) {
-    return {
-      success: false,
-      message: "Validation failed",
-      errors: z.flattenError(validationResult.error).fieldErrors,
-    };
-  }
-
-  const user = await getAuthenticatedUser();
-  if (!user) redirect("/login");
-
-  const project = await getProjectById(projectId, user.id);
+  const project = await updateProjectById(projectId, validated.data);
   if (!project) notFound();
+  refreshProjects();
 
-  const updatedProject = await updateProjectById(
-    validationResult.data,
-    projectId,
-    user.id,
-  );
+  return { success: true, message: "Project updated successfully", project };
+}
 
-  if (!updatedProject) {
+export async function updateProjectCount(
+  direction: 1 | -1,
+  projectId: number,
+): Promise<ProjectActionResponse> {
+  if (direction !== 1 && direction !== -1) {
     return {
       success: false,
-      message: "Failed to update project",
-      error: "failed",
+      message: "invalid direction",
+      error: "invalid direction",
     };
   }
-  revalidatePath("/projects", "layout");
+
+  const project = await updateProjectCountById(projectId, direction);
+  if (!project) notFound();
+  refreshProjects();
+
+  return { success: true, message: "update successful" };
+}
+
+export async function updateSubCounter(
+  projectId: number,
+  data: Partial<SubCounterData>,
+): Promise<ActionResponse & { subCounter?: SubCounter }> {
+  const validated = SubCounterSchema.partial().safeParse(data);
+  if (!validated.success) return validationFailed(validated.error);
+
+  const subCounter = await updateSubCounterByProjectId(
+    projectId,
+    validated.data,
+  );
+  if (!subCounter) notFound();
+  refreshProjects();
 
   return {
     success: true,
-    message: "Project updated successfully",
-    project: updatedProject,
+    message: "Updated subcounter successfully",
+    subCounter,
   };
 }
 
 export async function deleteProject(
   projectId: number,
 ): Promise<ActionResponse> {
-  const user = await getAuthenticatedUser();
-  if (!user) redirect("./login");
-
-  const deletedProject = await deleteProjectById(projectId, user.id);
-
-  if (!deletedProject) {
+  const deleted = await deleteProjectById(projectId);
+  if (!deleted) {
     return {
       success: false,
       message: "Error deleting project",
       error: "failed",
     };
   }
-  revalidatePath("/projects", "layout");
-  return {
-    success: true,
-    message: "Project deleted successfully",
-  };
+  refreshProjects();
+
+  return { success: true, message: "Project deleted successfully" };
 }

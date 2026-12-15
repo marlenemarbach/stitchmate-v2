@@ -54,6 +54,27 @@ const eslintConfig = [
     },
   },
   {
+    files: ["src/features/{projects,project-list,counter}/**/*.{ts,tsx}"],
+    ignores: [
+      "src/features/{projects,project-list}/queries.ts",
+      "**/*.test.ts",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "shared/db(/index)?$",
+              message:
+                "Only queries.ts may use the database, so ownership checks can't be skipped.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       "node_modules/**",
       ".next/**",
