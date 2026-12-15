@@ -10,7 +10,6 @@ import { type ActionResponse } from "@/shared/actionResponse";
 import { Link } from "@/shared/ui/Link";
 import { Logo } from "@/shared/ui/Logo";
 import { signUp, upgradeGuestAccount } from "../actions";
-import { type User } from "../types";
 
 const initialState: ActionResponse = {
   success: false,
@@ -18,14 +17,14 @@ const initialState: ActionResponse = {
   error: undefined,
 };
 
-export function SignupForm({ user }: { user: User | null }) {
+export function SignupForm({ isGuest }: { isGuest: boolean }) {
   const router = useRouter();
 
   const [state, formAction, pending] = useActionState<ActionResponse, FormData>(
     async (prev: ActionResponse, formData: FormData) => {
       try {
         let result;
-        if (user && user.role === "guest") {
+        if (isGuest) {
           result = await upgradeGuestAccount(formData);
         } else {
           result = await signUp(formData);
