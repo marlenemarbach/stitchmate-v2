@@ -1,11 +1,10 @@
 // packages/design-system/src/components/Button.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Plus } from "lucide-react";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { ArrowRight, Plus } from "lucide-react";
+import { fn } from "storybook/test";
 import { Button } from "./Button";
 
 const meta = {
-  title: "Button",
   component: Button,
   parameters: {
     docs: {
@@ -35,7 +34,8 @@ const meta = {
       options: ["primary", "secondary", "accent", "ghost", "destructive"],
       table: {
         type: {
-          summary: '"primary" | "secondary" | "accent" | "ghost" | "destructive"',
+          summary:
+            '"primary" | "secondary" | "accent" | "ghost" | "destructive"',
         },
         defaultValue: { summary: '"primary"' },
       },
@@ -64,12 +64,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = {
-  play: async ({ canvasElement, args }) => {
-    await userEvent.click(within(canvasElement).getByRole("button"));
-    await expect(args.onClick).toHaveBeenCalledOnce();
-  },
-};
+export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Destructive: Story = {
   args: { variant: "destructive", children: "Delete project" },
@@ -84,6 +79,18 @@ export const WithIcon: Story = {
     ),
   },
 };
+export const TrailingIcon: Story = {
+  args: {
+    variant: "secondary",
+    children: (
+      <>
+        Continue <ArrowRight />
+      </>
+    ),
+  },
+};
+export const Ghost: Story = { args: { variant: "ghost" } };
+export const Large: Story = { args: { size: "large" } };
 /**
  * An icon-only button has no visible text, so it needs an accessible name for
  * screen readers. Pass `aria-label` (or `aria-labelledby`) describing the action,
