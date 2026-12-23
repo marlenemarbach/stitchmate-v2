@@ -1,28 +1,36 @@
 /* `dark:` utilities follow a `.dark` class (set on <html>), not the OS setting */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Neutrals are Tailwind's warm `taupe` scale. The accent is custom and
+   shared by both themes: at L 0.62 it keeps 3.9:1 on white and 5:1 on the dark
+   background, and dark text on it (`--accent-foreground`) reaches 5:1. */
+:root {
+  --accent: oklch(0.62 0.18 300);
+  --accent-foreground: var(--color-taupe-950);
+  --ring: var(--accent);
+}
+
 /* Light theme */
 :root {
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.2 0 0);
-  --popup: oklch(1 0 0);
-  --sidebar: oklch(0.965 0 0);
-  --muted: oklch(0.2 0 0 / 6%);
-  --muted-foreground: oklch(0.5 0 0);
-  --primary: oklch(0.4098 0.0416 355.91);
-  --primary-foreground: oklch(97% 0 0);
-  --secondary: oklch(0.4098 0.0416 355.91);
-  --secondary-foreground: oklch(97% 0 0);
-  --accent: oklch(0.4074 0.0511 355.02);
-  --accent-foreground: oklch(99% 0 0);
-  --destructive: oklch(57.7% 0.245 27.325);
-  --border: oklch(90% 0.004 286.033);
-  --input: oklch(0 0 0 / 8%);
-  --ring: oklch(45% 0 0);
+  --background: var(--color-taupe-50);
+  --foreground: var(--color-taupe-950);
+  --popup: var(--color-white);
+  --sidebar: var(--color-taupe-100);
+  --muted: color-mix(in oklab, var(--color-taupe-950) 6%, transparent);
+  --muted-foreground: var(--color-taupe-500);
+  --destructive: var(--color-red-600);
+  --border: var(--color-taupe-200);
+  --input: color-mix(in oklab, var(--color-black) 8%, transparent);
+  --shadow-border:
+    0 0 0 0.5px lch(0% 0 0 / 0.15), 0 3px 6px -2px lch(0% 0 0 / 0.02),
+    0 1px 1px lch(0% 0 0 / 0.04);
+  --shadow-border-hover:
+    0 0 0 0.5px lch(0% 0 0 / 0.1), 0 3px 6px -2px lch(0% 0 0 / 0.04),
+    0 1px 1px lch(0% 0 0 / 0.06);
 
-  --counter: oklch(93% 0 0);
-  --counter-inner: oklch(0.4386 0 129.63);
-  --counter-button: oklch(96% 0 0);
+  --counter: var(--color-taupe-200);
+  --counter-inner: var(--color-taupe-600);
+  --counter-button: var(--color-taupe-100);
   --subcounter: oklch(0.55 0.0114 316.48);
 
   --completed: oklch(0.5 0.0478 287.8);
@@ -31,28 +39,25 @@
   --frogged: oklch(0.55 0.0114 316.48);
 }
 
-/* Dark theme (the original Stitchmate colors) */
+/* Dark theme: warm near-black */
 .dark {
-  --background: oklch(0.1776 0 0);
-  --foreground: oklch(97% 0 0);
-  --popup: oklch(0.2241 0.0041 308.26);
-  --sidebar: oklch(0.195 0.002 308);
-  --muted: oklch(97% 0 0 / 14%);
-  --muted-foreground: oklch(70.8% 0 0);
-  --primary: oklch(0.4098 0.0416 355.91);
-  --primary-foreground: oklch(97% 0 0);
-  --secondary: oklch(0.4098 0.0416 355.91);
-  --secondary-foreground: oklch(97% 0 0);
-  --accent: oklch(0.4074 0.0511 355.02);
-  --accent-foreground: oklch(99% 0 0);
-  --destructive: oklch(70.4% 0.191 22.216);
-  --border: oklch(28% 0.006 286.033);
-  --input: oklch(1 0 0 / 8%);
-  --ring: oklch(87% 0 0);
+  --background: var(--color-taupe-950);
+  --foreground: var(--color-taupe-50);
+  --popup: var(--color-taupe-900);
+  --sidebar: var(--color-taupe-900);
+  --muted: color-mix(in oklab, var(--color-taupe-50) 14%, transparent);
+  --muted-foreground: var(--color-taupe-400);
+  --destructive: var(--color-red-400);
+  --border: var(--color-taupe-800);
+  --input: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --shadow-border:
+    0 0 0 0.5px lch(100% 0 0 / 0.137), 0 0.5px 1px 1px lch(0% 0 0 / 0.3);
+  --shadow-border-hover:
+    0 0 0 0.5px lch(100% 0 0 / 0.22), 0 0.5px 1px 1px lch(0% 0 0 / 0.3);
 
-  --counter: oklch(26% 0 0);
-  --counter-inner: oklch(0.4386 0 129.63);
-  --counter-button: oklch(24% 0 0);
+  --counter: var(--color-taupe-800);
+  --counter-inner: var(--color-taupe-600);
+  --counter-button: var(--color-taupe-900);
   --subcounter: oklch(0.7379 0.0114 316.48);
 
   --completed: oklch(0.6264 0.0478 287.8);
@@ -86,9 +91,10 @@
   --color-frogged: var(--frogged);
 }
 
-/* Elevation: a surface lifted off the background by a 1px hairline ring in
-   `--input` (8% white in dark mode, 8% black in light mode). No gradient, no
-   drop shadow. Combine with any bg color. The ring replaces a border.
+/* Elevation: a surface lifted off the background by a soft, layered
+   shadow: a 0.5px ring plus two faint drop shadows in light mode, and a 0.5px
+   white ring plus a drop shadow in dark mode (`--shadow-border`,
+   `--shadow-border-hover`). Combine with any bg color.
    `elevation` is for strong fills (accent), `elevation-subtle` for neutral
    surfaces; they differ only in their hover tint.
 
@@ -105,18 +111,19 @@
 
 @utility elevation {
   --elevation-hover-tint: color-mix(in oklab, white 8%, transparent);
-  @apply ring-1 ring-input;
+  @apply border border-transparent shadow-(--shadow-border);
   background-image: linear-gradient(var(--elevation-tint), var(--elevation-tint));
 }
 
 @utility elevation-subtle {
   --elevation-hover-tint: color-mix(in oklab, currentColor 3%, transparent);
-  @apply ring-1 ring-input;
+  @apply border border-transparent shadow-(--shadow-border);
   background-image: linear-gradient(var(--elevation-tint), var(--elevation-tint));
 }
 
 @utility elevation-hover {
   @variant hover {
     --elevation-tint: var(--elevation-hover-tint);
+    @apply shadow-(--shadow-border-hover);
   }
 }
