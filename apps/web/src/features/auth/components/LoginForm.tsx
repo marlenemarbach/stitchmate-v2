@@ -122,7 +122,6 @@ export function LoginForm() {
         </FormField>
         <Button
           className="mt-3 h-11 w-full"
-          variant="accent"
           size="large"
           disabled={pending}
           type="submit"
@@ -146,7 +145,7 @@ export function LoginForm() {
         </span>
       </p>
       {state?.error && (
-        <FormError className="text-center text-sm text-destructive">
+        <FormError className="text-center text-sm text-destructive-text">
           {state.message}
         </FormError>
       )}

@@ -3,9 +3,20 @@ import { create } from "storybook/theming";
 // Stitchmate tokens (src/styles.css) as hex — Storybook's theme helpers can't
 // parse oklch.
 export const colors = {
-  light: { bg: "#fbfaf9", fg: "#0c0a09", border: "#e8e4e3", bar: "#ffffff" },
-  dark: { bg: "#0c0a09", fg: "#fbfaf9", border: "#2b2422", bar: "#1d1816" },
-  accent: "#9867e1",
+  light: {
+    bg: "#fbfaf9",
+    fg: "#0c0a09",
+    border: "#e8e4e3",
+    bar: "#ffffff",
+    accent: "#a62379",
+  },
+  dark: {
+    bg: "#0c0a09",
+    fg: "#fbfaf9",
+    border: "#2b2422",
+    bar: "#1d1816",
+    accent: "#c62d91",
+  },
 };
 
 export const fontBase = '"DM Sans", sans-serif';
@@ -28,7 +39,7 @@ export function stitchmateTheme(mode: "light" | "dark") {
     base: mode,
     brandTitle: brandTitle(c.fg),
     fontBase,
-    colorSecondary: colors.accent,
+    colorSecondary: c.accent,
     appBg: c.bg,
     appContentBg: c.bg,
     appPreviewBg: c.bg,
