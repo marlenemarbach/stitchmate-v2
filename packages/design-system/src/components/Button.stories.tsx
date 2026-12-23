@@ -1,4 +1,5 @@
 import { ArrowRight, Loader, Plus } from "lucide-react";
+import type { StoryContext } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { Button, type ButtonProps } from "./Button";
@@ -80,6 +81,25 @@ const states = {
   ),
 };
 
+/** Reached with Tab, not `focus()`, so that `:focus-visible` applies. */
+async function tabToFocusRing({
+  canvas,
+  userEvent,
+}: Pick<StoryContext, "canvas" | "userEvent">) {
+  const button = canvas.getByRole("button");
+  await userEvent.tab();
+  await expect(button).toHaveFocus();
+  const style = getComputedStyle(button);
+  await expect(style.outlineStyle).toBe("solid");
+  await expect(style.outlineWidth).toBe("2px");
+  await expect(style.outlineOffset).toBe("2px");
+  // Resolves the token to the same format as the computed outline colour
+  const probe = button.appendChild(document.createElement("span"));
+  probe.style.color = "var(--ring)";
+  await expect(style.outlineColor).toBe(getComputedStyle(probe).color);
+  probe.remove();
+}
+
 export const Primary = meta.story({
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Save" }));
@@ -107,6 +127,23 @@ export const GhostStates = meta.story({
 export const DestructiveStates = meta.story({
   ...states,
   args: { variant: "destructive" },
+});
+
+export const PrimaryFocus = meta.story({
+  args: { variant: "primary" },
+  play: tabToFocusRing,
+});
+export const SecondaryFocus = meta.story({
+  args: { variant: "secondary" },
+  play: tabToFocusRing,
+});
+export const GhostFocus = meta.story({
+  args: { variant: "ghost" },
+  play: tabToFocusRing,
+});
+export const DestructiveFocus = meta.story({
+  args: { variant: "destructive", children: "Delete project" },
+  play: tabToFocusRing,
 });
 
 export const Small = meta.story({ args: { size: "small" } });
