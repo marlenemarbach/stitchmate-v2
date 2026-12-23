@@ -14,7 +14,7 @@ export const buttonVariants = cva(
           "font-medium bg-accent/90 text-accent-foreground elevation elevation-hover",
         ghost: "font-medium hover:bg-foreground/5",
         destructive:
-          "text-destructive font-medium bg-destructive/10 elevation-subtle elevation-hover",
+          "text-destructive-text font-medium bg-destructive/10 elevation-subtle elevation-hover",
       },
       size: {
         default:

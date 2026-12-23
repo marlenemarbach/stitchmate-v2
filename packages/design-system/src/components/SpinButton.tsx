@@ -174,7 +174,7 @@ export function SpinButtonError({
     return (
       <p
         id={`error-${id}`}
-        className={cn("my-2 text-sm text-destructive", className)}
+        className={cn("my-2 text-sm text-destructive-text", className)}
         {...props}
       >
         {children ?? `Must be between ${min} and ${max}`}
