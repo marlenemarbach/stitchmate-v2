@@ -50,9 +50,9 @@ export const OnColoredSurfaces = meta.story({
         className="elevation bg-accent/90 text-accent-foreground"
         label="accent"
       />
-      <Surface className="elevation bg-wip text-white" label="wip" />
+      <Surface className="elevation bg-wip text-background" label="wip" />
       <Surface
-        className="elevation-subtle bg-destructive/10 text-destructive"
+        className="elevation-subtle bg-destructive/10 text-destructive-text"
         label="destructive"
       />
       <Surface

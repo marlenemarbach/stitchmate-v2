@@ -1,26 +1,41 @@
 /* `dark:` utilities follow a `.dark` class (set on <html>), not the OS setting */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Neutrals are Tailwind's warm `taupe` scale. The accent is custom and
-   shared by both themes: at L 0.62 it keeps 3.9:1 on white and 5:1 on the dark
-   background, and dark text on it (`--accent-foreground`) reaches 5:1. */
-:root {
-  --accent: oklch(0.62 0.18 300);
-  --accent-foreground: var(--color-taupe-950);
-  --ring: var(--accent);
+/* Neutrals are Tailwind's warm `taupe` scale. Only the blush accent ramp is
+   custom. Its 300 step is the fill in both themes, too pale to read as text or
+   a ring on the light ground, so those use `--accent-text` / `--ring`. */
+@theme {
+  --color-accent-50: #fff3f9;
+  --color-accent-100: #fee5f1;
+  --color-accent-200: #ffd0e8;
+  --color-accent-300: #fab2d8;
+  --color-accent-400: #f17dc0;
+  --color-accent-500: #e34aaa;
+  --color-accent-600: #c62d91;
+  --color-accent-700: #a62379;
+  --color-accent-800: #861e61;
+  --color-accent-900: #691d4d;
+  --color-accent-950: #42102f;
 }
 
 /* Light theme */
 :root {
+  color-scheme: light;
   --background: var(--color-taupe-50);
   --foreground: var(--color-taupe-950);
   --popup: var(--color-white);
   --sidebar: var(--color-taupe-100);
   --muted: color-mix(in oklab, var(--color-taupe-950) 6%, transparent);
-  --muted-foreground: var(--color-taupe-500);
-  --destructive: var(--color-red-600);
+  --muted-foreground: var(--color-taupe-600);
   --border: var(--color-taupe-200);
   --input: color-mix(in oklab, var(--color-black) 8%, transparent);
+  --accent: var(--color-accent-300);
+  --accent-foreground: #2b0626;
+  --accent-text: var(--color-accent-700);
+  --ring: var(--color-accent-700);
+  --destructive: #e5011a;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #c50016;
   --shadow-border:
     0 0 0 0.5px lch(0% 0 0 / 0.15), 0 3px 6px -2px lch(0% 0 0 / 0.02),
     0 1px 1px lch(0% 0 0 / 0.04);
@@ -28,28 +43,35 @@
     0 0 0 0.5px lch(0% 0 0 / 0.1), 0 3px 6px -2px lch(0% 0 0 / 0.04),
     0 1px 1px lch(0% 0 0 / 0.06);
 
-  --counter: var(--color-taupe-200);
+  --counter: var(--color-taupe-100);
   --counter-inner: var(--color-taupe-600);
-  --counter-button: var(--color-taupe-100);
-  --subcounter: oklch(0.55 0.0114 316.48);
+  --counter-button: var(--color-taupe-50);
+  --subcounter: var(--color-accent-700);
 
-  --completed: oklch(0.5 0.0478 287.8);
-  --wip: oklch(0.62 0.0832 41.43);
-  --planned: oklch(0.65 0.0225 42.55);
-  --frogged: oklch(0.55 0.0114 316.48);
+  --wip: var(--color-accent-700);
+  --planned: var(--color-taupe-500);
+  --completed: var(--color-taupe-950);
+  --frogged: var(--color-taupe-400);
 }
 
 /* Dark theme: warm near-black */
 .dark {
+  color-scheme: dark;
   --background: var(--color-taupe-950);
   --foreground: var(--color-taupe-50);
   --popup: var(--color-taupe-900);
   --sidebar: var(--color-taupe-900);
   --muted: color-mix(in oklab, var(--color-taupe-50) 14%, transparent);
   --muted-foreground: var(--color-taupe-400);
-  --destructive: var(--color-red-400);
   --border: var(--color-taupe-800);
   --input: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --accent: var(--color-accent-300);
+  --accent-foreground: #2b0626;
+  --accent-text: var(--color-accent-300);
+  --ring: var(--color-accent-300);
+  --destructive: #e5011a;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #ff5f5a;
   --shadow-border:
     0 0 0 0.5px lch(100% 0 0 / 0.137), 0 0.5px 1px 1px lch(0% 0 0 / 0.3);
   --shadow-border-hover:
@@ -58,12 +80,12 @@
   --counter: var(--color-taupe-800);
   --counter-inner: var(--color-taupe-600);
   --counter-button: var(--color-taupe-900);
-  --subcounter: oklch(0.7379 0.0114 316.48);
+  --subcounter: var(--color-accent-300);
 
-  --completed: oklch(0.6264 0.0478 287.8);
-  --wip: oklch(0.7831 0.0832 41.43);
-  --planned: oklch(0.8519 0.0225 42.55);
-  --frogged: oklch(0.7379 0.0114 316.48);
+  --wip: var(--color-accent-300);
+  --planned: var(--color-taupe-400);
+  --completed: var(--color-taupe-50);
+  --frogged: var(--color-taupe-500);
 }
 
 @theme inline {
@@ -73,21 +95,24 @@
   --color-sidebar: var(--sidebar);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--ring);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
 
   --color-counter: var(--counter);
   --color-counter-inner: var(--counter-inner);
   --color-counter-button: var(--counter-button);
   --color-subcounter: var(--subcounter);
 
-  --color-completed: var(--completed);
   --color-wip: var(--wip);
   --color-planned: var(--planned);
+  --color-completed: var(--completed);
   --color-frogged: var(--frogged);
 }
 
