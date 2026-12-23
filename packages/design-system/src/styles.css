@@ -127,3 +127,16 @@
     @apply shadow-(--shadow-border-hover);
   }
 }
+
+/* Type scale, by role: title `text-2xl font-semibold`, heading
+   `text-lg font-semibold`, body `text-base`, UI `text-sm font-medium`,
+   caption `text-xs`. Nothing is smaller than the caption. Only the values that
+   differ from Tailwind's defaults are set here. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm--line-height: 1.5;
+  --text-lg--line-height: 1.3;
+  --text-2xl--line-height: 1.2;
+  --text-2xl--letter-spacing: -0.015em;
+}

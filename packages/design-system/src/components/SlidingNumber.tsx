@@ -17,7 +17,7 @@ export function SlidingNumber({
   return (
     <div
       className={cn(
-        "pointer-events-none relative inset-0 overflow-hidden bg-inherit mask-y-from-80% mask-y-to-100%",
+        "pointer-events-none relative inset-0 overflow-hidden bg-inherit tabular-nums mask-y-from-80% mask-y-to-100%",
         className,
       )}
       {...props}
@@ -51,7 +51,7 @@ function SlidingNumberItem({
   return (
     <motion.span
       className={cn(
-        "absolute inset-0 flex items-center justify-center text-lg",
+        "absolute inset-0 flex items-center justify-center text-lg font-medium",
         className,
       )}
       initial={{ y: previousPosition }}

@@ -127,7 +127,7 @@ export function HeaderSearch() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent text-sm font-medium outline-none pointer-coarse:text-base pointer-coarse:font-normal placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
         />
         {filters.query ? (
           <button
@@ -142,7 +142,7 @@ export function HeaderSearch() {
             <X className="size-4" />
           </button>
         ) : (
-          <kbd className="mr-1 rounded-md px-1.5 font-mono text-xs text-muted-foreground inset-ring inset-ring-foreground/12">
+          <kbd className="mr-1 rounded-md px-1.5 font-display text-xs text-muted-foreground inset-ring inset-ring-foreground/12">
             ⌘K
           </kbd>
         )}
@@ -150,7 +150,7 @@ export function HeaderSearch() {
 
       {showResults && (
         <div className="absolute inset-x-0 top-11 z-50 rounded-xl border border-border bg-popup shadow-2xl">
-          <p className="px-3 pt-2.5 pb-1 text-xs font-medium text-muted-foreground">
+          <p className="px-3 pt-2.5 pb-1 text-xs text-muted-foreground">
             Projects
           </p>
           <ul

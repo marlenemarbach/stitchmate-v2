@@ -109,7 +109,7 @@ export function ProjectForm({ onSuccess, setOpen, project }: ProjectFormProps) {
           Title:
         </label>
         <Input
-          className="border-none pl-0 text-lg font-medium focus-visible:ring-transparent focus-visible:outline-none dark:bg-transparent"
+          className="border-none pl-0 text-lg font-medium focus-visible:ring-transparent focus-visible:outline-none pointer-coarse:text-lg pointer-coarse:font-medium dark:bg-transparent"
           id="title"
           name="title"
           type="text"

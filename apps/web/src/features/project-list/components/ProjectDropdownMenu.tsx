@@ -53,7 +53,7 @@ export function ProjectDropdownMenu({
       >
         <DropdownMenuItem onSelect={() => setShowEditDialog(true)}>
           <PencilIcon />
-          <span className="col-start-2">Edit...</span>
+          <span className="col-start-2">Edit…</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup
@@ -71,7 +71,7 @@ export function ProjectDropdownMenu({
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => setShowDeleteDialog(true)}>
-          <TrashIcon /> Delete
+          <TrashIcon /> Delete…
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

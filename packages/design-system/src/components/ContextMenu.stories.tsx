@@ -47,7 +47,7 @@ const meta = preview.meta({
         <ContextMenuContent className="w-48">
           <ContextMenuItem onSelect={onEdit}>
             <Pencil />
-            Edit...
+            Edit…
           </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuRadioGroup
@@ -65,7 +65,7 @@ const meta = preview.meta({
           <ContextMenuSeparator />
           <ContextMenuItem>
             <Trash />
-            Delete
+            Delete…
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
@@ -101,7 +101,7 @@ export const SelectItem = meta.story({
       target: canvas.getByText("Right-click “Autumn cardigan”"),
     });
     await userEvent.click(
-      await canvas.findByRole("menuitem", { name: "Edit..." }),
+      await canvas.findByRole("menuitem", { name: "Edit…" }),
     );
     await expect(onEdit).toHaveBeenCalledOnce();
     await expect(canvas.queryByRole("menu")).not.toBeInTheDocument();

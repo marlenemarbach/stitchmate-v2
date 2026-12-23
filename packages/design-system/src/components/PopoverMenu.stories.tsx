@@ -49,7 +49,7 @@ const meta = preview.meta({
           <ChevronsUpDown />
         </PopoverMenuTrigger>
         <PopoverMenuContent side="top" sideOffset={-48} className="w-xs">
-          <PopoverMenuItem className="pr-1 font-medium" onSelect={onCount}>
+          <PopoverMenuItem className="pr-1" onSelect={onCount}>
             Count
             <span className="flex items-center gap-2 text-foreground/80">
               24
@@ -57,7 +57,7 @@ const meta = preview.meta({
             </span>
           </PopoverMenuItem>
           <PopoverMenuItem
-            className="pr-1 font-medium"
+            className="pr-1"
             onSelect={(e) => e.preventDefault()}
           >
             Subcounter
@@ -90,6 +90,9 @@ export const Open = meta.story({
   args: { open: true },
   play: async () => {
     await expect(await screen.findByRole("menu")).toBeVisible();
+    await expect(
+      screen.getByRole("menuitem", { name: /Count/ }),
+    ).toHaveStyle({ fontSize: "14px", fontWeight: "500" });
     await expect(
       await screen.findByRole("switch", { name: "Subcounter" }),
     ).toBeInTheDocument();

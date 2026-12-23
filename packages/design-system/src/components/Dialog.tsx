@@ -91,7 +91,7 @@ export function DialogTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("font-medium sm:text-sm", className)}
+      className={cn("text-lg font-semibold", className)}
       {...props}
     >
       {children}

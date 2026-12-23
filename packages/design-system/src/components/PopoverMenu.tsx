@@ -120,7 +120,7 @@ export function PopoverMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       className={cn(
-        "flex h-11 items-center justify-between rounded-3xl px-3 focus-within:bg-foreground/5 hover:bg-foreground/5 hover:outline-none focus-visible:bg-foreground/5 focus-visible:outline-none",
+        "flex h-11 items-center justify-between rounded-3xl px-3 text-sm font-medium focus-within:bg-foreground/5 hover:bg-foreground/5 hover:outline-none focus-visible:bg-foreground/5 focus-visible:outline-none",
         className,
       )}
       {...props}

@@ -142,3 +142,8 @@
 *::-webkit-scrollbar {
   display: none;
 }
+
+/* sonner sets its own system font on the toaster; the extra `body` outranks it */
+body [data-sonner-toaster] {
+  font-family: inherit;
+}

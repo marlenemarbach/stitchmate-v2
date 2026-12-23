@@ -44,7 +44,7 @@ export function LoginForm() {
             console.error("Sign in error:", e);
             return {
               success: false,
-              message: "An error occured while signin in",
+              message: "An error occurred while signing in",
               error: "Failed to sign in",
             };
           }
@@ -57,7 +57,7 @@ export function LoginForm() {
           } catch (e) {
             return {
               success: false,
-              message: "An error occured creating a guest account.",
+              message: "An error occurred creating a guest account.",
               error: "Failed to create guest account",
             };
           }
@@ -84,13 +84,13 @@ export function LoginForm() {
       animate={{ opacity: 1 }}
     >
       <Logo />
-      <h1 className="mb-4 text-center text-xl font-medium">
+      <h1 className="mb-4 text-center text-2xl font-semibold">
         Log in to Stitchmate
       </h1>
 
       <form className="grid w-full gap-6" action={handleSignInAsUser}>
         <FormField>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email" className="text-sm font-medium">Email</label>
           <Input
             className="h-12"
             id="email"
@@ -105,7 +105,7 @@ export function LoginForm() {
           <FormError id="email-error">{state?.errors?.email}</FormError>
         </FormField>
         <FormField>
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password" className="text-sm font-medium">Password</label>
           <Input
             className="h-12"
             id="password"

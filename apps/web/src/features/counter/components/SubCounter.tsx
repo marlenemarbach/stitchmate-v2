@@ -34,7 +34,7 @@ export function SubCounter({
             progress={progress}
             interval={subCounter.interval}
           />
-          <p className="absolute top-1/2 left-1/2 -translate-1/2 text-lg font-medium">
+          <p className="absolute top-1/2 left-1/2 -translate-1/2 text-lg font-medium tabular-nums">
             {getSubCounterCount(
               count,
               subCounter.startRow,

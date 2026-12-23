@@ -157,7 +157,7 @@ export function SpinButtonLabel({
   const { id } = useSpinButton();
 
   return (
-    <label className={cn("", className)} htmlFor={id} {...props}>
+    <label className={cn("text-sm font-medium", className)} htmlFor={id} {...props}>
       {children}
     </label>
   );
@@ -224,7 +224,7 @@ export function SpinButtonField({
         aria-hidden
       />
       <input
-        className="[&::-webkit-outer-spin-button]:appearance-none] [&::-webkit-inner-spin-button]:appearance-none] h-full w-full -translate-y-px bg-transparent text-center text-lg text-foreground opacity-100 [-moz-appearance:textfield] focus-visible:outline-none data-[state=hidden]:opacity-0"
+        className="[&::-webkit-outer-spin-button]:appearance-none] [&::-webkit-inner-spin-button]:appearance-none] h-full w-full -translate-y-px bg-transparent text-center text-lg font-medium text-foreground tabular-nums opacity-100 [-moz-appearance:textfield] focus-visible:outline-none data-[state=hidden]:opacity-0"
         data-state={mode === "input" ? "visible" : "hidden"}
         value={value}
         onClick={() => {

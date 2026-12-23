@@ -108,7 +108,7 @@ export const ProjectListItem = memo(function ProjectListItem({
               <HighlightedName name={project.name} hits={project.hits} />
             </span>
             <span
-              className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground"
+              className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"
               aria-hidden
             >
               <StatusBadge
@@ -125,7 +125,7 @@ export const ProjectListItem = memo(function ProjectListItem({
         <ContextMenuContent loop onClick={(e) => e.preventDefault()}>
           <ContextMenuItem onSelect={() => setShowEditDialog(true)}>
             <PencilIcon />
-            <span className="col-start-2">Edit...</span>
+            <span className="col-start-2">Edit…</span>
           </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuRadioGroup
@@ -144,7 +144,7 @@ export const ProjectListItem = memo(function ProjectListItem({
           </ContextMenuRadioGroup>
           <ContextMenuSeparator />
           <ContextMenuItem onSelect={() => setShowDeleteDialog(true)}>
-            <TrashIcon /> Delete
+            <TrashIcon /> Delete…
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>

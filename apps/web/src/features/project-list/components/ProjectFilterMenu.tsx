@@ -79,7 +79,7 @@ export function ProjectFilterMenu() {
           {active > 0 && (
             <span
               aria-hidden
-              className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-foreground text-[0.6875rem] font-semibold text-background tabular-nums"
+              className="absolute -top-0.5 -right-0.5 flex size-4.5 items-center justify-center rounded-full bg-foreground text-xs leading-none font-semibold text-background tabular-nums"
             >
               {active}
             </span>

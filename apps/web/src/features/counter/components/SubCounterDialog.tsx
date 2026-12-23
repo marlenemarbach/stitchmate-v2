@@ -68,7 +68,7 @@ export function SubCounterDialog({
         console.error("Update subcounter error:", e);
         return {
           success: false,
-          message: "An error occured while updating your subcounter",
+          message: "An error occurred while updating your subcounter",
           error: "Failed to update subcounter",
         };
       }
@@ -130,7 +130,7 @@ export function SubCounterDialog({
             <Button
               type="button"
               variant="ghost"
-              className="w-fit p-0 text-base text-muted-foreground hover:bg-transparent hover:text-foreground/80 focus-visible:text-foreground focus-visible:ring-transparent focus-visible:outline-none active:text-foreground dark:hover:bg-transparent"
+              className="w-fit p-0 text-muted-foreground hover:bg-transparent hover:text-foreground/80 focus-visible:text-foreground focus-visible:ring-transparent focus-visible:outline-none active:text-foreground dark:hover:bg-transparent"
               onClick={handleReset}
             >
               <IterationCw className="size-4" />
