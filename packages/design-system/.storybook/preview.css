@@ -8,11 +8,3 @@
 .sbdocs-wrapper *:not(code, pre, code *, pre *) {
   font-family: "DM Sans", sans-serif !important;
 }
-
-/* storybook-addon-pseudo-states rewrites Storybook's default
-   `:focus-visible { outline: auto }` to `.pseudo-focus-visible-all *`, which
-   outlines every element of a pseudo-focus story (a rectangle in Firefox).
-   Our components draw their own focus ring, so drop that outline. */
-.pseudo-focus-visible-all :not(iframe) {
-  outline: none;
-}

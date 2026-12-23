@@ -39,7 +39,3 @@ export const Disabled = meta.story({
     await expect(canvas.getByRole("textbox")).toBeDisabled();
   },
 });
-
-export const Focus = meta.story({
-  parameters: { pseudo: { focusVisible: true } },
-});

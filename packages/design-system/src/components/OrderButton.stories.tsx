@@ -23,11 +23,6 @@ export const Unsorted = meta.story({
   },
 });
 
-export const UnsortedHover = meta.story({
-  args: { defaultOrder: "asc" },
-  parameters: { pseudo: { hover: true } },
-});
-
 export const Ascending = meta.story({
   args: { order: "asc" },
   play: async ({ canvas, userEvent, args }) => {

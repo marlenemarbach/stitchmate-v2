@@ -98,21 +98,3 @@ export const IconOnly: Story = {
   },
 };
 export const Disabled: Story = { args: { disabled: true } };
-
-export const Focus: Story = {
-  parameters: { pseudo: { focusVisible: true } },
-};
-
-/** Hover uses the `elevation-hover` utility: a tint layer that fades in over 150ms. */
-export const Hover: Story = {
-  parameters: { pseudo: { hover: true } },
-  render: (args) => (
-    <div className="flex gap-3">
-      <Button {...args} />
-      <Button {...args} variant="secondary" />
-      <Button {...args} variant="destructive">
-        Delete project
-      </Button>
-    </div>
-  ),
-};

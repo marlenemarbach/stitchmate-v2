@@ -34,7 +34,3 @@ export const Disabled = meta.story({
     await expect(args.onSwitchChange).not.toHaveBeenCalled();
   },
 });
-
-export const Focus = meta.story({
-  parameters: { pseudo: { focusVisible: true } },
-});

@@ -20,7 +20,6 @@ export default defineMain({
     getAbsolutePath("@storybook/addon-a11y"),
     getAbsolutePath("@storybook/addon-docs"),
     getAbsolutePath("@storybook/addon-themes"),
-    getAbsolutePath("storybook-addon-pseudo-states"),
   ],
   framework: getAbsolutePath("@storybook/react-vite"),
   viteFinal: async (config) => {
