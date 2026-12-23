@@ -29,11 +29,14 @@
   --muted-foreground: var(--color-taupe-600);
   --border: var(--color-taupe-200);
   --input: color-mix(in oklab, var(--color-black) 8%, transparent);
+  --ghost-hover: color-mix(in oklab, var(--color-taupe-950) 6%, transparent);
   --accent: var(--color-accent-300);
   --accent-foreground: #2b0626;
+  --accent-hover: #e8a6c9;
   --accent-text: var(--color-accent-700);
   --ring: var(--color-accent-700);
   --destructive: #e5011a;
+  --destructive-hover: #cb0015;
   --destructive-foreground: #ffffff;
   --destructive-text: #c50016;
   --shadow-border:
@@ -65,11 +68,14 @@
   --muted-foreground: var(--color-taupe-400);
   --border: var(--color-taupe-800);
   --input: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --ghost-hover: color-mix(in oklab, var(--color-taupe-50) 4%, transparent);
   --accent: var(--color-accent-300);
   --accent-foreground: #2b0626;
+  --accent-hover: #e8a6c9;
   --accent-text: var(--color-accent-300);
   --ring: var(--color-accent-300);
   --destructive: #e5011a;
+  --destructive-hover: #cb0015;
   --destructive-foreground: #ffffff;
   --destructive-text: #ff5f5a;
   --shadow-border:
@@ -99,9 +105,11 @@
   --color-input: var(--input);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-text: var(--destructive-text);
 

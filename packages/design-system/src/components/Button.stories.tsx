@@ -1,10 +1,9 @@
-// packages/design-system/src/components/Button.stories.tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowRight, Plus } from "lucide-react";
-import { fn } from "storybook/test";
-import { Button } from "./Button";
+import { ArrowRight, Loader, Plus } from "lucide-react";
+import { expect, fn } from "storybook/test";
+import preview from "../../.storybook/preview";
+import { Button, type ButtonProps } from "./Button";
 
-const meta = {
+const meta = preview.meta({
   component: Button,
   parameters: {
     docs: {
@@ -31,11 +30,10 @@ const meta = {
     // Explicit types: cva's VariantProps adds `null | undefined` to the unions
     variant: {
       control: "select",
-      options: ["primary", "secondary", "accent", "ghost", "destructive"],
+      options: ["primary", "secondary", "ghost", "destructive"],
       table: {
         type: {
-          summary:
-            '"primary" | "secondary" | "accent" | "ghost" | "destructive"',
+          summary: '"primary" | "secondary" | "ghost" | "destructive"',
         },
         defaultValue: { summary: '"primary"' },
       },
@@ -59,17 +57,74 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Primary: Story = {};
-export const Secondary: Story = { args: { variant: "secondary" } };
-export const Destructive: Story = {
-  args: { variant: "destructive", children: "Delete project" },
+/** Default, hover, keyboard focus and disabled side by side. */
+const states = {
+  parameters: {
+    pseudo: { hover: "[data-hover]", focusVisible: "[data-focus]" },
+  },
+  render: (args: ButtonProps) => (
+    <div className="flex gap-4">
+      <Button {...args}>Default</Button>
+      <Button {...args} data-hover="">
+        Hover
+      </Button>
+      <Button {...args} data-focus="">
+        Focus
+      </Button>
+      <Button {...args} disabled>
+        Disabled
+      </Button>
+    </div>
+  ),
 };
-export const WithIcon: Story = {
+
+export const Primary = meta.story({
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+    await expect(args.onClick).toHaveBeenCalled();
+  },
+});
+export const Secondary = meta.story({ args: { variant: "secondary" } });
+export const Ghost = meta.story({ args: { variant: "ghost" } });
+export const Destructive = meta.story({
+  args: { variant: "destructive", children: "Delete project" },
+});
+
+export const PrimaryStates = meta.story({
+  ...states,
+  args: { variant: "primary" },
+});
+export const SecondaryStates = meta.story({
+  ...states,
+  args: { variant: "secondary" },
+});
+export const GhostStates = meta.story({
+  ...states,
+  args: { variant: "ghost" },
+});
+export const DestructiveStates = meta.story({
+  ...states,
+  args: { variant: "destructive" },
+});
+
+export const Small = meta.story({ args: { size: "small" } });
+export const Large = meta.story({ args: { size: "large" } });
+/**
+ * An icon-only button has no visible text, so it needs an accessible name for
+ * screen readers. Pass `aria-label` (or `aria-labelledby`) describing the action,
+ * e.g. `aria-label="Add counter"`.
+ */
+export const IconOnly = meta.story({
+  args: {
+    variant: "ghost",
+    size: "icon",
+    "aria-label": "Add counter",
+    children: <Plus />,
+  },
+});
+export const WithIcon = meta.story({
   args: {
     variant: "secondary",
     children: (
@@ -78,8 +133,8 @@ export const WithIcon: Story = {
       </>
     ),
   },
-};
-export const TrailingIcon: Story = {
+});
+export const TrailingIcon = meta.story({
   args: {
     variant: "secondary",
     children: (
@@ -88,20 +143,20 @@ export const TrailingIcon: Story = {
       </>
     ),
   },
-};
-export const Ghost: Story = { args: { variant: "ghost" } };
-export const Large: Story = { args: { size: "large" } };
-/**
- * An icon-only button has no visible text, so it needs an accessible name for
- * screen readers. Pass `aria-label` (or `aria-labelledby`) describing the action,
- * e.g. `aria-label="Add counter"`.
- */
-export const IconOnly: Story = {
-  args: {
-    variant: "ghost",
-    size: "icon",
-    "aria-label": "Add counter",
-    children: <Plus />,
+});
+
+export const Disabled = meta.story({
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole("button", { name: "Save" })).toBeDisabled();
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
-};
-export const Disabled: Story = { args: { disabled: true } };
+});
+/** The caller disables the button and swaps the label for a spinner. */
+export const Pending = meta.story({
+  args: {
+    disabled: true,
+    "aria-label": "Saving",
+    children: <Loader className="animate-spin" />,
+  },
+});

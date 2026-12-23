@@ -89,7 +89,6 @@ export function SignupForm({ isGuest }: { isGuest: boolean }) {
         </FormField>
         <Button
           type="submit"
-          variant="accent"
           size="large"
           className="mt-3 w-full"
         >

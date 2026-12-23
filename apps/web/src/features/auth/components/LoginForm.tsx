@@ -122,7 +122,6 @@ export function LoginForm() {
         </FormField>
         <Button
           className="mt-3 h-11 w-full"
-          variant="accent"
           size="large"
           disabled={pending}
           type="submit"
