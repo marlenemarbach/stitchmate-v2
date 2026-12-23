@@ -75,7 +75,7 @@ export function SegmentedControl({
           className={cn(
             rootClassName,
             className,
-            "absolute inset-0 bg-foreground bg-linear-to-b from-white/3 to-black/10 text-background dark:to-black/25 transition-[clip-path] duration-250 ease-[ease] motion-reduce:transition-none dark:text-neutral-800",
+            "absolute inset-0 bg-foreground bg-linear-to-b from-white/3 to-black/10 text-background dark:to-black/25 transition-[clip-path] duration-250 ease-[ease] motion-reduce:transition-none",
           )}
         >
           <HighlightLayerContext value={true}>

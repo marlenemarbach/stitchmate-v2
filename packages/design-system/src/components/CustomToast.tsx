@@ -40,12 +40,14 @@ function Toast({ description, title, buttons, dismissFn }: ToastProps) {
     <div className="relative grid w-[22.25rem] gap-2 rounded-2xl border border-border bg-popup p-4 drop-shadow-lg">
       {title && <h4 className="text-sm">{title}</h4>}
       <button
-        className="absolute top-2 right-2 flex items-center justify-center p-2 text-muted-foreground hover:text-foreground"
+        type="button"
+        aria-label="Close"
+        className="absolute top-2 right-2 flex items-center justify-center rounded-full p-2 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         onClick={() => {
           dismissFn();
         }}
       >
-        <X className="size-3" />
+        <X aria-hidden className="size-3" />
       </button>
       <p className="text-sm leading-5 text-muted-foreground">{description}</p>
       {buttons && (

@@ -1,5 +1,5 @@
 import { Toaster } from "sonner";
-import { expect, fn, screen, waitFor } from "storybook/test";
+import { expect, fn, screen, waitFor, within } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { Button } from "./Button";
 import { customToast } from "./CustomToast";
@@ -24,7 +24,10 @@ function ToastDemo(props: ToastDemoProps) {
 
 const meta = preview.meta({
   component: ToastDemo,
-  parameters: { docs: { story: { inline: false, height: "320px" } } },
+  parameters: {
+    a11y: { test: "error" },
+    docs: { story: { inline: false, height: "320px" } },
+  },
   args: {
     id: "guestToast",
     title: "🎉 Welcome to Stitchmate!",
@@ -77,5 +80,27 @@ export const WithActions = meta.story({
     await userEvent.click(canvas.getByRole("button", { name: "Show toast" }));
     await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
     await expect(onUndo).toHaveBeenCalledOnce();
+  },
+});
+
+export const DismissedByKeyboard = meta.story({
+  args: {
+    id: "dismissedToast",
+    title: undefined,
+    description: "Your changes were saved.",
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Show toast" }));
+    // toasts of earlier stories can still be on screen
+    const toast = (await screen.findByText(args.description)).closest("li");
+    const close = within(toast!).getByRole("button", { name: "Close" });
+    // Tab, not focus(), so that :focus-visible applies
+    for (let i = 0; i < 5 && document.activeElement !== close; i++) {
+      await userEvent.tab();
+    }
+    await expect(close).toHaveFocus();
+    await expect(getComputedStyle(close).outlineStyle).toBe("solid");
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(toast).not.toBeInTheDocument());
   },
 });

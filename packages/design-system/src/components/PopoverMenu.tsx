@@ -83,7 +83,7 @@ export function PopoverMenuContent({
                 bounce: 0.12,
               }}
               className={cn(
-                "h-full w-full bg-[linear-gradient(in_oklch_165deg,#404040_0%,#262626_25%,#262626_75%,#404040_100%)]",
+                "h-full w-full [--rim-highlight:color-mix(in_oklab,var(--foreground)_12%,var(--border))] bg-[linear-gradient(in_oklch_165deg,var(--rim-highlight)_0%,var(--border)_25%,var(--border)_75%,var(--rim-highlight)_100%)]",
                 className,
               )}
             >

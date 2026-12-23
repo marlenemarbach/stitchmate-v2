@@ -37,14 +37,14 @@ export function Switch({
       </span>
       <span
         className={cn(
-          "flex aspect-5/3 h-6 items-center justify-start rounded-full bg-foreground/15 py-0.5 pr-0.5 inset-shadow-sm transition-colors duration-200 ease-initial data-[state=on]:justify-end data-[state=on]:bg-green-400",
+          "flex aspect-5/3 h-6 items-center justify-start rounded-full bg-foreground/15 py-0.5 pr-0.5 inset-shadow-sm transition-colors duration-200 ease-initial data-[state=on]:justify-end data-[state=on]:bg-accent",
           className,
         )}
         data-state={active ? "on" : "off"}
       >
         <motion.span
           layout
-          className="aspect-square h-full rounded-full bg-neutral-100 drop-shadow-sm"
+          className="aspect-square h-full rounded-full bg-white drop-shadow-sm"
           transition={{
             type: "spring",
             visualDuration: 0.1,
