@@ -52,13 +52,13 @@ export function SignupForm({ isGuest }: { isGuest: boolean }) {
       animate={{ opacity: 1 }}
     >
       <Logo />
-      <h1 className="mb-4 text-center text-xl font-medium">
+      <h1 className="mb-4 text-center text-2xl font-semibold">
         Sign up for Stitchmate
       </h1>
 
       <form className="grid w-full gap-6" action={formAction}>
         <FormField>
-          <label htmlFor="email">Enter your email</label>
+          <label htmlFor="email" className="text-sm font-medium">Enter your email</label>
           <Input
             className="h-12"
             id="email"
@@ -73,7 +73,7 @@ export function SignupForm({ isGuest }: { isGuest: boolean }) {
           <FormError id="email-error">{state?.errors?.email}</FormError>
         </FormField>
         <FormField>
-          <label htmlFor="password">Set a password</label>
+          <label htmlFor="password" className="text-sm font-medium">Set a password</label>
           <Input
             className="h-12"
             id="password"

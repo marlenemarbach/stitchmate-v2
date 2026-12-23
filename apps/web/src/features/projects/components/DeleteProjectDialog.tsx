@@ -39,14 +39,14 @@ export function DeleteProjectDialog({
       try {
         const result = await deleteProject(project.id);
         if (!result.success) {
-          toast.error(`An error occured deleting ${project.name}`);
+          toast.error(`An error occurred deleting ${project.name}`);
           return;
         }
         setOpen(false);
         if (isOpenProject) router.replace("/projects");
       } catch (e) {
         console.error("Delete project error:", e);
-        toast.error(`An error occured deleting ${project.name}`);
+        toast.error(`An error occurred deleting ${project.name}`);
       }
     });
   }
@@ -58,7 +58,7 @@ export function DeleteProjectDialog({
           <DialogTitle className="sr-only">Delete Project</DialogTitle>
           <DialogClose className="ml-auto" />
         </DialogHeader>
-        <DialogDescription className="mt-3 text-lg sm:text-base">
+        <DialogDescription className="mt-3 text-base">
           <ExclamationTriangleIcon className="mr-2 inline size-5 -translate-y-0.5" />
           {`Are you sure you want to delete `}
           <span className="whitespace-nowrap">{`${project.name}?`}</span>

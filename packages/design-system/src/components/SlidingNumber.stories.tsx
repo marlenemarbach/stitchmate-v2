@@ -17,7 +17,13 @@ const meta = preview.meta({
   },
 });
 
-export const Default = meta.story();
+export const Default = meta.story({
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("12")).toHaveStyle({
+      fontVariantNumeric: "tabular-nums",
+    });
+  },
+});
 
 export const CountingDown = meta.story({ args: { direction: -1 } });
 

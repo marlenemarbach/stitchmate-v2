@@ -26,10 +26,10 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
   async function toggleSubcounter(active: boolean) {
     try {
       const success = await updateSubCounter(project.id, { active });
-      if (!success) toast.error("An error occured updating your subcounter");
+      if (!success) toast.error("An error occurred updating your subcounter");
     } catch (error) {
       console.error("Update subcounter error:", error);
-      toast.error("An error occured updating your subcounter");
+      toast.error("An error occurred updating your subcounter");
     }
   }
 
@@ -48,7 +48,7 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
           className="w-xs max-w-[calc(100vw-1rem)]"
         >
           <PopoverMenuItem
-            className="pr-1 font-medium"
+            className="pr-1"
             onSelect={(e) => e.preventDefault()}
           >
             Countdirection
@@ -58,7 +58,7 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
               }}
             />
           </PopoverMenuItem>
-          <PopoverMenuItem asChild className="pr-1 font-medium">
+          <PopoverMenuItem asChild className="pr-1">
             <button
               onClick={() => {
                 setShowMenu(false);
@@ -68,13 +68,13 @@ export function CounterMenu({ project }: { project: ProjectWithSubCounter }) {
             >
               Count
               <span className="flex items-center gap-2">
-                <span className="text-foreground/80">{count}</span>
+                <span className="text-foreground/80 tabular-nums">{count}</span>
                 <ChevronRight className="text-foreground/80" />
               </span>
             </button>
           </PopoverMenuItem>
           <PopoverMenuItem
-            className="relative pr-1 font-medium"
+            className="relative pr-1"
             onSelect={(e) => e.preventDefault()}
             asChild
           >

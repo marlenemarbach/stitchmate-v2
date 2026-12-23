@@ -56,7 +56,7 @@ const meta = preview.meta({
         <DropdownMenuContent loop side="bottom" align="end">
           <DropdownMenuItem onSelect={onEdit}>
             <Pencil />
-            <span className="col-start-2">Edit...</span>
+            <span className="col-start-2">Edit…</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuRadioGroup
@@ -75,7 +75,7 @@ const meta = preview.meta({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onDelete}>
             <Trash />
-            Delete
+            Delete…
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -90,7 +90,7 @@ export const Closed = meta.story({
     );
     await waitFor(() => expect(screen.getByRole("menu")).toBeVisible());
 
-    await userEvent.click(screen.getByRole("menuitem", { name: "Edit..." }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Edit…" }));
     await expect(onEdit).toHaveBeenCalledOnce();
   },
 });
@@ -103,6 +103,9 @@ export const Open = meta.story({
     await expect(
       screen.getByRole("menuitemradio", { name: /wip/i }),
     ).toHaveAttribute("aria-checked", "true");
+    await expect(
+      screen.getByRole("menuitemradio", { name: /wip/i }),
+    ).toHaveStyle({ fontSize: "14px", fontWeight: "500" });
   },
 });
 

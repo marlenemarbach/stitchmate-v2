@@ -41,6 +41,9 @@ export const Default = meta.story({
     await waitFor(() =>
       expect(screen.getByText(args.description)).toBeVisible(),
     );
+    await expect(screen.getByText(args.title!)).toHaveStyle({
+      fontSize: "16px",
+    });
   },
 });
 

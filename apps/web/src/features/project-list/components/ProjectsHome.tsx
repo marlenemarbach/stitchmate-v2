@@ -33,7 +33,7 @@ export function ProjectsHome({
       <PatternSmall className="w-12" />
       {continueWith ? (
         <>
-          <h1 className="text-xl font-medium">Pick a project</h1>
+          <h1 className="text-2xl font-semibold">Pick a project</h1>
           <p className="max-w-sm text-pretty text-muted-foreground">
             Choose a project from the list, or search for one with ⌘K.
           </p>
@@ -46,7 +46,7 @@ export function ProjectsHome({
         </>
       ) : total === 0 ? (
         <>
-          <h1 className="text-xl font-medium">Start your first project</h1>
+          <h1 className="text-2xl font-semibold">Start your first project</h1>
           <p className="max-w-sm text-pretty text-muted-foreground">
             Give it a name, then count each row as you knit. Every row is saved,
             so you can put it down and pick it up anytime.
@@ -55,7 +55,7 @@ export function ProjectsHome({
         </>
       ) : total !== undefined ? (
         <>
-          <h1 className="text-xl font-medium">Nothing on the needles</h1>
+          <h1 className="text-2xl font-semibold">Nothing on the needles</h1>
           <p className="max-w-sm text-pretty text-muted-foreground">
             All your projects are completed or frogged. Start a new one, or open
             one from the list.

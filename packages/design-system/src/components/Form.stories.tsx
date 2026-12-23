@@ -47,11 +47,11 @@ export const Default = meta.story({
 
 export const WithError = meta.story({
   args: {
-    children: <FormError>An error occured while saving your project</FormError>,
+    children: <FormError>An error occurred while saving your project</FormError>,
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByText("An error occured while saving your project"),
+      canvas.getByText("An error occurred while saving your project"),
     ).toBeVisible();
   },
 });

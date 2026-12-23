@@ -27,7 +27,7 @@ const meta = preview.meta({
   render: (args) => (
     <SpinButton {...args}>
       <div className="grid gap-2">
-        <SpinButtonLabel className="text-sm font-medium">Row count</SpinButtonLabel>
+        <SpinButtonLabel>Row count</SpinButtonLabel>
         <SpinButtonGroup>
           <SpinButtonDecrement aria-label="Decrement row count" />
           <SpinButtonField />
@@ -46,6 +46,7 @@ export const Default = meta.story({
       canvas.getByRole("button", { name: "Increment row count" }),
     );
     await expect(field).toHaveValue("13");
+    await expect(field).toHaveStyle({ fontVariantNumeric: "tabular-nums" });
     await expect(args.onValueChange).toHaveBeenCalledWith("13");
 
     await userEvent.click(

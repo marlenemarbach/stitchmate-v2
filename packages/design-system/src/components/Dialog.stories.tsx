@@ -65,6 +65,9 @@ export const Open = meta.story({
     await expect(
       await screen.findByRole("dialog", { name: "Delete project" }),
     ).toBeVisible();
+    await expect(
+      screen.getByRole("heading", { name: "Delete project" }),
+    ).toHaveStyle({ fontSize: "18px", fontWeight: "600" });
   },
 });
 

@@ -156,7 +156,7 @@ export function ProjectListPanel({
         {variant === "page" && (
           <>
             <div className="flex items-center justify-between gap-2 pl-1">
-              <h1 className="text-lg font-medium">My Projects</h1>
+              <h1 className="text-2xl font-semibold">My Projects</h1>
               {!noProjects && (
                 <Button
                   variant="ghost"
@@ -239,7 +239,7 @@ export function ProjectListPanel({
           <div className="flex flex-col items-center gap-3 px-4 py-16 text-center">
             <PatternSmall className="w-10" />
             <p className="font-medium">No projects yet</p>
-            <p className="max-w-64 text-sm text-pretty text-muted-foreground">
+            <p className="max-w-64 text-pretty text-muted-foreground">
               {variant === "sidebar"
                 ? "Your projects will show up here, grouped by status."
                 : "Give your first project a name, then count each row as you knit."}
@@ -290,7 +290,7 @@ export function ProjectListPanel({
                     aria-expanded={!collapsed}
                     aria-controls={listId}
                     onClick={() => toggleCollapsed(section.key)}
-                    className="group flex w-full items-center gap-1 rounded-md px-3 pt-1.5 pb-1 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:outline-none"
+                    className="group flex w-full items-center gap-1 rounded-md px-3 pt-1.5 pb-1 text-xs text-muted-foreground hover:text-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <span>{label}</span>
                     <ChevronDown
@@ -307,7 +307,7 @@ export function ProjectListPanel({
                 <h2
                   className={cn(
                     headerClass,
-                    "px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground",
+                    "px-3 pt-3 pb-1 text-xs text-muted-foreground",
                   )}
                 >
                   {label}

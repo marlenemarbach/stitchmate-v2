@@ -24,6 +24,8 @@ export const Empty = meta.story({
     await userEvent.type(input, "Sock yarn");
     await expect(input).toHaveValue("Sock yarn");
     await expect(args.onChange).toHaveBeenCalled();
+    // UI text on a mouse or trackpad; touch screens get 16px
+    await expect(input).toHaveStyle({ fontSize: "14px", fontWeight: "500" });
   },
 });
 

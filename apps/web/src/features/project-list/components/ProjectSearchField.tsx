@@ -23,7 +23,7 @@ export function ProjectSearchField({ autoFocus }: { autoFocus?: boolean }) {
         onKeyDown={(e) => {
           if (e.key === "Escape") setQuery("");
         }}
-        className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+        className="min-w-0 flex-1 bg-transparent text-sm font-medium outline-none pointer-coarse:text-base pointer-coarse:font-normal placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
       />
       {filters.query && (
         <Button
