@@ -86,7 +86,7 @@ function CountForm({ onClose }: { onClose: () => void }) {
             onClick={() => setValue(MIN_COUNT.toString())}
             type="button"
             variant="ghost"
-            className="w-fit p-0 text-base text-muted-foreground hover:bg-transparent hover:text-foreground/80 focus-visible:text-foreground focus-visible:ring-transparent focus-visible:outline-none active:text-foreground dark:hover:bg-transparent"
+            className="w-fit p-0 text-base text-muted-foreground hover:bg-transparent hover:text-foreground/80 focus-visible:text-foreground active:text-foreground dark:hover:bg-transparent"
           >
             <IterationCw className="size-4" />
             set to 1

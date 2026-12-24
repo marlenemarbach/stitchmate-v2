@@ -89,14 +89,13 @@ export function SignupForm({ isGuest }: { isGuest: boolean }) {
         </FormField>
         <Button
           type="submit"
-          variant="accent"
           size="large"
           className="mt-3 w-full"
         >
           Create Account
         </Button>
         {state?.error && (
-          <FormError className="text-center text-destructive">
+          <FormError className="text-center text-destructive-text">
             {state.message}
           </FormError>
         )}

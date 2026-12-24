@@ -2,19 +2,18 @@ import { type VariantProps, cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 export const buttonVariants = cva(
-  "flex focus-visible:inset-ring-[1.5px] focus-visible:ring-ring items-center disabled:opacity-50 justify-center gap-2 whitespace-nowrap rounded-full transition-[color,background-color,box-shadow,--elevation-tint] disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none ease-out duration-150 [-webkit-tap-highlight-color:transparent]",
+  "flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring items-center disabled:opacity-50 justify-center gap-2 whitespace-nowrap rounded-full transition-[color,background-color,box-shadow,--elevation-tint] disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 ease-out duration-150 [-webkit-tap-highlight-color:transparent]",
   {
     variants: {
       variant: {
         primary:
-          "font-medium bg-accent/90 text-accent-foreground elevation elevation-hover",
+          "font-medium bg-accent text-accent-foreground elevation elevation-hover hover:bg-accent-hover [--elevation-hover-tint:transparent]",
         secondary:
-          "font-medium bg-white/80 dark:bg-white/8 elevation-subtle elevation-hover [--elevation-hover-tint:color-mix(in_oklab,white_100%,transparent)] dark:[--elevation-hover-tint:color-mix(in_oklab,white_6%,transparent)]",
-        accent:
-          "font-medium bg-accent/90 text-accent-foreground elevation elevation-hover",
-        ghost: "font-medium hover:bg-foreground/5",
+          "font-medium bg-white/80 dark:bg-white/6 elevation-subtle elevation-hover [--elevation-hover-tint:color-mix(in_oklab,white_100%,transparent)] dark:[--elevation-hover-tint:color-mix(in_oklab,white_5%,transparent)]",
+        // A variable, not a `dark:` class, so a caller's `hover:bg-transparent` wins
+        ghost: "font-medium hover:bg-(--ghost-hover)",
         destructive:
-          "text-destructive font-medium bg-destructive/10 elevation-subtle elevation-hover",
+          "font-medium bg-destructive text-destructive-foreground elevation elevation-hover hover:bg-destructive-hover [--elevation-hover-tint:transparent]",
       },
       size: {
         default:
