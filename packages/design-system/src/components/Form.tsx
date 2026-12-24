@@ -30,7 +30,7 @@ export function FormError({
   ...props
 }: React.ComponentPropsWithoutRef<"p">) {
   return (
-    <p className={cn("text-sm text-destructive", className)} {...props}>
+    <p className={cn("text-sm text-destructive-text", className)} {...props}>
       {children}
     </p>
   );

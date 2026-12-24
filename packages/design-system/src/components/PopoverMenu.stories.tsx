@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronRight, ChevronsUpDown } from "lucide-react";
-import { expect, fn, screen } from "storybook/test";
+import { expect, fn, screen, waitFor } from "storybook/test";
 import preview from "../../.storybook/preview";
 import {
   PopoverMenu,
@@ -21,6 +21,7 @@ const meta = preview.meta({
   args: { open: false, onOpenChange: fn() },
   parameters: {
     a11y: {
+      test: "error",
       // Radix menus are modal: they set aria-hidden on the page outside the
       // menu but also trap focus inside it, so the hidden trigger cannot be
       // focused while the menu is open. axe cannot see the focus trap.
@@ -83,6 +84,10 @@ export const Closed = meta.story({
     );
     await expect(onCount).toHaveBeenCalledOnce();
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
+    // axe would otherwise measure the contrast of the fading items
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
+    );
   },
 });
 
@@ -93,5 +98,11 @@ export const Open = meta.story({
     await expect(
       await screen.findByRole("switch", { name: "Subcounter" }),
     ).toBeInTheDocument();
+    // axe would otherwise measure the contrast of the fading items
+    await waitFor(async () => {
+      for (const item of screen.getAllByRole("menuitem")) {
+        await expect(getComputedStyle(item).opacity).toBe("1");
+      }
+    });
   },
 });

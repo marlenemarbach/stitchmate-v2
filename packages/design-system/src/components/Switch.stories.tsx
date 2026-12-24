@@ -5,6 +5,7 @@ import { Switch } from "./Switch";
 const meta = preview.meta({
   component: Switch,
   args: { "aria-label": "Subcounter", onSwitchChange: fn() },
+  parameters: { a11y: { test: "error" } },
 });
 
 export const Off = meta.story({

@@ -16,6 +16,7 @@ const meta = preview.meta({
     className: "h-fit py-1",
     onValueChange: fn(),
   },
+  parameters: { a11y: { test: "error" } },
   render: (args) => (
     <SegmentedControl {...args}>
       <SegmentedControlItem value="up" aria-label="Count up" className="size-7">

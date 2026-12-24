@@ -146,7 +146,7 @@ export function LoginForm() {
         </span>
       </p>
       {state?.error && (
-        <FormError className="text-center text-sm text-destructive">
+        <FormError className="text-center text-sm text-destructive-text">
           {state.message}
         </FormError>
       )}
